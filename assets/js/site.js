@@ -956,7 +956,7 @@ document.querySelectorAll('.art').forEach((art) => {
             if (!mirrored) { fetch(BOOKING_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); mirrored = true; }
         } catch (x) { console.error('Sheet mirror error:', x); }
 
-        btn.disabled = false; btn.textContent = 'Unlock all 12 kits';
+        btn.disabled = false; btn.textContent = 'Get every free template';
         if (!saved && !mirrored) { err.hidden = false; return; }
 
         try {
