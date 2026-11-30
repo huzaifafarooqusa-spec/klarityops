@@ -2070,3 +2070,38 @@ body:has(.bp-hero) .mbar { display: none; }
 @media (max-width: 560px) { .cpg-card .cs-shot { margin: 24px -20px 0; } .cpg-card { border-radius: 18px; } }
 .cpg-co { gap: 8px 26px; }
 @media (max-width: 560px) { .cpg-co { display: grid; gap: 6px; } }
+
+/* =====================================================================
+   Polish pass (30 Nov): colour, alignment and spacing only.
+   No layout, copy or structure changes.
+   ===================================================================== */
+:root { --r-sm: 12px; --r-card: 18px; --r-panel: 24px; }
+
+/* Colour: no blue glow on buttons (brand book: no glows). Outline buttons keep their inset border. */
+.btn:not(.btn-ghost):not(.btn-line), .btn:not(.btn-ghost):not(.btn-line):hover { box-shadow: none; }
+.film-hero, .frame { box-shadow: 0 24px 48px -28px rgba(10, 26, 63, .28); }
+.beliefs figure { box-shadow: none; }
+.diag { box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .45); }
+
+/* Corners: three sizes instead of ten. Small controls 12, cards 18, big panels 24. */
+.card, .faq details, .gs-grid > div, .art-tab, .ba > div, .vcard, .pain-c, .windows,
+.kit, .tl-card, .cp-o, .pc-card, .tl-box, .cp-card, .cpg-card { border-radius: var(--r-card); }
+.gstack, .flow-panel, .alt-tool, .film-hero, .fit-card, .modal-panel, .beliefs figure, .bp-cal, .bp-loom { border-radius: var(--r-panel); }
+.cs-res div, .cs-note, .cs-shot .zoomable, .at-shots .zoomable, .getchip, .art-ba > div { border-radius: var(--r-sm); }
+
+/* Spacing: even rhythm between sections. */
+.logos { padding-bottom: 0; }
+.beliefs { padding-top: 104px; padding-bottom: 104px; }
+@media (max-width: 760px) { .beliefs { padding-top: 64px; padding-bottom: 64px; } }
+
+/* Type: the beliefs heading matches every other section heading. */
+.beliefs h2 { font-size: clamp(2.05rem, 3.9vw, 3.15rem); margin-bottom: 32px; }
+
+/* Alignment: the logo strip label sits on two lines, level with the logos. */
+.logo-band p { max-width: 260px; }
+
+/* Colour: one muted grey for supporting text on white, one on navy. */
+.sub, .tl-d, .cp-o small, .pc-card p { color: var(--muted); }
+.cta-box p, .bp-loom p, .cs-cta span, .mg-feat span { color: var(--on-navy); }
+/* Alignment: the hero facts row is one line on desktop, so its divider runs the full length of the row. */
+@media (min-width: 1101px) { .hero .facts { width: max-content; } }
