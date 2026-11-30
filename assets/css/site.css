@@ -1619,8 +1619,12 @@ footer { background: var(--navy); color: #AEBADA; margin-top: 104px; padding: 64
    Rules: flat surfaces, no glows, gradients only for the highlighter,
    one yellow moment per view, the Stop / K-Strip / Seal / end-stop.
    ===================================================================== */
-@font-face { font-family: 'Cabinet Grotesk'; src: url('../fonts/CabinetGrotesk-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('../fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face{font-family:'Cabinet Grotesk';src:url(../fonts/CabinetGrotesk-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cabinet Grotesk';src:url(../fonts/CabinetGrotesk-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cabinet Grotesk';src:url(../fonts/CabinetGrotesk-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(../fonts/Satoshi-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(../fonts/Satoshi-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(../fonts/Satoshi-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root {
     --ko-blue: #2F5BFF; --ko-navy: #0A1A3F; --ko-yellow: #FFE14D; --ko-white: #FFFFFF; --ko-bg-2: #F5F7FC;
     --on-navy: #DCE3F5; --on-navy-2: #93A0BD;
