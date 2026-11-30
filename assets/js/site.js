@@ -244,7 +244,10 @@ document.querySelectorAll('.swipe').forEach((track) => {
 
 /* ---------------- Sticky booking bar (mobile) ---------------- */
 (function stickyBar() {
-    const bar = document.getElementById('mbar'), btn = bar.querySelector('button');
+    const bar = document.getElementById('mbar'), btn = bar?.querySelector('button');
+    const heroCtas = document.querySelector('.hero-ctas'), bookCta = document.getElementById('book-cta');
+    // Pages without a hero CTA row (404) have nothing to scroll past: leave the bar hidden.
+    if (!bar || !btn || !heroCtas) return;
     let pastHero = false, nearEnd = false;
     const set = () => {
         const on = pastHero && !nearEnd && MOBILE.matches;
@@ -252,8 +255,8 @@ document.querySelectorAll('.swipe').forEach((track) => {
         bar.setAttribute('aria-hidden', on ? 'false' : 'true');
         btn.tabIndex = on ? 0 : -1;
     };
-    new IntersectionObserver((es) => { pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; set(); }).observe(document.querySelector('.hero-ctas'));
-    new IntersectionObserver((es) => { nearEnd = es.some((e) => e.isIntersecting); set(); }).observe(document.getElementById('book-cta'));
+    new IntersectionObserver((es) => { pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; set(); }).observe(heroCtas);
+    if (bookCta) new IntersectionObserver((es) => { nearEnd = es.some((e) => e.isIntersecting); set(); }).observe(bookCta);
     MOBILE.addEventListener('change', set);
 })();
 

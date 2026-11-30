@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wos5f145fn");
+    </script>
+
+    <!-- ================= Google tag: GA4 + Google Ads =================
+         Replace  G-XXXXXXXXXX   with the GA4 Measurement ID
+         Replace  AW-XXXXXXXXXX  with the Google Ads Conversion ID
+         (3 places total: the src URL and the two config lines)          -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');                                     // GA4
+        gtag('config', 'AW-XXXXXXXXXX', { allow_enhanced_conversions: true }); // Google Ads
+    </script>
+
+    <!-- ================= Meta Pixel =================
+         Pixel: KlarityOps Website dataset (Events Manager)             -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1121491817533131');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1121491817533131&ev=PageView&noscript=1" alt="" /></noscript>
+
+    <!-- ================= Ad attribution capture =================
+         Persists gclid / fbclid / UTMs from the first landing so every lead row
+         can be matched back to the exact ad click. Do not remove.            -->
+    <script>
+        (function captureAttribution() {
+            const ATTR_KEYS = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'
+            ];
+            let store;
+            try { store = window.localStorage; } catch (e) { return; }
+            const params = new URLSearchParams(window.location.search);
+            ATTR_KEYS.forEach(function (k) {
+                const v = params.get(k);
+                if (v) store.setItem('attr_' + k, v);
+            });
+            if (!store.getItem('attr_first_landing')) {
+                store.setItem('attr_first_landing', window.location.href);
+                store.setItem('attr_referrer', document.referrer || 'direct');
+            }
+        })();
+
+        // Returns only keys that exist as columns on public.leads.
+        function getAttribution() {
+            const keys = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+                'first_landing', 'referrer'
+            ];
+            const out = {};
+            try {
+                keys.forEach(function (k) { out[k] = window.localStorage.getItem('attr_' + k) || null; });
+            } catch (e) {
+                keys.forEach(function (k) { out[k] = null; });
+            }
+            return out;
+        }
+    </script>
+
+    <title>Book a Free 20 Min Call | KlarityOps</title>
+    <meta name="description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="KlarityOps">
+    <meta name="theme-color" content="#0A1A3F">
+    <link rel="canonical" href="https://klarityops.com/book">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KlarityOps">
+    <meta property="og:title" content="Book a Free 20 Min Call | KlarityOps">
+    <meta property="og:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <meta property="og:url" content="https://klarityops.com/book">
+    <meta property="og:image" content="https://klarityops.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Book a Free 20 Min Call | KlarityOps">
+    <meta name="twitter:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <meta name="twitter:image" content="https://klarityops.com/og-image.jpg">
+
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "name": "KlarityOps",
+   "url": "https://klarityops.com/",
+   "logo": "https://klarityops.com/klarityops-logo-512.png",
+   "email": "hello@klarityops.com"
+  },
+  {
+   "@type": "WebSite",
+   "name": "KlarityOps",
+   "url": "https://klarityops.com/"
+  }
+ ]
+}
+    </script>
+
+    <link rel="preload" href="assets/fonts/CabinetGrotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="nav" id="site-nav-wrap">
+        <div class="wrap">
+            <a href="/" class="logo" aria-label="KlarityOps home"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <nav class="nav-links" aria-label="Primary">
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="tools-menu">Free tools <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-3" id="tools-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Checks and calculators</span>
+                            <a class="mg-l" href="founder-dependency-check.html">Founder dependency check</a>
+                            <a class="mg-l" href="weekly-scorecard.html">Weekly founder scorecard</a>
+                            <a class="mg-l" href="priorities-bridge.html">Priorities bridge</a>
+                            <a class="mg-l" href="ai-readiness-check.html">AI readiness check</a>
+                            <a class="mg-l" href="meeting-cost-calculator.html">Meeting cost calculator</a>
+                            <a class="mg-all" href="tools.html">All free tools</a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">Template kits</span>
+                            <a class="mg-l" href="tools.html#kits">Product launch template</a>
+                            <a class="mg-l" href="tools.html#kits">Weekly ops meeting agenda</a>
+                            <a class="mg-l" href="tools.html#kits">One page SOP template</a>
+                            <a class="mg-l" href="tools.html#kits">30 day onboarding checklist</a>
+                            <a class="mg-l" href="tools.html#kits">Inventory reorder tracker</a>
+                            <a class="mg-all" href="tools.html#kits">All 12 kits</a>
+                        </div>
+                        <a class="mg-feat" href="founder-dependency-check.html">
+                            <small>Start here · 2 minutes</small>
+                            <b>How much of your business still runs through you?</b>
+                            <span>12 yes or no questions. No sign up. Your answers stay in your browser.</span>
+                            <em>Run the check <i data-lucide="arrow-right"></i></em>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="builds-menu">Builds <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-2" id="builds-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">What we build</span>
+                            <a href="asana.html"><span class="dd-ic asana"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="27" r="18" fill="#F06A6A"/><circle cx="23" cy="72" r="18" fill="#F06A6A"/><circle cx="77" cy="72" r="18" fill="#F06A6A"/></svg></span><span><b>Asana builds</b><small>Your operating system, built in Asana</small></span></a>
+                            <a href="clickup.html"><span class="dd-ic clickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l3.2-2.5c1.6 2.1 3.2 3.1 4.9 3.1s3.2-1 4.8-3.1l3.2 2.5c-2.3 3-5 4.5-8 4.5s-5.8-1.5-8.1-4.5z" fill="#7B68EE"/><path d="M12 7.3l-5.3 4.5L4.6 9.4 12 3l7.4 6.4-2.1 2.4z" fill="#FF02F0"/></svg></span><span><b>ClickUp builds</b><small>Your operating system, built in ClickUp</small></span></a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">How we work</span>
+                            <a class="mg-l" href="/#system">How it works</a>
+                            <a class="mg-l" href="/#engagement">Pricing</a>
+                            <a class="mg-l" href="roadmap.html">Roadmap</a>
+                            <a class="mg-l" href="faq.html">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="cases-menu">Case studies <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-1" id="cases-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Client work</span>
+                            <a class="mg-l" href="case-pridola.html">Pridola<small>The weekly status meeting was deleted</small></a>
+                            <a class="mg-l" href="case-solawave.html">Solawave<small>Three teams, one operating model</small></a>
+                            <a class="mg-l" href="case-supplements-brand.html">Supplements brand<small>Four tools mapped into one system</small></a>
+                            <a class="mg-l" href="case-black-and-black.html">Black and Black<small>Delivery on stage gates</small></a>
+                            <a class="mg-all" href="case-studies.html">All case studies and reviews</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="team.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <a class="btn btn-sm" href="book.html">Book a free 20 min call</a>
+                <button id="mobile-nav-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-panel" class="mnav" hidden>
+        <div class="mnav-top">
+            <a href="/" class="logo"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <button class="x-btn" type="button" onclick="closeMobileNav()" aria-label="Close menu"><i data-lucide="x"></i></button>
+        </div>
+        <span class="ml-group">Free tools</span>
+        <a class="ml ml-sub" href="tools.html" onclick="closeMobileNav()">All free tools <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="founder-dependency-check.html" onclick="closeMobileNav()">Founder dependency check <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="tools.html#kits" onclick="closeMobileNav()">Template kits <i data-lucide="arrow-right"></i></a>
+        <span class="ml-group">Builds</span>
+        <a class="ml ml-sub" href="asana.html" onclick="closeMobileNav()">Asana builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="clickup.html" onclick="closeMobileNav()">ClickUp builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#system" onclick="closeMobileNav()">How it works <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#engagement" onclick="closeMobileNav()">Pricing <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="case-studies.html" onclick="closeMobileNav()">Case studies <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="team.html" onclick="closeMobileNav()">About <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-block" href="book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <main id="main-content">
+        <section class="hero phero bp-hero">
+            <div class="wrap">
+                <ul class="bp-team rv">
+                    <li><img src="assets/team/hasan-ijaz.jpg" alt="" width="72" height="72"><b>Hasan Ijaz</b><span>Founder &amp; Strategy Lead</span></li>
+                    <li><img src="assets/team/amna-qaisar.jpg" alt="" width="72" height="72"><b>Amna Qaisar</b><span>Operations &amp; Asana Specialist</span></li>
+                    <li><img src="assets/team/huzaifa-farooq.jpg" alt="" width="72" height="72"><b>Huzaifa Farooq</b><span>Operations &amp; Asana Specialist</span></li>
+                </ul>
+                <h1 class="rv" style="--d:1">Talk to <span class="hl">an operator.</span></h1>
+                <p class="lead rv" style="--d:2">20 minutes. We listen, share how we would look at your setup, and tell you if we are a fit.</p>
+                <div class="hero-ctas rv" style="--d:3"><a class="btn" href="#pick-a-time">Book a free 20 min call <i data-lucide="arrow-down"></i></a></div>
+                <p class="dry rv" style="--d:3">Pick a time below.</p>
+                <ul class="bp-stats rv" style="--d:4">
+                    <li><b>6+</b><span>years leading ops and projects</span></li>
+                    <li><b>35+</b><span>brands from $2M to $100M</span></li>
+                    <li><b>4x</b><span>Asana certified, and ClickUp certified</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sec bp-sec">
+            <div class="wrap bp-wrap">
+                <div class="bp-expect rv">
+                    <span class="label"><i></i>What you can expect</span>
+                    <ol>
+                        <li><b>We listen for most of it.</b><p>Your business, your team, and where the work waits on you.</p></li>
+                        <li><b>We share how we would look at it.</b><p>What we would check first, what is normal at your stage, and what is not.</p></li>
+                        <li><b>We tell you if we are a fit.</b><p>If we are not, we say so on the call and point you to our free tools.</p></li>
+                    </ol>
+                    <p class="bp-who">You speak to an operator who ran ops inside a brand that grew past $100M. Bring the messy version. We prefer it.</p>
+                </div>
+                <div class="bp-quotes">
+                    <span class="label rv"><i></i>What clients say</span>
+                    <figure class="rv"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Excellent work. He brought our vision to life. Our workflows are better because of his expertise and skill.”</blockquote><figcaption><b>Verified client</b>Asana / Trello project · Dec 2024</figcaption></figure>
+                    <figure class="rv" style="--d:1"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Great working with Hasan. He is patient, consistent in communication and follow through. Thank you Hasan!”</blockquote><figcaption><b>Verified client</b>Asana OKR &amp; workflow setup · Nov 2025</figcaption></figure>
+                    <figure class="rv" style="--d:2"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Excellent Asana project manager and coach.”</blockquote><figcaption><b>Verified client</b>Asana project manager · Nov 2022</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec sec-tint bp-pick" id="pick-a-time">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="label"><i></i>Pick a time</span>
+                    <h2 class="h2">20 minutes. No slides.</h2>
+                    <p class="sub">Times show in your own timezone. The people on the call are the people who build your system.</p>
+                </div>
+                <!-- ================= CALENDAR SLOT =================
+                     Paste the NeetoCal inline embed code inside #calendar-embed, replacing .bp-hold.
+                     Until then the button opens the existing intake form, which hands over to the calendar. -->
+                <div class="bp-cal rv" id="calendar-embed">
+                    <div class="bp-hold">
+                        <span class="bp-hold-ic"><i data-lucide="calendar-check"></i></span>
+                        <b>Tell us about your brand, then pick a time.</b>
+                        <p>A 30 second form, then the calendar. We never share your details.</p>
+                        <button class="btn" onclick="openBookingModal('book_page', 'Free 20-min call')">Continue to pick a time <i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+                <p class="bp-fwd rv"><a href="mailto:?subject=KlarityOps.%20Worth%20a%2020%20min%20call.&amp;body=Saw%20this%20from%20KlarityOps.%20They%20take%20day%20to%20day%20operations%20off%20the%20founder%27s%20plate%20for%20ecommerce%20brands%20doing%20%2410M%20to%20%24100M.%0A%0AThey%20do%20free%2020%20minute%20calls.%20No%20slides.%20Page%20is%20here%3A%0A%0Ahttps%3A%2F%2Fklarityops.com%2Fbook">Forward this page to your cofounder or head of ops</a></p>
+            </div>
+        </section>
+
+        <section class="sec bp-not" id="book-cta">
+            <div class="wrap">
+                <div class="bp-loom rv">
+                    <div>
+                        <h2>Not ready to book? Get a free Loom of your setup.</h2>
+                        <p>Tell us about your brand and we send a 5 minute video with a personal look at your setup and the first three fixes. No call needed. It lands in your inbox within 2 working days.</p>
+                    </div>
+                    <div class="bp-loom-a">
+                        <button class="btn" onclick="openBookingModal('book_page_loom', 'Free Loom')">Send me my Loom <i data-lucide="arrow-right"></i></button>
+                        <p><a href="founder-dependency-check.html">Run the free founder dependency check</a> · <a href="case-studies.html">Read the case studies</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="mbar" id="mbar" aria-hidden="true">
+        <div><b>Book a free 20 min call</b><small>20 minutes. No slides.</small></div>
+        <button class="btn btn-sm" tabindex="-1" onclick="openBookingModal('mobile_sticky_bar', 'Free 20-min call')">Book <i data-lucide="arrow-right"></i></button>
+    </div>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div><a href="/" class="logo"><img src="assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a><p>Done for you ops for $10M+ ecommerce founders. Live in 30 days.</p></div>
+                <div><h4>Company</h4><a href="/#system">How it works</a><a href="asana.html">Asana builds</a><a href="clickup.html">ClickUp builds</a><a href="case-studies.html">Case studies</a><a href="/#engagement">Pricing</a><a href="team.html">Team</a></div>
+                <div><h4>Free tools</h4><a href="tools.html">All free tools</a><a href="founder-dependency-check.html">Founder dependency check</a><a href="weekly-scorecard.html">Weekly founder scorecard</a><a href="meeting-cost-calculator.html">Meeting cost calculator</a><a href="tools.html#kits">Template kits</a><a href="faq.html">FAQ</a></div>
+                <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="book.html">Book a free 20 min call</a><a href="roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio ↗</a></div>
+            </div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY MODAL ================= -->
+    <div id="cs-modal" class="modal-overlay" onclick="closeCaseStudy(event)" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" aria-hidden="true">
+        <div class="modal-panel cs-panel" id="cs-modal-panel"></div>
+    </div>
+
+    <!-- ================= SCREENSHOT LIGHTBOX ================= -->
+    <div id="lightbox" class="modal-overlay lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeLightbox()" aria-label="Close preview"><i data-lucide="x"></i></button>
+        <button class="lb-nav prev" type="button" onclick="lbStep(-1)" aria-label="Previous screen"><i data-lucide="chevron-left"></i></button>
+        <figure><img id="lightbox-img" src="data:," alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+        <button class="lb-nav next" type="button" onclick="lbStep(1)" aria-label="Next screen"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <!-- ================= VIDEO MODAL ================= -->
+    <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
+        <video id="hasan-video" controls playsinline preload="none" poster="assets/posters/hasan-intro.jpg" data-src="assets/video/hasan-intro.mp4"></video>
+    </div>
+
+    <!-- ================= FREE KIT MODAL ================= -->
+    <div id="kit-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="kit-title">
+        <div class="modal-panel kit-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free template kit</span>
+                    <h2 id="kit-title">Get <span id="kit-name">the kit</span>, plus the other 11.</h2>
+                </div>
+                <button type="button" class="x-btn" onclick="closeKitModal()" aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="kit-form" novalidate>
+                    <div class="fgrid">
+                        <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
+                        <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
+                        <div class="fg"><label for="kit-brand">Brand</label><input type="text" id="kit-brand" required placeholder="Your brand" autocomplete="organization"></div>
+                        <div class="fg"><label for="kit-role">Your role</label>
+                            <select id="kit-role" required><option value="">Select…</option><option>Founder / CEO</option><option>VP or Head of Ops</option><option>Marketing / Growth</option><option>Ops or project manager</option><option>Other</option></select></div>
+                        <div class="fg full"><label for="kit-rev">Annual revenue</label>
+                            <select id="kit-rev" required><option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option></select></div>
+                    </div>
+                    <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
+                    <button type="submit" id="kit-submit" class="btn btn-block">Get all 12 kits</button>
+                    <p class="form-note"><i data-lucide="lock"></i>One form opens every kit. We never share your details.</p>
+                </form>
+                <div id="kit-done" class="loom-thanks" hidden>
+                    <span class="lt-ic"><i data-lucide="check"></i></span>
+                    <h3>Done. All 12 kits are yours.</h3>
+                    <p>Open this one now. Every other kit on the page now opens straight away.</p>
+                    <a id="kit-open" class="btn" href="#" target="_blank" rel="noopener">Open the kit <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL ================= -->
+    <div id="booking-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="booking-modal-title">
+        <div class="modal-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free 20 minute call</span>
+                    <h2 id="booking-modal-title">Book your free call</h2>
+                    <p class="mp-sub">Four quick fields, then pick a time that suits you.</p>
+                </div>
+                <button type="button" class="x-btn" onclick="closeBookingModal()" aria-label="Close booking form"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <input type="hidden" id="ctaSource" value="general_cta">
+                    <input type="hidden" id="selectedOffer" value="Free 20-min call">
+                    <input type="hidden" id="originOffer" value="Free 20-min call">
+                    <input type="hidden" id="pageUrl">
+                    <input type="hidden" id="pageTitle">
+                    <input type="hidden" id="team" value="">
+                    <input type="hidden" id="tools" value="">
+
+                    <div class="form-step active" data-step="1">
+                        <div class="fgrid">
+                            <div class="fg full">
+                                <label for="selectedOfferDisplay">I’m interested in</label>
+                                <select id="selectedOfferDisplay" onchange="handleOfferChange(this.value)">
+                                    <option>Free Loom</option>
+                                    <option value="Free 20-min call" selected>Free 20 min call</option>
+                                </select>
+                            </div>
+                            <div class="fg">
+                                <label for="name">Full name</label>
+                                <input type="text" id="name" required placeholder="Jane Doe" autocomplete="name">
+                            </div>
+                            <div class="fg">
+                                <label for="email">Work email</label>
+                                <input type="email" id="email" required placeholder="jane@brand.com" autocomplete="email">
+                            </div>
+                            <div class="fg">
+                                <label for="brand">Brand</label>
+                                <input type="text" id="brand" required placeholder="Your brand" autocomplete="organization">
+                            </div>
+                            <div class="fg">
+                                <label for="rev">Annual revenue</label>
+                                <select id="rev" required>
+                                    <option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option>
+                                </select>
+                            </div>
+                            <div class="fg full">
+                                <label for="pain">What still lands on you? <span class="opt">Optional</span></label>
+                                <textarea id="pain" rows="2" placeholder="e.g. Every approval still comes back to me."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="stepBackBtn" onclick="prevFormStep()" class="btn btn-ghost hidden"><i data-lucide="arrow-left"></i>Back</button>
+                        <div class="right">
+                            <button type="button" id="stepNextBtn" onclick="nextFormStep()" class="btn">Continue <i data-lucide="arrow-right"></i></button>
+                            <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <p class="form-note"><i data-lucide="lock"></i>30 seconds. Next you pick a time. We never share your details.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Supabase client ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
+        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
+        // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
+        const GOOGLE_ADS_CONVERSION = '';
+        // Meta Pixel ID, digits only, e.g. '1234567890123456'
+        const META_PIXEL_ID = '1121491817533131';
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script src="assets/js/site.js"></script>
+</body>
+</html>
