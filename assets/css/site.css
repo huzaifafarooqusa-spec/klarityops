@@ -2025,3 +2025,48 @@ a.ccase { text-decoration: none; color: inherit; }
 @media (max-width: 620px) { .bp-cal { border-radius: 14px; } .bp-cal iframe { height: 780px; } }
 /* The booking page is the booking step, so the sticky bar is not needed there. */
 body:has(.bp-hero) .mbar { display: none; }
+
+/* Problem section as four plain cards (30 Nov). Replaces the rows with diagrams. */
+.pc-2 { color: var(--blue); }
+.pc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.pc-card { padding: 30px 24px 28px; border: 1px solid var(--line); border-radius: 18px; background: #fff; text-align: center; }
+.pc-card.pc-on { background: var(--blue-50); border-color: var(--blue-100); }
+.pc-ic { width: 48px; height: 48px; margin: 0 auto 18px; border-radius: 12px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+.pc-on .pc-ic { background: #fff; }
+.pc-ic .lucide { width: 22px; height: 22px; }
+.pc-card h3 { font-size: 1.2rem; line-height: 1.25; color: var(--ink); }
+.pc-card p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.pc-close { justify-content: center; }
+@media (max-width: 1040px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+    .pc-grid { grid-template-columns: 1fr; gap: 12px; }
+    .pc-card { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; text-align: left; padding: 20px 18px; }
+    .pc-ic { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+    .pc-card p { margin-top: 2px; }
+}
+
+/* Case study pages (30 Nov v2): the case study modal design, laid out as a page,
+   in the order company, problem, what we did, what changed, evidence. */
+.cpg { padding-top: 28px; }
+.cpg-wrap { max-width: 908px; }
+.cpg .tl-back { margin-bottom: 16px; }
+.cpg-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.cpg-card .cs-top img { height: 34px; }
+.cpg-card h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.14; }
+.cpg-card .cs-lead { font-size: 18px; }
+.cpg-s { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+.cpg-s > h2 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 12px; }
+.cpg-s.cs-block { margin-top: 34px; }
+.cpg-co { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 15.5px; color: var(--muted); }
+.cpg-co b { color: var(--ink); margin-right: 4px; }
+.cpg-s .cs-why { margin-top: 16px; }
+.cs-did .lucide { color: var(--green); }
+.cpg-s .cs-steps { margin-top: 6px; }
+.cpg-s .cs-route { margin-top: 4px; }
+.cpg-card .cs-shot { margin: 30px -30px 0; }
+.cpg-card .cs-cta { margin-top: 30px; }
+.cpg-card .cs-cta .btn { text-decoration: none; }
+.cpg + .cp-more { margin-top: 24px; }
+@media (max-width: 560px) { .cpg-card .cs-shot { margin: 24px -20px 0; } .cpg-card { border-radius: 18px; } }
+.cpg-co { gap: 8px 26px; }
+@media (max-width: 560px) { .cpg-co { display: grid; gap: 6px; } }
