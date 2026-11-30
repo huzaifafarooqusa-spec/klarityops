@@ -472,7 +472,7 @@ function openCaseStudy(key) {
             <div class="cs-steps"><h3>How we worked</h3><ol>${d.steps.map((t, i) => `<li style="--i:${i}"><span class="st-dot">${i + 1}</span><b>${names[i]}</b><small>${subs[i]}</small><p>${t}</p></li>`).join('')}</ol></div>
             <figure class="cs-shot"><button type="button" class="zoomable" data-full="${d.shot.src}" data-title="${d.client}: ${d.shot.real ? 'real workspace' : 'illustrative view'}"><img src="${d.shot.src}" alt="${d.shot.cap}"><span class="shot-tag${d.shot.real ? ' real' : ''}">${d.shot.real ? 'Real screen · data blurred' : 'Demo workspace view'}</span></button><figcaption>${d.shot.cap}</figcaption></figure>
             <p class="cs-note"><i data-lucide="info"></i><span>${d.note}</span></p>
-            <div class="cs-cta"><div><b>Still the answer to every question?</b><span>20 minutes. No slides.</span></div><button class="btn" onclick="closeCaseStudy(); openBookingModal('case_study_modal', 'Free 20-min call');">Book a free 20 min call <i data-lucide="arrow-right"></i></button></div>
+            <div class="cs-cta"><div><b>Still the answer to every question?</b><span>20 minutes, with the people who build it.</span></div><button class="btn" onclick="closeCaseStudy(); openBookingModal('case_study_modal', 'Free 20-min call');">Book a free 20 min call <i data-lucide="arrow-right"></i></button></div>
         </div>`;
     if (window.lucide) lucide.createIcons();
     csPanel.scrollTop = 0;

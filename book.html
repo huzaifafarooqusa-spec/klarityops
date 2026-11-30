@@ -82,7 +82,7 @@
     </script>
 
     <title>Book a Free 20 Min Call | KlarityOps</title>
-    <meta name="description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <meta name="description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -94,14 +94,14 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="KlarityOps">
     <meta property="og:title" content="Book a Free 20 Min Call | KlarityOps">
-    <meta property="og:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <meta property="og:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit.">
     <meta property="og:url" content="https://klarityops.com/book">
     <meta property="og:image" content="https://klarityops.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Book a Free 20 Min Call | KlarityOps">
-    <meta name="twitter:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit. No slides.">
+    <meta name="twitter:description" content="20 minutes with an operator. We listen, share how we would look at your setup, and tell you if we are a fit.">
     <meta name="twitter:image" content="https://klarityops.com/og-image.jpg">
 
     <script type="application/ld+json">
@@ -223,59 +223,47 @@
     </div>
 
     <main id="main-content">
-        <section class="hero phero bp-hero">
-            <div class="wrap">
-                <ul class="bp-team rv">
-                    <li><img src="assets/team/hasan-ijaz.jpg" alt="" width="72" height="72"><b>Hasan Ijaz</b><span>Founder &amp; Strategy Lead</span></li>
-                    <li><img src="assets/team/amna-qaisar.jpg" alt="" width="72" height="72"><b>Amna Qaisar</b><span>Operations &amp; Asana Specialist</span></li>
-                    <li><img src="assets/team/huzaifa-farooq.jpg" alt="" width="72" height="72"><b>Huzaifa Farooq</b><span>Operations &amp; Asana Specialist</span></li>
-                </ul>
-                <h1 class="rv" style="--d:1">Talk to <span class="hl">an operator.</span></h1>
-                <p class="lead rv" style="--d:2">20 minutes. We listen, share how we would look at your setup, and tell you if we are a fit.</p>
-                <div class="hero-ctas rv" style="--d:3"><a class="btn" href="#pick-a-time">Book a free 20 min call <i data-lucide="arrow-down"></i></a></div>
-                <p class="dry rv" style="--d:3">Pick a time below.</p>
-                <ul class="bp-stats rv" style="--d:4">
-                    <li><b>6+</b><span>years leading ops and projects</span></li>
-                    <li><b>35+</b><span>brands from $2M to $100M</span></li>
-                    <li><b>4x</b><span>Asana certified, and ClickUp certified</span></li>
-                </ul>
-            </div>
-        </section>
+        <section class="bk">
+            <div class="wrap bk-grid">
+                <div class="bk-head">
+                    <ul class="bk-faces rv" aria-label="The people on your call">
+                        <li><img src="assets/team/hasan-ijaz.jpg" alt="Hasan Ijaz" width="48" height="48"></li>
+                        <li><img src="assets/team/amna-qaisar.jpg" alt="Amna Qaisar" width="48" height="48"></li>
+                        <li><img src="assets/team/huzaifa-farooq.jpg" alt="Huzaifa Farooq" width="48" height="48"></li>
+                        <li class="bk-faces-t"><b>Hasan, Amna or Huzaifa</b><span>The people on the call build your system</span></li>
+                    </ul>
+                    <h1 class="rv" style="--d:1">Talk to <span class="hl">an operator.</span></h1>
+                    <p class="lead rv" style="--d:2">A free 20 minute call. We listen, share how we would look at your setup, and tell you if we are a fit.</p>
+                </div>
 
-        <section class="sec bp-sec">
-            <div class="wrap bp-wrap">
-                <div class="bp-expect rv">
-                    <span class="label"><i></i>What you can expect</span>
-                    <ol>
-                        <li><b>We listen for most of it.</b><p>Your business, your team, and where the work waits on you.</p></li>
-                        <li><b>We share how we would look at it.</b><p>What we would check first, what is normal at your stage, and what is not.</p></li>
-                        <li><b>We tell you if we are a fit.</b><p>If we are not, we say so on the call and point you to our free tools.</p></li>
-                    </ol>
-                    <p class="bp-who">You speak to an operator who ran ops inside a brand that grew past $100M. Bring the messy version. We prefer it.</p>
+                <div class="bk-cal rv" style="--d:2" id="pick-a-time">
+                    <div class="bk-cal-h"><span><i data-lucide="calendar-check"></i>Pick a time</span><small>Shown in your timezone</small></div>
+                    <!-- ================= CALENDAR =================
+                         NeetoCal inline embed. To change the calendar, swap the iframe src. -->
+                    <div class="bp-cal" id="calendar-embed">
+                        <iframe allowfullscreen height="760" width="100%" frameborder="0" title="Pick a time for your free 20 min call" loading="lazy" src="https://thexponent.neetocal.com/embed/52944142-ea8f-45de-8075-a24a55661aa1?embedType=iframe" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="bp-alt">Calendar not loading? <button type="button" class="tl-link" onclick="openBookingModal('book_page_fallback', 'Free 20-min call')">Send us your details instead</button></p>
                 </div>
-                <div class="bp-quotes">
-                    <span class="label rv"><i></i>What clients say</span>
-                    <figure class="rv"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Excellent work. He brought our vision to life. Our workflows are better because of his expertise and skill.”</blockquote><figcaption><b>Verified client</b>Asana / Trello project · Dec 2024</figcaption></figure>
-                    <figure class="rv" style="--d:1"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Great working with Hasan. He is patient, consistent in communication and follow through. Thank you Hasan!”</blockquote><figcaption><b>Verified client</b>Asana OKR &amp; workflow setup · Nov 2025</figcaption></figure>
-                    <figure class="rv" style="--d:2"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Excellent Asana project manager and coach.”</blockquote><figcaption><b>Verified client</b>Asana project manager · Nov 2022</figcaption></figure>
-                </div>
-            </div>
-        </section>
 
-        <section class="sec sec-tint bp-pick" id="pick-a-time">
-            <div class="wrap">
-                <div class="sec-head rv">
-                    <span class="label"><i></i>Pick a time</span>
-                    <h2 class="h2">20 minutes. <span class="hl">No slides.</span></h2>
-                    <p class="sub">Times show in your own timezone. The people on the call are the people who build your system.</p>
+                <div class="bk-side">
+                    <div class="bk-expect rv">
+                        <span class="label"><i></i>On the call</span>
+                        <ol>
+                            <li><b>We listen for most of it.</b><p>Your business, your team, and where the work waits on you.</p></li>
+                            <li><b>We share how we would look at it.</b><p>What we would check first, what is normal at your stage, and what is not.</p></li>
+                            <li><b>We tell you if we are a fit.</b><p>If we are not, we say so on the call and point you to our free tools.</p></li>
+                        </ol>
+                    </div>
+                    <ul class="bk-stats rv">
+                        <li><b>6+</b><span>years leading ops and projects</span></li>
+                        <li><b>35+</b><span>brands from $2M to $100M</span></li>
+                        <li><b>4x</b><span>Asana certified, and ClickUp certified</span></li>
+                    </ul>
+                    <figure class="bk-quote rv"><span class="stars" aria-label="5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span><blockquote>“Great working with Hasan. He is patient, consistent in communication and follow through. Thank you Hasan!”</blockquote><figcaption><b>Verified client</b>Asana OKR &amp; workflow setup · Nov 2025</figcaption></figure>
+                    <p class="bk-who rv">Bring the messy version. We prefer it.</p>
+                    <p class="bp-fwd bk-fwd rv"><a href="mailto:?subject=KlarityOps.%20Worth%20a%2020%20min%20call.&amp;body=Saw%20this%20from%20KlarityOps.%20They%20take%20day%20to%20day%20operations%20off%20the%20founder%27s%20plate%20for%20ecommerce%20brands%20doing%20%2410M%20to%20%24100M.%0A%0AThey%20do%20free%2020%20minute%20calls.%20Page%20is%20here%3A%0A%0Ahttps%3A%2F%2Fklarityops.com%2Fbook">Forward this page to your cofounder or head of ops</a></p>
                 </div>
-                <!-- ================= CALENDAR =================
-                     NeetoCal inline embed. To change the calendar, swap the iframe src. -->
-                <div class="bp-cal rv" id="calendar-embed">
-                    <iframe allowfullscreen height="717" width="100%" frameborder="0" title="Pick a time for your free 20 min call" loading="lazy" src="https://thexponent.neetocal.com/embed/52944142-ea8f-45de-8075-a24a55661aa1?embedType=iframe" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-                <p class="bp-alt rv">Calendar not loading? <button type="button" class="tl-link" onclick="openBookingModal('book_page_fallback', 'Free 20-min call')">Send us your details instead</button></p>
-                <p class="bp-fwd rv"><a href="mailto:?subject=KlarityOps.%20Worth%20a%2020%20min%20call.&amp;body=Saw%20this%20from%20KlarityOps.%20They%20take%20day%20to%20day%20operations%20off%20the%20founder%27s%20plate%20for%20ecommerce%20brands%20doing%20%2410M%20to%20%24100M.%0A%0AThey%20do%20free%2020%20minute%20calls.%20No%20slides.%20Page%20is%20here%3A%0A%0Ahttps%3A%2F%2Fklarityops.com%2Fbook">Forward this page to your cofounder or head of ops</a></p>
             </div>
         </section>
 
@@ -295,7 +283,7 @@
         </section>
     </main>
     <div class="mbar" id="mbar" aria-hidden="true">
-        <div><b>Book a free 20 min call</b><small>20 minutes. No slides.</small></div>
+        <div><b>Book a free 20 min call</b><small>20 minutes, with the people who build it.</small></div>
         <button class="btn btn-sm" tabindex="-1" onclick="openBookingModal('mobile_sticky_bar', 'Free 20-min call')">Book <i data-lucide="arrow-right"></i></button>
     </div>
 
