@@ -368,7 +368,7 @@ videoModal.addEventListener('click', (e) => { if (e.target === videoModal) close
 /* ---------------- Case study data ---------------- */
 const csData = {
     pridola: {
-        client: 'Pridola', industry: 'E-commerce · Shopify Plus', logo: 'assets/logos/pridola-design.png', badge: 'Client-reported result',
+        client: 'Pridola', industry: 'Ecommerce · Shopify Plus', logo: 'assets/logos/pridola-design.png', badge: 'Client-reported result',
         route: { nodes: ['', '', '', '', '', '', '', ''], before: 'Weekly status meeting', after: 'Live Asana dashboard', bcap: '8 people, 60 minutes, every week, to learn status.', acap: 'Status lives on one dashboard. Nobody has to ask.' },
         steps: [ 'Mapped what the weekly meeting was really used for, person by person.', 'Built a live dashboard, automated task status and a swim lane per contributor.', 'Launched it with the team, then retired the meeting.' ],
         headline: 'The weekly status meeting was deleted',
@@ -448,7 +448,7 @@ function openCaseStudy(key) {
     const d = csData[key];
     if (!d) return;
     csReturn = document.activeElement;
-    const names = ['Klarity', 'Kontrol', 'Kompound'], subs = ['Map it', 'Build it', 'Hand it over'];
+    const names = ['Klarity', 'Kontrol', 'Kompounding'], subs = ['See it', 'Run it', 'Improve it'];
     csPanel.innerHTML = `
         <div class="cs-top">${d.logo ? `<img src="${d.logo}" alt="${d.client}">` : `<b>${d.client}</b>`}<div class="cs-top-r"><span class="tag">${d.industry}</span><button class="x-btn" onclick="closeCaseStudy()" aria-label="Close case study"><i data-lucide="x"></i></button></div></div>
         <div class="cs-body cs-v2">
@@ -469,7 +469,7 @@ function openCaseStudy(key) {
             <div class="cs-steps"><h3>How we worked</h3><ol>${d.steps.map((t, i) => `<li style="--i:${i}"><span class="st-dot">${i + 1}</span><b>${names[i]}</b><small>${subs[i]}</small><p>${t}</p></li>`).join('')}</ol></div>
             <figure class="cs-shot"><button type="button" class="zoomable" data-full="${d.shot.src}" data-title="${d.client}: ${d.shot.real ? 'real workspace' : 'illustrative view'}"><img src="${d.shot.src}" alt="${d.shot.cap}"><span class="shot-tag${d.shot.real ? ' real' : ''}">${d.shot.real ? 'Real screen · data blurred' : 'Demo workspace view'}</span></button><figcaption>${d.shot.cap}</figcaption></figure>
             <p class="cs-note"><i data-lucide="info"></i><span>${d.note}</span></p>
-            <div class="cs-cta"><div><b>Where do your launches leak?</b><span>20 minutes. You leave with the first three fixes.</span></div><button class="btn" onclick="closeCaseStudy(); openBookingModal('case_study_modal', 'Free 20-Min Fit Call');">Book a free 20-min call <i data-lucide="arrow-right"></i></button></div>
+            <div class="cs-cta"><div><b>Still the answer to every question?</b><span>20 minutes. No slides.</span></div><button class="btn" onclick="closeCaseStudy(); openBookingModal('case_study_modal', 'Free 20-min call');">Book a free 20-min call <i data-lucide="arrow-right"></i></button></div>
         </div>`;
     if (window.lucide) lucide.createIcons();
     csPanel.scrollTop = 0;
@@ -542,13 +542,16 @@ function prevFormStep() {
 
 // Default offer is the free fit call: the entry point to every engagement,
 // and what all paid ads promise. Pricing CTAs pass their own offer.
-const DEFAULT_OFFER = 'Free 20-Min Fit Call';
+const DEFAULT_OFFER = 'Free 20-min call';
+// Old offer names still arrive from saved ads and links. Map them to the current names.
+const OFFER_ALIASES = { 'free 20-min fit call': 'Free 20-min call', 'free launch leak loom': 'Free Loom', 'free 5-min loom': 'Free Loom' };
+const canonOffer = (o) => OFFER_ALIASES[String(o || '').trim().toLowerCase()] || o;
 
 function handleOfferChange(nextOffer) {
-    const normalizedOffer = nextOffer || DEFAULT_OFFER;
+    const normalizedOffer = canonOffer(nextOffer) || DEFAULT_OFFER;
     document.getElementById('selectedOffer').value = normalizedOffer;
     document.getElementById('selectedOfferDisplay').value = normalizedOffer;
-    const loom = normalizedOffer === 'Free Launch Leak Loom';
+    const loom = normalizedOffer === 'Free Loom';
     submitBtn.textContent = loom ? 'Send me my Loom' : 'Continue to pick a time';
     const note = document.querySelector('#klarity-intake .form-note');
     if (note) note.lastChild.textContent = loom ? ' 30 seconds. No call needed: the video lands in your inbox within 2 working days.' : ' 30 seconds. Next you pick a time. We never share your details.';
@@ -556,7 +559,7 @@ function handleOfferChange(nextOffer) {
 
 function setBookingContext(source, offer) {
     const normalizedSource = source || 'generic_cta';
-    const normalizedOffer = offer || DEFAULT_OFFER;
+    const normalizedOffer = canonOffer(offer) || DEFAULT_OFFER;
     document.getElementById('ctaSource').value = normalizedSource;
     document.getElementById('originOffer').value = normalizedOffer;
     document.getElementById('pageUrl').value = window.location.href;
@@ -589,14 +592,15 @@ function openBookingModal(source, offer) {
 //   #book                                → same as ?book=1
 window.addEventListener('load', function openFromUrl() {
     const VALID_OFFERS = [
-        'Free 20-Min Fit Call',
-        'Free Launch Leak Loom',
+        'Free 20-min call',
+        'Free Loom',
     ];
     const params = new URLSearchParams(window.location.search);
     const wantsBooking = params.get('book') === '1' || window.location.hash === '#book';
     if (!wantsBooking) return;
     const rawOffer = (params.get('offer') || '').trim();
-    const offer = VALID_OFFERS.find(function (o) { return o.toLowerCase() === rawOffer.toLowerCase(); }) || DEFAULT_OFFER;
+    const wanted = String(canonOffer(rawOffer)).toLowerCase();
+    const offer = VALID_OFFERS.find(function (o) { return o.toLowerCase() === wanted; }) || DEFAULT_OFFER;
     const src = (params.get('src') || 'url_deeplink').slice(0, 60);
     openBookingModal(src, offer);
 });
@@ -646,7 +650,7 @@ function showLoomThanks(addr) {
     const body = bookingModal.querySelector('.mp-body');
     const safe = String(addr || '').replace(/[<>&"]/g, '');
     body.querySelectorAll(':scope > *').forEach((el) => { el.hidden = true; });
-    body.insertAdjacentHTML('beforeend', `<div class="loom-thanks"><span class="lt-ic"><i data-lucide="video"></i></span><h3>Got it. Your Loom is on its way.</h3><p>Within 2 working days we’ll send a 5-minute video to <b>${safe}</b>, showing where your launches are likely to leak and the first three fixes.</p><button type="button" class="btn btn-ghost" onclick="closeBookingModal()">Close</button></div>`);
+    body.insertAdjacentHTML('beforeend', `<div class="loom-thanks"><span class="lt-ic"><i data-lucide="video"></i></span><h3>Got it. Your Loom is on its way.</h3><p>Within 2 working days we’ll send a 5-minute video to <b>${safe}</b>, with a personal look at your setup and the first three fixes.</p><button type="button" class="btn btn-ghost" onclick="closeBookingModal()">Close</button></div>`);
     if (window.lucide) lucide.createIcons();
     submitBtn.textContent = 'Send me my Loom';
     [submitBtn, stepNextBtn, stepBackBtn].forEach((b) => { b.disabled = false; });
@@ -774,7 +778,7 @@ async function submitForm(e) {
     const emailEnc = encodeURIComponent(row.email);
     const bookingUrl = `https://thexponent.neetocal.com/discovery-call?name=${nameEnc}&email=${emailEnc}`;
 
-    const isLoom = row.selected_offer === 'Free Launch Leak Loom';
+    const isLoom = row.selected_offer === 'Free Loom';
 
     let redirected = false;
     const go = function () {

@@ -1613,3 +1613,87 @@ footer { background: var(--navy); color: #AEBADA; margin-top: 104px; padding: 64
     .bl-close a { display: flex; margin: 14px 0 0; }
     .beliefs li.b2 figure { order: 0; }
 }
+
+/* =====================================================================
+   Brand Book v0.2 (Nov 2026) layer. Loaded last on purpose.
+   Rules: flat surfaces, no glows, gradients only for the highlighter,
+   one yellow moment per view, the Stop / K-Strip / Seal / end-stop.
+   ===================================================================== */
+@font-face { font-family: 'Cabinet Grotesk'; src: url('../fonts/CabinetGrotesk-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('../fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root {
+    --ko-blue: #2F5BFF; --ko-navy: #0A1A3F; --ko-yellow: #FFE14D; --ko-white: #FFFFFF; --ko-bg-2: #F5F7FC;
+    --on-navy: #DCE3F5; --on-navy-2: #93A0BD;
+    --ease-standard: cubic-bezier(.2, .7, .2, 1); --ease-tick: cubic-bezier(.3, 1.5, .5, 1);
+    --dur-micro: 180ms; --dur-move: 400ms; --dur-draw: 600ms; --dur-fill: 1400ms;
+}
+h1, h2, h3, .h2 { letter-spacing: -.02em; }
+
+/* No glows, no decorative washes */
+.label i { box-shadow: none; }
+.btn:hover, .btn-white, .btn-white:hover { box-shadow: none; }
+.hero { background: var(--ko-white); }
+.beliefs { background: var(--ko-navy); }
+.beliefs figure { background: rgba(255,255,255,.04); }
+.results { background: var(--ko-navy); }
+.pain::before, .pain::after, .demo::before, .fit::before { display: none; }
+.hs-t .app-ic { background: var(--ko-blue); } .hs-m .app-ic { background: var(--ko-yellow); } .hs-p .app-ic { background: var(--ko-navy); }
+.plan.feat { box-shadow: none; }
+
+/* Closing CTA: navy statement, lowercase headline, the Stop */
+.cta-box { background: var(--ko-navy); border-radius: 32px; }
+.cta-box::before, .cta-box::after { display: none; }
+.cta-box p { color: var(--on-navy); }
+.cta-box .dry-w { margin-top: 16px; font-size: 15px; color: var(--on-navy-2); }
+.btn-white { color: var(--ko-navy); }
+.btn-white:hover { background: var(--ko-bg-2); color: var(--ko-navy); }
+.lc { text-transform: none; letter-spacing: -.02em; font-weight: 800; }
+.stop { color: var(--ko-yellow); }
+.sec:not(.beliefs) .stop.on-white, .stop.on-white { color: var(--ko-blue); }
+
+/* One dry line under the button */
+.dry { margin-top: 12px; font-size: 15px; color: var(--muted); }
+@media (max-width: 760px) { .dry { text-align: center; } }
+
+/* K-Strip: three pills and a dot. Long segment first. */
+.kstrip { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; }
+.kstrip i { display: block; height: 10px; border-radius: 999px; }
+.kstrip i:nth-child(1) { width: 120px; background: var(--ko-blue); }
+.kstrip i:nth-child(2) { width: 58px; background: var(--ko-navy); }
+.kstrip i:nth-child(3) { width: 28px; background: var(--line-2); }
+.kstrip b { width: 10px; height: 10px; border-radius: 50%; background: var(--ko-yellow); box-shadow: 0 0 0 1.5px var(--ink) inset; }
+.sec-head .kstrip { justify-content: center; }
+.kstrip i { transform-origin: left; }
+.in .kstrip i, .kstrip.in i { animation: ko-bar var(--dur-draw) var(--ease-standard) both; }
+.in .kstrip i:nth-child(2) { animation-delay: 80ms; } .in .kstrip i:nth-child(3) { animation-delay: 160ms; }
+@keyframes ko-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The Seal: day-30 stamp, navy text on yellow, rotated -12deg */
+.plan .seal { position: absolute; top: -26px; right: -14px; width: 88px; height: 88px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+    background: var(--ko-yellow); color: var(--ko-navy); font-family: var(--display); font-weight: 800; font-size: 22px; line-height: .95;
+    box-shadow: 0 0 0 3px var(--ko-yellow), 0 0 0 5px var(--ko-navy); border: 3px solid var(--ko-navy); transform: rotate(-12deg); z-index: 2; }
+.plan .seal small { font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: 0; }
+@media (max-width: 760px) { .plan .seal { width: 72px; height: 72px; font-size: 18px; top: -18px; right: -6px; } }
+
+/* Two guarantees */
+.gs-grid.gs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .gs-grid.gs-2 { grid-template-columns: 1fr; } }
+
+/* End-stop: bar plus check closes the page */
+.foot-bot .endstop { display: inline-flex; align-items: center; gap: 8px; }
+.endstop i { display: block; width: 84px; height: 6px; border-radius: 999px; background: var(--ko-blue); }
+.endstop b { width: 16px; height: 12px; border: solid var(--ko-yellow); border-width: 0 0 4px 4px; transform: rotate(-45deg) translate(1px,-3px); border-radius: 1px; }
+
+/* 404 */
+.nf { min-height: 70vh; display: grid; place-items: center; text-align: left; background: var(--ko-navy); color: var(--on-navy); }
+.nf .wrap { max-width: 880px; }
+.nf .code { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 14vw, 10rem); line-height: .9; color: #fff; }
+.nf h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); margin-top: 18px; }
+.nf p { margin-top: 14px; font-size: 19px; }
+.nf .btn { margin-top: 30px; }
+
+@media (prefers-reduced-motion: reduce) { .kstrip i { animation: none !important; transform: none; } }
+/* Pricing view: the Seal is the one yellow moment */
+.plan.feat li .lucide { color: #85A0FF; }
+.gs-n { background: var(--ko-navy); color: #fff; }
+@media (max-width: 760px) { .hero .dry { order: 4; margin-top: 10px; } .hero .facts { order: 5; } }
