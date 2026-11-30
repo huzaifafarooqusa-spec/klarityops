@@ -2105,3 +2105,10 @@ body:has(.bp-hero) .mbar { display: none; }
 .cta-box p, .bp-loom p, .cs-cta span, .mg-feat span { color: var(--on-navy); }
 /* Alignment: the hero facts row is one line on desktop, so its divider runs the full length of the row. */
 @media (min-width: 1101px) { .hero .facts { width: max-content; } }
+
+/* Yellow pass (30 Nov): one yellow moment in every view (brand book).
+   Headlines use the highlighter (.hl). On navy, the yellow is the text itself. */
+.y { color: var(--ko-yellow); }
+.bp-expect li::before { background: var(--ko-yellow); color: var(--ko-navy); }
+.tl-box { border-top: 4px solid var(--ko-yellow); }
+.sec-head .hl, .cp-more .hl { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
