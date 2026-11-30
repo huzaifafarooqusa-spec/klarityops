@@ -1701,3 +1701,11 @@ h1, h2, h3, .h2 { letter-spacing: -.02em; }
 .plan.feat li .lucide { color: #85A0FF; }
 .gs-n { background: var(--ko-navy); color: #fff; }
 @media (max-width: 760px) { .hero .dry { order: 4; margin-top: 10px; } .hero .facts { order: 5; } }
+
+/* Readability pass (30 Nov): headlines were too tight. Looser tracking and line-height. */
+h1, h2, h3, .h2, .lc { letter-spacing: -.005em; }
+.hero h1 { line-height: 1.14; }
+.h2, .cta-box h2, .beliefs h2 { line-height: 1.16; }
+h3 { line-height: 1.25; }
+.stat b, .plan .price, .proofrow b, .logo span { letter-spacing: -.005em; }
+@media (max-width: 760px) { .hero h1 { line-height: 1.16; } }
