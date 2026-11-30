@@ -1953,7 +1953,7 @@ a.ccase { text-decoration: none; color: inherit; }
 .bp-quotes blockquote { margin: 10px 0 0; font: 500 1.15rem/1.5 var(--display); color: var(--ink); }
 .bp-quotes figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .bp-quotes figcaption b { color: var(--ink); margin-right: 8px; }
-.bp-cal { max-width: 860px; margin: 0 auto; min-height: 420px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow-sm); display: grid; overflow: hidden; }
+.bp-cal { max-width: 860px; margin: 0 auto; min-height: 420px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow-sm); overflow: hidden; }
 .bp-hold { place-self: center; text-align: center; padding: 48px 28px; max-width: 460px; }
 .bp-hold-ic { width: 60px; height: 60px; margin: 0 auto 18px; border-radius: 16px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
 .bp-hold-ic .lucide { width: 28px; height: 28px; }
@@ -2013,3 +2013,15 @@ a.ccase { text-decoration: none; color: inherit; }
     .bp-hero .dry { order: 5; } .bp-stats, .cp-facts { order: 6; margin-top: 26px; }
     .tl-hero .facts { order: 6; }
 }
+
+/* Take away template under a tool */
+.tl-take { margin-top: 28px; }
+.tl-take .kit-feat .kit-t span { color: var(--on-navy); }
+
+/* Booking page: NeetoCal inline embed */
+.bp-cal iframe { display: block; width: 100%; height: 717px; border: 0; }
+.bp-alt { margin-top: 16px; text-align: center; font-size: 15px; color: var(--muted); }
+.bp-alt .tl-link { color: var(--blue-700); }
+@media (max-width: 620px) { .bp-cal { border-radius: 14px; } .bp-cal iframe { height: 780px; } }
+/* The booking page is the booking step, so the sticky bar is not needed there. */
+body:has(.bp-hero) .mbar { display: none; }
