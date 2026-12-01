@@ -2389,3 +2389,40 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
 .cpg-s .cs-steps li { padding-top: 34px; }
 .cpg-co { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 @media (max-width: 560px) { .cpg-co { grid-template-columns: 1fr; } }
+
+/* Hero floating figures (1 Dec): $100M+ badge and two short reviews around the hero video.
+   Desktop: they float on the corners, clear of the board. Below 1040px they sit in a row under the video. */
+.hf-set { position: absolute; inset: 0; pointer-events: none; }
+.hf { position: absolute; z-index: 2; pointer-events: auto; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(10, 26, 63, .35); animation: hfFloat 6s ease-in-out infinite; }
+.hf-fig { top: -34px; left: -30px; padding: 12px 16px; background: var(--ko-yellow); border-color: transparent; text-align: left; }
+.hf-fig b { display: block; font: 800 1.9rem/1 var(--display); color: var(--ko-navy); letter-spacing: -.01em; }
+.hf-fig span { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--ko-navy); }
+.hf-rev { width: 248px; padding: 14px 16px; text-align: left; }
+.hf-r1 { top: -46px; right: -22px; animation-delay: -2s; }
+.hf-r2 { bottom: -58px; left: -44px; animation-delay: -4s; }
+.hf-stars { display: block; font-size: 13px; letter-spacing: 2px; color: #F5B301; line-height: 1; }
+.hf-rev blockquote { margin: 8px 0 0; font: 600 14.5px/1.4 var(--display); color: var(--ink); }
+.hf-rev figcaption { display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; align-items: center; margin-top: 10px; }
+.hf-rev figcaption i { grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--ko-yellow); font: 700 12px/28px var(--display); font-style: normal; text-align: center; }
+.hf-rev figcaption b { font-size: 13px; color: var(--ink); line-height: 1.2; }
+.hf-rev figcaption small { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+@keyframes hfFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .hf { animation: none; } }
+@media (max-width: 1040px) {
+    .hf-set { position: static; display: grid; grid-template-columns: auto 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .hf { position: static; animation: none; }
+    .hf-rev { width: auto; }
+}
+@media (max-width: 760px) {
+    .hf-set { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hf-fig { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; }
+    .hf-fig b { font-size: 1.5rem; }
+    .hf-fig span { margin: 0; font-size: 13px; }
+    .hf-rev { padding: 12px; }
+    .hf-rev blockquote { font-size: 13.5px; }
+}
+@media (min-width: 1041px) {
+    .hf-r1 { top: -118px; right: -18px; }
+    .hf-r2 { bottom: -84px; left: auto; right: -34px; }
+    .hf-fig { top: -30px; left: -34px; }
+}
