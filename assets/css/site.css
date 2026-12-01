@@ -2300,3 +2300,15 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
 .bk-cal .bp-alt .tl-link { color: var(--blue-700); }
 .bk-cal-h span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ko-yellow); box-shadow: 0 0 0 3px rgba(255, 225, 77, .35); margin-left: 4px; }
 @media (max-width: 960px) { .bk-cal .bp-cal iframe { height: 1180px; } }
+/* Book page faces (1 Dec): true circles, no squeeze, clean overlap ring */
+.bk-faces { gap: 0; }
+.bk-faces li { flex: none; }
+.bk-faces li img { box-sizing: content-box; flex: none; width: 52px; height: 52px; min-width: 52px; margin-left: -14px; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgba(10, 26, 63, .5); background: var(--navy); }
+.bk-faces li:first-child img { margin-left: 0; }
+.bk-faces li:nth-child(1) { position: relative; z-index: 3; }
+.bk-faces li:nth-child(2) { position: relative; z-index: 2; }
+.bk-faces li:nth-child(3) { position: relative; z-index: 1; }
+.bk-faces-t { flex: 1 1 auto !important; min-width: 0; margin-left: 16px; padding-left: 16px; border-left: 2px solid var(--ko-yellow); }
+.bk-faces-t b { font: 700 1.05rem/1.25 var(--display); }
+.bk-faces-t span { margin-top: 2px; font-size: 14px; }
+@media (max-width: 560px) { .bk-faces li img { width: 44px; height: 44px; min-width: 44px; margin-left: -12px; } .bk-faces-t { margin-left: 12px; padding-left: 12px; } .bk-faces-t b { font-size: .98rem; } }
