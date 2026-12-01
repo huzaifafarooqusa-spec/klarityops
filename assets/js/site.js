@@ -911,6 +911,7 @@ document.querySelectorAll('.art').forEach((art) => {
     document.querySelectorAll('a.kit').forEach((a) => {
         a.addEventListener('click', (e) => {
             if (unlocked()) return;               // already signed up: open the kit straight away
+            if ('guide' in a.dataset) return;     // has its own guide landing page
             e.preventDefault();
             openKit(a.querySelector('.kit-t b').textContent, a.href, a);
         });
@@ -971,5 +972,88 @@ document.querySelectorAll('.art').forEach((art) => {
         document.getElementById('kit-open').href = kitUrl;
         form.hidden = true; done.hidden = false;
         document.getElementById('kit-open').focus();
+    });
+})();
+
+/* ---------------- Guide landing page: tablet slideshow + three field form ----------------
+   Same Supabase table and Sheet mirror as the other forms, tagged "Guide: <name>".
+   On success it unlocks every template kit and goes to the thank you page. */
+(function guidePage() {
+    const screen = document.querySelector('.gd-screen');
+    if (screen && !REDUCED) {
+        const imgs = [...screen.querySelectorAll('img')], dots = [...document.querySelectorAll('.gd-dots i')];
+        const pg = document.querySelector('.gd-pg b');
+        let i = 0;
+        setInterval(() => {
+            if (document.hidden) return;
+            imgs[i].classList.remove('on'); dots[i]?.classList.remove('on');
+            i = (i + 1) % imgs.length;
+            imgs[i].classList.add('on'); dots[i]?.classList.add('on');
+            if (pg) pg.textContent = i + 1;
+        }, 2800);
+    }
+
+    const who = document.getElementById('gd-who');
+    if (who) {
+        let n = '';
+        try { n = sessionStorage.getItem('ko_guide_name') || ''; } catch (e) { /* private mode */ }
+        n = n.replace(/[^\p{L}\p{M}' ]/gu, '').trim().slice(0, 24);
+        if (n) who.textContent = ', ' + n;
+    }
+
+    const form = document.getElementById('guide-form');
+    if (!form) return;
+    const btn = document.getElementById('gd-submit'), err = document.getElementById('gd-err');
+    const guide = form.dataset.guide, next = form.dataset.next;
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const label = btn.innerHTML;
+        btn.disabled = true; btn.textContent = 'Saving…'; err.hidden = true;
+        const row = Object.assign({
+            full_name: document.getElementById('gd-name').value.trim(),
+            email: document.getElementById('gd-mail').value.trim(),
+            brand_name: '',
+            monthly_revenue: document.getElementById('gd-rev').value,
+            team_size: '', tools: '',
+            pain_point: `Guide: ${guide}`,
+            selected_offer: 'Free Guide',
+            origin_offer: `Guide: ${guide}`,
+            cta_source: 'guide_page',
+            page_url: window.location.href,
+            page_title: document.title,
+            user_agent: navigator.userAgent
+        }, getAttribution());
+
+        let saved = false;
+        try { const { error } = await sb.from('leads').insert(row); if (error) console.error('Supabase insert failed:', error); else saved = true; }
+        catch (x) { console.error('Supabase insert threw:', x); }
+
+        let mirrored = false;
+        try {
+            const attr = getAttribution();
+            const body = JSON.stringify({
+                fullName: row.full_name, email: row.email, brandName: '', monthlyRevenue: row.monthly_revenue,
+                teamSize: '', tools: '', painPoint: row.pain_point, selectedOffer: row.selected_offer, originOffer: row.origin_offer,
+                ctaSource: row.cta_source, pageUrl: row.page_url, pageTitle: row.page_title, submittedAt: new Date().toISOString(),
+                userAgent: row.user_agent, gclid: attr.gclid, fbclid: attr.fbclid, utmSource: attr.utm_source, utmMedium: attr.utm_medium,
+                utmCampaign: attr.utm_campaign, utmContent: attr.utm_content, utmTerm: attr.utm_term, firstLanding: attr.first_landing,
+                referrer: attr.referrer, savedToSupabase: saved
+            });
+            mirrored = navigator.sendBeacon ? navigator.sendBeacon(BOOKING_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=utf-8' })) : false;
+            if (!mirrored) { fetch(BOOKING_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); mirrored = true; }
+        } catch (x) { console.error('Sheet mirror error:', x); }
+
+        if (!saved && !mirrored) { btn.disabled = false; btn.innerHTML = label; err.hidden = false; return; }
+
+        try {
+            if (typeof fbq === 'function') {
+                if (META_PIXEL_ID) fbq('init', META_PIXEL_ID, { em: row.email.toLowerCase(), fn: (row.full_name.split(/\s+/)[0] || '').toLowerCase() });
+                fbq('track', 'CompleteRegistration', { content_name: 'guide', content_category: guide });
+            }
+        } catch (x) { console.error('fbq error:', x); }
+
+        try { localStorage.setItem('ko_kits_unlocked', '1'); sessionStorage.setItem('ko_guide_name', row.full_name.split(/\s+/)[0]); } catch (x) { /* private mode */ }
+        setTimeout(() => { window.location.href = next; }, 500);
     });
 })();

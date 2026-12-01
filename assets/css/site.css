@@ -2161,3 +2161,93 @@ body:has(.bp-hero) .mbar { display: none; }
     .bk-head h1 { font-size: 2.4rem; }
 }
 @media (max-width: 560px) { .bk-stats { grid-template-columns: 1fr; gap: 12px; } .bk-stats li { display: flex; align-items: baseline; gap: 12px; } .bk-stats span { margin: 0; } .bk-faces-t span { display: none; } }
+
+/* Simpler homepage (1 Dec): one featured kit, the rest on the tools page; fit box on the FAQ page */
+.kits-one { grid-template-columns: 1fr; }
+.faq-fit { max-width: 860px; margin: 0 auto 40px; }
+.faq-fit .gstack { margin-top: 0; }
+.tm-sec + .beliefs { margin-top: 0; }
+
+/* =========================================================
+   Guide landing page (founder-bottleneck-scorecard.html) and its thank you page
+   Photo panel left, tablet showing the guide pages, form card right.
+   ========================================================= */
+.gd { background: var(--bg-2); padding: 132px 24px 96px; }
+.gd-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; position: relative; }
+.gd-vis { position: relative; align-self: stretch; min-height: 640px; }
+.gd-photo { position: absolute; inset: 0 6% 0 0; border-radius: 24px 0 0 24px; overflow: hidden; background: var(--navy); }
+.gd-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.05); opacity: .8; }
+.gd-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(10,26,63,.15), rgba(10,26,63,.7)); }
+.gd-tab { position: absolute; z-index: 2; left: 36%; top: 50%; transform: translateY(-50%) rotate(-2deg); width: min(360px, 62%); padding: 12px 12px 14px; background: #0B1530; border-radius: 26px; border: 1px solid rgba(255,255,255,.12); box-shadow: var(--shadow-lg); }
+.gd-tab-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 10px; font-size: 10px; letter-spacing: .02em; color: #9FB0D6; white-space: nowrap; }
+.gd-tab-bar span:first-child { display: inline-flex; align-items: center; gap: 5px; color: #fff; font-weight: 700; }
+.gd-tab-bar span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+.gd-pg b { color: var(--yellow); }
+.gd-screen { position: relative; aspect-ratio: 910 / 1287; border-radius: 14px; overflow: hidden; background: var(--navy); }
+.gd-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.02); transition: opacity .9s var(--ease), transform 3.4s var(--ease); }
+.gd-screen img.on { opacity: 1; transform: scale(1); }
+.gd-dots { display: flex; justify-content: center; gap: 6px; padding-top: 11px; }
+.gd-dots i { width: 6px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.25); transition: width .4s var(--ease), background-color .4s; }
+.gd-dots i.on { width: 20px; background: var(--yellow); }
+
+.gd-card { position: relative; z-index: 1; background: #fff; border-radius: 24px; padding: 56px 56px 48px; box-shadow: var(--shadow); margin-left: -48px; }
+.gd-vis + .gd-card { padding-left: 80px; }
+main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer { margin-top: 0; }
+.gd-kicker { display: block; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin-bottom: 16px; }
+.gd-card h1 { font-family: var(--display); font-weight: 800; font-size: clamp(42px, 5vw, 64px); line-height: 1.02; letter-spacing: -.02em; color: var(--ink); margin: 0 0 20px; }
+.gd-lead { font-size: 18px; line-height: 1.65; color: var(--text); margin: 0 0 20px; max-width: 34em; }
+.gd-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; }
+.gd-chips li { font-size: 14px; font-weight: 700; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.gd-form { display: grid; gap: 12px; }
+.gd-form input, .gd-form select { width: 100%; height: 56px; border: 1.5px solid var(--line-2); border-radius: 12px; padding: 0 18px; font: inherit; font-size: 16.5px; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.gd-form select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235E6A85' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; }
+.gd-form select:invalid { color: var(--muted); }
+.gd-form input::placeholder { color: var(--muted); }
+.gd-form input:focus, .gd-form select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-100); }
+.gd-form .btn { height: 58px; margin-top: 4px; }
+.gd-note { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+.gd-note svg { width: 15px; height: 15px; }
+
+/* Thank you page */
+.gd-done .gd-wrap { grid-template-columns: .9fr 1.1fr; gap: 0; }
+.gd-yay { position: relative; align-self: stretch; min-height: 520px; background: var(--navy); border-radius: 24px 0 0 24px; overflow: hidden; display: grid; place-items: center; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px; }
+.gd-yay-doc { width: 52%; transform: rotate(-5deg); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.14); animation: gdDoc .9s var(--ease) both; }
+.gd-yay-doc img { width: 100%; height: auto; }
+.gd-stamp { position: absolute; left: 64%; top: 60%; width: 112px; height: 112px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; box-shadow: 0 16px 40px -12px rgba(0,0,0,.5); animation: gdStamp .7s cubic-bezier(.3,1.6,.5,1) .55s both; }
+.gd-stamp svg { width: 56px; height: 56px; stroke-width: 3.2; }
+.gd-bit { position: absolute; width: 12px; height: 12px; border-radius: 3px; background: var(--yellow); opacity: 0; animation: gdBit 1.4s var(--ease) .8s both; }
+.gd-bit.b1 { left: 22%; top: 20%; --tx: -30px; --ty: -40px; }
+.gd-bit.b2 { left: 78%; top: 24%; --tx: 30px; --ty: -36px; background: #fff; }
+.gd-bit.b3 { left: 16%; top: 72%; --tx: -36px; --ty: 24px; background: var(--blue); }
+.gd-bit.b4 { left: 84%; top: 80%; --tx: 28px; --ty: 30px; }
+.gd-bit.b5 { left: 50%; top: 12%; --tx: 0; --ty: -40px; background: var(--blue); }
+@keyframes gdDoc { from { opacity: 0; transform: translateY(30px) rotate(0); } to { opacity: 1; transform: rotate(-5deg); } }
+@keyframes gdStamp { from { opacity: 0; transform: scale(2.2) rotate(-25deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@keyframes gdBit { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(140deg); } }
+.gd-done .gd-card { margin-left: 0; border-radius: 0 24px 24px 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 56px 64px; }
+.gd-cheer { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 28px; color: var(--blue); transform: rotate(-4deg); transform-origin: left; display: inline-block; margin-bottom: 10px; }
+.gd-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 8px 0 24px; }
+.gd-alt { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.gd-small { font-size: 15px; color: var(--muted); margin: 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.gd-small .tl-link { font-size: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+    .gd-yay-doc, .gd-stamp, .gd-bit { animation: none; }
+    .gd-stamp { transform: rotate(-8deg); }
+    .gd-screen img { transition: none; }
+}
+@media (max-width: 960px) {
+    .gd { padding: 88px 16px 56px; }
+    .gd-wrap, .gd-done .gd-wrap { grid-template-columns: 1fr; }
+    .gd-vis { min-height: 0; height: 450px; order: 1; }
+    .gd-photo { inset: 0; border-radius: 24px 24px 0 0; }
+    .gd-tab { left: 50%; transform: translate(-50%, -50%) rotate(-2deg); width: 240px; }
+    .gd-tab-bar span:nth-child(2) { display: none; }
+    .gd-card, .gd-vis + .gd-card { margin-left: 0; padding: 32px 24px; border-radius: 0 0 24px 24px; order: 2; }
+    .gd-card h1 { font-size: 42px; }
+    .gd-yay { min-height: 300px; border-radius: 24px 24px 0 0; }
+    .gd-yay-doc { width: 38%; }
+    .gd-stamp { width: 84px; height: 84px; left: 60%; }
+    .gd-stamp svg { width: 42px; height: 42px; }
+    .gd-done .gd-card { border-radius: 0 0 24px 24px; padding: 32px 24px; }
+}
