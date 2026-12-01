@@ -2251,3 +2251,52 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
     .gd-stamp svg { width: 42px; height: 42px; }
     .gd-done .gd-card { border-radius: 0 0 24px 24px; padding: 32px 24px; }
 }
+
+/* Booking page v3 (1 Dec): calendar full width so NeetoCal shows its two column layout
+   (details beside the dates). Heading row on top, reasons in three columns below. */
+.bk { padding: 40px 0 24px; }
+.bk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head head" "cal cal" "side side"; gap: 0; }
+.bk-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "faces faces" "h1 lead"; column-gap: 56px; align-items: end; }
+.bk-head .bk-faces { grid-area: faces; }
+.bk-head h1 { grid-area: h1; }
+.bk-head .lead { grid-area: lead; max-width: 34rem; margin-top: 0; padding-bottom: 8px; }
+.bk-cal { position: static; margin-top: 36px; padding: 14px; border-radius: calc(var(--r-panel) + 8px); background: var(--navy); box-shadow: 0 30px 60px -30px rgba(10, 26, 63, .45); }
+.bk-cal-h { margin: 4px 8px 14px; }
+.bk-cal-h span { color: #fff; }
+.bk-cal-h .lucide { color: var(--ko-yellow); }
+.bk-cal-h small { color: var(--on-navy); }
+.bk-cal .bp-cal { position: relative; border: 0; box-shadow: none; background: #fff; }
+.bk-cal .bp-cal iframe { position: relative; z-index: 1; height: 700px; }
+.bk-load { position: absolute; inset: 0; display: grid; place-items: center; }
+.bk-load i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue); animation: bkSpin .8s linear infinite; }
+@keyframes bkSpin { to { transform: rotate(360deg); } }
+.bk-cal .bp-alt { margin: 12px 0 4px; color: var(--on-navy); }
+.bk-cal .bp-alt .tl-link { color: var(--ko-yellow); }
+.bk-side { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "exp stats" "exp quote" "exp who" "exp fwd"; column-gap: 56px; align-content: start; margin-top: 56px; }
+.bk-expect { grid-area: exp; margin-top: 0; padding-top: 0; border-top: 0; }
+.bk-stats { grid-area: stats; margin-top: 0; }
+.bk-quote { grid-area: quote; }
+.bk-who { grid-area: who; }
+.bk-fwd { grid-area: fwd; }
+@media (max-width: 960px) {
+    .bk-grid { grid-template-columns: 1fr; grid-template-areas: "head" "cal" "side"; }
+    .bk-head { grid-template-columns: 1fr; grid-template-areas: "faces" "h1" "lead"; }
+    .bk-head .lead { margin-top: 14px; padding-bottom: 0; }
+    .bk-cal { margin-top: 24px; padding: 8px; border-radius: calc(var(--r-panel) + 4px); }
+    .bk-cal-h { margin: 6px 8px 10px; }
+    .bk-cal .bp-cal iframe { height: 1180px; }
+    .bk-side { grid-template-columns: 1fr; grid-template-areas: "exp" "stats" "quote" "who" "fwd"; margin-top: 40px; }
+    .bk-stats { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-load i { animation: none; } }
+/* v3b: light frame so NeetoCal's own white margin blends in; taller so nothing clips */
+.bk-cal { background: var(--bg-2); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.bk-cal-h span { color: var(--ink); }
+.bk-cal-h .lucide { color: var(--blue); }
+.bk-cal-h small { color: var(--muted); }
+.bk-cal .bp-cal { box-shadow: 0 1px 0 var(--line); }
+.bk-cal .bp-cal iframe { height: 810px; }
+.bk-cal .bp-alt { color: var(--muted); }
+.bk-cal .bp-alt .tl-link { color: var(--blue-700); }
+.bk-cal-h span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ko-yellow); box-shadow: 0 0 0 3px rgba(255, 225, 77, .35); margin-left: 4px; }
+@media (max-width: 960px) { .bk-cal .bp-cal iframe { height: 1180px; } }
