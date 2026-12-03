@@ -1,0 +1,50 @@
+KLARITYOPS INTRO - PICKUPS TO RE-RECORD
+========================================
+Record each line as its own short clip (2-3 takes each), same spot, same
+outfit, phone upright or landscape in the normal Camera app (not Snapchat).
+Leave one second of silence before and after every take.
+
+MISSING ENTIRELY (currently a text card, or skipped)
+
+  7.  "And what got you to 10 million won't get you to 100."
+      Not recorded. Skipped in this cut (not on the must-have list).
+
+  8.  "That's what we fix at KlarityOps. We set up one system where your
+       team and AI handle the day-to-day, not you."
+      Not recorded. Currently two text cards (2.3 s + 3.0 s).
+
+  9.  "Our goal is to give you 20 hours of your week back. If you don't get
+       at least 10, we keep going till you do."
+      Not recorded. Currently two text cards (2.6 s + 3.0 s).
+
+ 10.  "So if you're past 10 million and still doing everything yourself,
+       book a free 20-minute call below."
+      Not recorded as written. Stand-in used: "Hop on and book a call with
+      KlarityOps" (cut out of the end of the line-6 take), then the end card.
+
+RECORDED BUT WORTH REDOING
+
+  3.  "I'm Hasan. I've spent the last 6 years fixing ops for DTC brands."
+      The recording says "I'm Amna", so the caption says Amna to match the
+      voice. If this video is meant to be Hasan, this line has to be
+      re-recorded by Hasan (ideally the whole video, so the voice matches).
+
+  5.  "Every launch, every approval, every small question... it all comes
+       back to you."
+      Only "Launches, approvals, quick questions." was said. The payoff
+      "it all comes back to you" is missing. Used the short version.
+
+  6.  "So your business can only move as fast as you can."
+      Usable, but it ran straight into the next thought without a stop.
+      Redo it with a full stop and a beat of silence after "can".
+
+OPTIONAL (wording differs from script, meaning is the same, kept as spoken)
+
+  0.  Said: "...stuck running your business instead of growing it."
+  1.  Said: "...your team is getting bigger, and your sales are going up."
+  2.  Said: "So why is every decision still waiting on you?"
+  4.  Said: "...it's the same storyline every single time."
+
+HOW TO DROP THEM IN
+  Put the new clips in video/raw/, add them to SRC in build.py, replace the
+  matching "card" entries in EDL with "clip" entries, run: python3 build.py

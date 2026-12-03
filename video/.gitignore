@@ -1,0 +1,7 @@
+# Footage and renders stay out of the public repo (raw clips carry GPS metadata)
+raw/
+work/
+stills/
+*.mp4
+*.mov
+music.mp3
