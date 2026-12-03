@@ -60,13 +60,12 @@ EDL = [
         (7.22, "and your sales"), (7.80, "are going up.")]),
     dict(kind="clip", line=2, src="A", t0=8.69, t1=11.37, zoom=1.25, cap_end=11.27, caps=[
         (8.69, "So why is"), (9.62, "every decision"), (10.12, "still waiting"), (10.66, "on *you?*")]),
-    # line 3 (the "I'm ..." intro) is cut
-    dict(kind="clip", line=4, src="B", t0=7.08, t1=11.06, zoom=1.00, cap_end=11.00, caps=[
-        (7.08, "And honestly,"), (7.96, "it's the *same storyline*"), (9.40, "every single time.")]),
-    dict(kind="clip", line=5, src="A", t0=11.37, t1=13.90, zoom=1.15, cap_end=13.80, caps=[
+    # line 5 moved up: it follows straight on from line 2 in the recording
+    dict(kind="clip", line=5, src="A", t0=11.37, t1=13.90, zoom=1.00, cap_end=13.80, caps=[
         (11.37, "Launches, approvals,"), (12.68, "quick questions.")]),
-    dict(kind="clip", line=6, src="B", t0=11.24, t1=14.92, zoom=1.00, cap_end=14.85, caps=[
-        (11.24, "So your business"), (12.36, "can only move"), (13.42, "*as fast*"), (14.02, "*as you can.*")]),
+    dict(kind="clip", line=4, src="B", t0=7.08, t1=11.06, zoom=1.15, cap_end=11.00, caps=[
+        (7.08, "And honestly,"), (7.96, "it's the *same storyline*"), (9.40, "every single time.")]),
+    # cut on request: line 3 (the "I'm ..." intro) and line 6 ("...as fast as you can")
     # lines 7-9 are not recorded: left out until there is voice for them (see pickups.txt)
     # close: the recorded "Hop on and book a call with KlarityOps" as voiceover on the end card
     dict(kind="endcard", dur=4.5, head="Book a *free~20-min~call*", url="klarityops.com",

@@ -1,6 +1,6 @@
 KLARITYOPS INTRO - LINES STILL TO RECORD
 ========================================
-Current cut (final_16x9.mp4, 24.9 s): problem statement on camera, then the
+Current cut (final_16x9.mp4, 21.2 s): problem statement on camera, then the
 recorded "Hop on and book a call with KlarityOps" as voiceover on the end card.
 
 These can be recorded as VOICE ONLY (phone voice memo is fine, quiet room,
@@ -19,20 +19,18 @@ line, 2-3 takes each). They go in as voiceover over branded cards.
        book a free 20-minute call below."
       (Would replace the current "Hop on and book a call with KlarityOps".)
 
-CUT FROM THIS VERSION
+CUT FROM THIS VERSION (on request)
 
-  3.  The intro line. The recording says "I'm Amna, and I've spent the last
-      six years fixing ops for DTC brands." Removed whole.
+  3.  The intro line: "I'm Amna, and I've spent the last six years fixing
+      ops for DTC brands."
 
-SHORT VERSIONS IN USE (fine as they are, redo only if you want the full line)
+  6.  "So your business can only move as fast as you can."
+
+SHORT VERSION IN USE
 
   5.  Said only "Launches, approvals, quick questions." The scripted payoff
-      "it all comes back to you" was not recorded. On camera, so a redo
-      needs video, same outfit and spot.
-
-  6.  "So your business can only move as fast as you can" ran straight into
-      the call-to-action without a stop. It is cut apart cleanly, but a redo
-      with a full stop would land harder.
+      "it all comes back to you" was not recorded. It now sits right after
+      "...still waiting on you?", ahead of line 4.
 
 HOW TO DROP THEM IN
   Put the new files in video/raw/, add them to SRC in build.py, add a "card"
