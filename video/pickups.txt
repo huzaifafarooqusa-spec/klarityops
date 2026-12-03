@@ -1,37 +1,32 @@
-KLARITYOPS INTRO - LINES STILL TO RECORD
-========================================
-Current cut (final_16x9.mp4, 21.2 s): problem statement on camera, then the
-recorded "Hop on and book a call with KlarityOps" as voiceover on the end card.
+KLARITYOPS INTRO - STATUS AND OPTIONAL PICKUPS
+==============================================
+Current cut (final_16x9.mp4, 20.7 s):
 
-These can be recorded as VOICE ONLY (phone voice memo is fine, quiet room,
-phone 15-20 cm from your mouth, one second of silence before and after each
-line, 2-3 takes each). They go in as voiceover over branded cards.
+  On camera, office background
+    "This is exactly why you're still stuck running your business instead
+     of growing it."
+    "You've hit 10 million, your team is getting bigger, and your sales
+     are going up."
+    "So why is every decision still waiting on you?"
+    "Launches, approvals, quick questions."   (problem tags pop up around
+     the face: Launches, Approvals, Quick questions, Refunds, Hiring,
+     Ad budgets, Inventory, Pricing)
 
+  No face, animated slides, voiceover from the third clip
+    "So, we're here to bring you a one-stop solution for every problem."
+    "KlarityOps. Book a free call now."       (end card)
+
+CUT ON REQUEST
+  - the intro line ("I'm Amna, and I've spent the last six years ...")
+  - "And honestly, it's the same storyline every single time."
+  - "So your business can only move as fast as you can."
+  - the earlier "Hop on and book a call with KlarityOps" voiceover
+
+NOT RECORDED (only needed if you want them back; voice memo is enough)
   7.  "And what got you to 10 million won't get you to 100."
-
-  8.  "That's what we fix at KlarityOps. We set up one system where your
-       team and AI handle the day-to-day, not you."
-
   9.  "Our goal is to give you 20 hours of your week back. If you don't get
        at least 10, we keep going till you do."
 
- 10.  "So if you're past 10 million and still doing everything yourself,
-       book a free 20-minute call below."
-      (Would replace the current "Hop on and book a call with KlarityOps".)
-
-CUT FROM THIS VERSION (on request)
-
-  3.  The intro line: "I'm Amna, and I've spent the last six years fixing
-      ops for DTC brands."
-
-  6.  "So your business can only move as fast as you can."
-
-SHORT VERSION IN USE
-
-  5.  Said only "Launches, approvals, quick questions." The scripted payoff
-      "it all comes back to you" was not recorded. It now sits right after
-      "...still waiting on you?", ahead of line 4.
-
-HOW TO DROP THEM IN
-  Put the new files in video/raw/, add them to SRC in build.py, add a "card"
-  entry with vo=... to EDL for each line, run: python3 build.py
+TO CHANGE THE PROBLEM TAGS
+  Edit the TAGS list near the top of build.py (text, position, timing),
+  then run: python3 build.py
