@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """KlarityOps intro video build.
 
-Reads raw/clipA.mov + raw/clipB.mov, writes final_16x9.mp4 + final_9x16.mp4.
+Reads raw/clipA.mov + raw/clipB.mov, writes final_16x9.mp4 (1920x1080).
+The speaker is cut out of the original room and placed on an office background.
 Everything about the edit lives in EDL below: to drop in a pickup, add the new
-clip to SRC, replace the matching "card" entry with a "clip" entry, and re-run.
+clip to SRC, add a "clip" entry (on camera) or a "card" entry with vo=... (voice
+over a branded card) to EDL, and re-run.
 
-    python3 build.py            # both formats
-    python3 build.py 16x9       # one format
+    python3 build.py
 
 Needs: ffmpeg (libass, libx264), python: pillow numpy soundfile pyloudnorm
-opencv-python-headless fonttools brotli.
+opencv-python-headless onnxruntime fonttools brotli.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -29,19 +30,27 @@ SPF = SR // FPS  # audio samples per video frame
 NAVY, BLUE, YELLOW, WHITE = "#0A1A3F", "#2F5BFF", "#FFE14D", "#FFFFFF"
 
 # Source clips. rotate: the phone recorded sideways, so turn 90 degrees clockwise.
-# eq: light per-clip colour correction (footage is already warm tungsten).
+# grade: light subject-only correction before she is placed on the new background
+#        (gain per RGB channel pulls the tungsten cast back, then mild contrast).
+# matte: source frame range that needs cutting out (None = whole clip).
 SRC = {
-    "A": dict(file="raw/clipA.mov", rotate="transpose=1",
-              eq="eq=contrast=1.06:brightness=0.005:saturation=1.05:gamma=1.00"),
-    "B": dict(file="raw/clipB.mov", rotate="transpose=1",
-              eq="eq=contrast=1.06:brightness=0.010:saturation=1.05:gamma=1.03"),
+    "A": dict(file="raw/clipA.mov", rotate="transpose=1", matte=None,
+              grade=dict(gain=(0.975, 1.0, 1.07), contrast=1.06, lift=0.000)),
+    "B": dict(file="raw/clipB.mov", rotate="transpose=1", matte=(195, 455),
+              grade=dict(gain=(0.975, 1.0, 1.07), contrast=1.06, lift=0.012)),
 }
 
+# Replacement background: stock office photo (Unsplash licence, free for commercial use),
+# fitted over the 1280x720 source frame, then softened like a shallow depth of field.
+BG = dict(url="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=2400&q=85&fm=jpg&fit=max",
+          zoom=1.05, x=0.50, y=0.10, blur=5.0, gain=0.96)
+MATTE_MODEL = "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_resnet50_fp32.onnx"
+
 # Edit decision list, in final order. Times are source seconds.
-#   clip: t0/t1 = picture in/out (snapped to frames). a0 = audio in if the voice should
-#         start a hair after the picture; a1 = audio out if it runs on under the next shot. zoom = punch-in (1.0 / 1.15 / 1.25).
+#   clip: on camera. t0/t1 = picture in/out (snapped to frames). zoom = punch-in.
 #         caps = caption chunks (source time the chunk appears, text); *word* = yellow.
-#   card: on-screen text for a line that was not recorded.
+#   card / endcard: branded card. vo = voice from a source clip played over it
+#         (a0/a1 = audio in/out, at = seconds into the card where it starts).
 EDL = [
     dict(kind="clip", line=0, src="A", t0=0.85, t1=4.65, zoom=1.00, cap_end=4.55, caps=[
         (0.85, "This is exactly why"), (1.94, "you're still"), (2.36, "*stuck running*"),
@@ -51,34 +60,23 @@ EDL = [
         (7.22, "and your sales"), (7.80, "are going up.")]),
     dict(kind="clip", line=2, src="A", t0=8.69, t1=11.37, zoom=1.25, cap_end=11.27, caps=[
         (8.69, "So why is"), (9.62, "every decision"), (10.12, "still waiting"), (10.66, "on *you?*")]),
-    dict(kind="clip", line=3, src="B", t0=2.19, t1=7.08, zoom=1.00, cap_end=6.98, caps=[
-        (2.19, "I'm Amna,"), (3.06, "and I've spent"), (3.98, "the last *6 years*"),
-        (5.02, "fixing ops"), (5.80, "for DTC brands.")]),
-    dict(kind="clip", line=4, src="B", t0=7.08, t1=11.06, zoom=1.15, cap_end=11.00, caps=[
+    # line 3 (the "I'm ..." intro) is cut
+    dict(kind="clip", line=4, src="B", t0=7.08, t1=11.06, zoom=1.00, cap_end=11.00, caps=[
         (7.08, "And honestly,"), (7.96, "it's the *same storyline*"), (9.40, "every single time.")]),
-    dict(kind="clip", line=5, src="A", t0=11.37, t1=13.90, zoom=1.00, cap_end=13.80, caps=[
+    dict(kind="clip", line=5, src="A", t0=11.37, t1=13.90, zoom=1.15, cap_end=13.80, caps=[
         (11.37, "Launches, approvals,"), (12.68, "quick questions.")]),
-    dict(kind="clip", line=6, src="B", t0=11.24, t1=14.92, zoom=1.15, cap_end=14.85, caps=[
+    dict(kind="clip", line=6, src="B", t0=11.24, t1=14.92, zoom=1.00, cap_end=14.85, caps=[
         (11.24, "So your business"), (12.36, "can only move"), (13.42, "*as fast*"), (14.02, "*as you can.*")]),
-    # line 7 not recorded: skipped (see pickups.txt)
-    dict(kind="card", line=8, dur=2.3, text="That's what we fix at *KlarityOps.*"),
-    dict(kind="card", line=8, dur=3.0, text="We set up one system where your team and AI handle the day-to-day, *not~you.*"),
-    dict(kind="card", line=9, dur=2.6, text="Our goal is to give you *20~hours* of your week back."),
-    dict(kind="card", line=9, dur=3.0, text="If you don't get *at~least~10,* we keep going till you do."),
-    # line 10 stand-in: she leans right into the lens while saying it, so the crop follows
-    # her face and the punch-in is kept to 115% (her lean does the rest). Picture cuts to the
-    # end card at 17.70, just before she reaches for the phone; "...KlarityOps" finishes under it.
-    dict(kind="clip", line=10, src="B", t0=15.40, t1=17.70, a0=15.43, a1=18.56, zoom=1.15, zoom_9x16=1.00,
-         track=True, cap_end=17.70, caps=[
-        (15.40, "Hop on and"), (16.54, "book a call"), (17.22, "with *KlarityOps.*")]),
-    dict(kind="endcard", dur=2.6, head="Book a *free~20-min~call*", url="klarityops.com"),
+    # lines 7-9 are not recorded: left out until there is voice for them (see pickups.txt)
+    # close: the recorded "Hop on and book a call with KlarityOps" as voiceover on the end card
+    dict(kind="endcard", dur=4.5, head="Book a *free~20-min~call*", url="klarityops.com",
+         vo=dict(src="B", a0=15.43, a1=18.50, at=0.25)),
 ]
 
 FORMATS = {
-    # base_w: crop width at zoom 1.0 (a touch under full frame so the face can be centred)
-    # face_y: where the face centre sits in the crop (fraction from top)
-    "16x9": dict(W=1920, H=1080, base_w=1230, face_y=0.40, cap_y=0.800, cap_size=78, cap_outline=7),
-    "9x16": dict(W=1080, H=1920, base_w=405, face_y=0.365, cap_y=0.655, cap_size=92, cap_outline=8),
+    # base_w: crop width at zoom 1.0. floor: lowest usable source row (below it the laptop
+    # lid hid her, so the cut-out stops there). face_y: face centre in the crop, from the top.
+    "16x9": dict(W=1920, H=1080, base_w=1096, floor=618, face_y=0.42, cap_y=0.800, cap_size=78, cap_outline=7),
 }
 
 
@@ -142,6 +140,84 @@ def face_tracks():
         res[k] = rows
     p.write_text(json.dumps(res))
     return res
+
+
+# ---------------------------------------------------------------- background replacement
+def fetch(url, path):
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        run(["curl", "-sS", "-L", "--fail", "-m", "600", "-o", path, url])
+    return path
+
+
+def office_plate():
+    """The office photo fitted to the 1280x720 source frame and softened (float RGB 0-1)."""
+    import cv2
+    im = cv2.imread(str(fetch(BG["url"], WORK / "bg/office.jpg")))
+    sc = max(1280 / im.shape[1], 720 / im.shape[0]) * BG["zoom"]
+    im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
+    x = int((im.shape[1] - 1280) * BG["x"]); y = int((im.shape[0] - 720) * BG["y"])
+    im = cv2.GaussianBlur(im[y:y + 720, x:x + 1280], (0, 0), BG["blur"])
+    return cv2.cvtColor(im, cv2.COLOR_BGR2RGB).astype(np.float32) / 255 * BG["gain"]
+
+
+def pipe_writer(path, pix):
+    return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", pix, "-s", "1280x720",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264rgb" if pix == "rgb24" else "libx264",
+                             "-qp", "0", "-preset", "ultrafast", str(path)], stdin=subprocess.PIPE)
+
+
+def matte_sources():
+    """Cut the speaker out of every needed frame (Robust Video Matting), cached in work/."""
+    import cv2, onnxruntime as ort
+    sess = None
+    for k, s in SRC.items():
+        fg_p, a_p = WORK / f"fg{k}.mkv", WORK / f"alpha{k}.mkv"
+        if fg_p.exists() and a_p.exists():
+            continue
+        if sess is None:
+            so = ort.SessionOptions(); so.log_severity_level = 3
+            sess = ort.InferenceSession(str(fetch(MATTE_MODEL, WORK / "models/rvm_resnet50_fp32.onnx")), so,
+                                        providers=["CPUExecutionProvider"])
+        cap = cv2.VideoCapture(str(WORK / f"up{k}.mp4"))
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        lo, hi = s["matte"] or (0, n)
+        fgw, aw = pipe_writer(fg_p, "rgb24"), pipe_writer(a_p, "gray")
+        rec = [np.zeros([1, 1, 1, 1], np.float32)] * 4
+        blank = np.zeros((720, 1280, 3), np.uint8)
+        for i in range(n):
+            ok, f = cap.read()
+            if not ok:
+                break
+            if not lo <= i < hi:  # keep frame numbering, skip the work
+                fgw.stdin.write(blank.tobytes()); aw.stdin.write(blank[..., 0].tobytes()); continue
+            src = cv2.cvtColor(f, cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2, 0, 1)[None] / 255
+            fgr, pha, *rec = sess.run(None, {"src": src, "r1i": rec[0], "r2i": rec[1], "r3i": rec[2], "r4i": rec[3],
+                                             "downsample_ratio": np.array([0.375], np.float32)})
+            fgw.stdin.write((fgr[0].transpose(1, 2, 0) * 255).clip(0, 255).astype(np.uint8).tobytes())
+            aw.stdin.write((pha[0, 0] * 255).clip(0, 255).astype(np.uint8).tobytes())
+        for w in (fgw, aw):
+            w.stdin.close(); w.wait()
+
+
+def composite_sources():
+    """Graded speaker over the office plate -> work/comp{A,B}.mp4 (lossless, 1280x720)."""
+    import cv2
+    plate = office_plate()
+    for k, s in SRC.items():
+        fg, al = cv2.VideoCapture(str(WORK / f"fg{k}.mkv")), cv2.VideoCapture(str(WORK / f"alpha{k}.mkv"))
+        out = pipe_writer(WORK / f"comp{k}.mp4", "rgb24")
+        g = s["grade"]; gain = np.array(g["gain"], np.float32)
+        while True:
+            ok, f = fg.read(); ok2, a = al.read()
+            if not (ok and ok2):
+                break
+            f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+            f = ((f * gain - 0.5) * g["contrast"] + 0.5 + g["lift"]).clip(0, 1)
+            a = a[..., 0].astype(np.float32) / 255
+            a = cv2.GaussianBlur(((a - 0.06) / 0.90).clip(0, 1), (0, 0), 0.7)[..., None]  # pull the edge in a touch
+            out.stdin.write(((f * a + plate * (1 - a)) * 255 + 0.5).astype(np.uint8).tobytes())
+        out.stdin.close(); out.wait()
 
 
 # ---------------------------------------------------------------- cards
@@ -252,39 +328,22 @@ def build_timeline():
         if seg["kind"] == "clip":
             s["f0"], s["f1"] = fr(seg["t0"]), fr(seg["t1"])
             s["n"] = s["f1"] - s["f0"]
-        elif seg["kind"] == "card":
+        else:
             s["n"] = fr(seg["dur"])
-        else:  # end card: starts under the tail of the previous clip's voice
-            prev = tl[-1]
-            tail = max(0.0, prev.get("a1", prev["t1"]) - prev["f1"] / FPS) if prev["kind"] == "clip" else 0.0
-            s["n"] = fr(tail + seg["dur"])
         f += s["n"]
         tl.append(s)
     return tl, f
 
 
 def crop_for(seg, fmt, faces):
+    """Static crop for a clip: zoomed by seg['zoom'], centred on the median face position."""
     F = FORMATS[fmt]
-    z = seg.get(f"zoom_{fmt}", seg["zoom"])
-    cw = int(round(F["base_w"] / z / 2)) * 2
+    cw = int(round(F["base_w"] / seg["zoom"] / 2)) * 2
     ch = int(round(cw * F["H"] / F["W"] / 2)) * 2
-    ch = min(ch, 720)
     rows = np.array([r for r in faces[seg["src"]] if seg["t0"] <= r[0] <= seg["t1"]])
-    clampx = lambda v: f"max(0,min({1280 - cw},{v}))"
-    clampy = lambda v: f"max(0,min({720 - ch},{v}))"
-    if seg.get("track") and len(rows) > 6:
-        # smooth cubic path through the detected face centres, time local to the segment
-        t = rows[:, 0] - seg["f0"] / FPS
-        tmax = float(t.max())
-        px, py = np.polyfit(t, rows[:, 1], 3), np.polyfit(t, rows[:, 2], 3)
-        poly = lambda p: "(" + "+".join(f"({c:.5f})*pow(T,{3 - i})" for i, c in enumerate(p)) + ")"
-        T = f"min(t,{tmax:.3f})"
-        x = clampx(f"{poly(px)}-{cw / 2}").replace("T", T)
-        y = clampy(f"{poly(py)}-{F['face_y'] * ch:.1f}").replace("T", T)
-        return cw, ch, f"'{x}'", f"'{y}'"
     cx, cy = np.median(rows[:, 1]), np.median(rows[:, 2])
     x = int(max(0, min(1280 - cw, round(cx - cw / 2))))
-    y = int(max(0, min(720 - ch, round(cy - F["face_y"] * ch))))
+    y = int(max(0, min(F["floor"] - ch, round(cy - F["face_y"] * ch))))
     return cw, ch, x, y
 
 
@@ -337,16 +396,19 @@ def build_audio(tl, total_f):
         voice[k] = y * 10 ** ((-23.0 - meter.integrated_loudness(y)) / 20)
     mix = np.zeros(total_f * SPF + SR)
     fade = int(0.012 * SR)
-    for s in tl:
-        if s["kind"] != "clip":
-            continue
-        a0 = int(round(s["a0"] * SR)) if "a0" in s else s["f0"] * SPF
-        a1 = int(round(s["a1"] * SR)) if "a1" in s else s["f1"] * SPF
-        chunk = voice[s["src"]][a0:a1].copy()
+    def place(src, a0, a1, at_sample):
+        chunk = voice[src][a0:a1].copy()
         ramp = np.linspace(0, 1, fade)
         chunk[:fade] *= ramp; chunk[-fade:] *= ramp[::-1]
-        o = s["out_f"] * SPF + (a0 - s["f0"] * SPF)
-        mix[o:o + len(chunk)] += chunk
+        mix[at_sample:at_sample + len(chunk)] += chunk
+
+    for s in tl:
+        if s["kind"] == "clip":
+            place(s["src"], s["f0"] * SPF, s["f1"] * SPF, s["out_f"] * SPF)
+        elif "vo" in s:
+            v = s["vo"]
+            place(v["src"], int(round(v["a0"] * SR)), int(round(v["a1"] * SR)),
+                  s["out_f"] * SPF + int(round(v.get("at", 0) * SR)))
     mix = mix[: total_f * SPF]
     sf.write(WORK / "voice_cut.wav", mix, SR, subtype="PCM_24")
 
@@ -386,11 +448,11 @@ def render(fmt, tl, total_f, faces, master):
     for n, s in enumerate(tl):
         dur = s["n"] / FPS
         if s["kind"] == "clip":
-            inputs += ["-ss", f"{max(0, (s['f0'] - 0.25) / FPS):.4f}", "-t", f"{dur + 0.2:.4f}", "-i", WORK / f"up{s['src']}.mp4"]
+            inputs += ["-ss", f"{max(0, (s['f0'] - 0.25) / FPS):.4f}", "-t", f"{dur + 0.2:.4f}", "-i", WORK / f"comp{s['src']}.mp4"]
             cw, ch, x, y = crop_for(s, fmt, faces)
-            # Step 7 look: light eq per clip; mild unsharp because 720p source is upscaled
+            # mild unsharp because the 720p source is upscaled
             chains.append(f"[{n}:v]setpts=PTS-STARTPTS,trim=end_frame={s['n']},crop={cw}:{ch}:{x}:{y},"
-                          f"scale={W}:{H}:flags=lanczos,{SRC[s['src']]['eq']},unsharp=5:5:0.5:5:5:0,"
+                          f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.5:5:5:0,"
                           f"setsar=1,format=yuv420p[v{n}]")
         else:
             png = WORK / f"card_{fmt}_{s['idx']}.png"
@@ -416,13 +478,14 @@ def main():
     WORK.mkdir(exist_ok=True)
     prep_fonts(); prep_sources()
     faces = face_tracks()
+    matte_sources(); composite_sources()
     tl, total_f = build_timeline()
     master = build_audio(tl, total_f)
     for s in tl:
         what = f"{s['src']} {s['f0'] / FPS:6.2f}-{s['f1'] / FPS:6.2f} z{s['zoom']}" if s["kind"] == "clip" else s["kind"]
         print(f"  {s['out_f'] / FPS:6.2f}s  +{s['n'] / FPS:5.2f}s  line {s.get('line', '-'):>2}  {what}")
     print(f"  total {total_f / FPS:.2f}s")
-    for fmt in (sys.argv[1:] or list(FORMATS)):
+    for fmt in FORMATS:
         print("wrote", render(fmt, tl, total_f, faces, master))
 
 
