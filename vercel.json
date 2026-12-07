@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/case-supplements-brand", "destination": "/case-studies", "permanent": true },
+    { "source": "/case-supplements-brand.html", "destination": "/case-studies", "permanent": true }
+  ]
 }
