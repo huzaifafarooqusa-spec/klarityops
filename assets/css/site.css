@@ -2426,3 +2426,7 @@ main:has(> .gd:last-child) + .mbar + footer, main:has(> .gd:last-child) ~ footer
     .hf-r2 { bottom: -84px; left: auto; right: -34px; }
     .hf-fig { top: -30px; left: -34px; }
 }
+
+/* Dog supplements exclusion note (8 Dec) */
+.fit-note { margin: 22px auto 0; max-width: 720px; display: flex; gap: 10px; align-items: flex-start; justify-content: center; text-align: left; font-size: 15px; line-height: 1.55; color: inherit; opacity: .9; }
+.fit-note svg, .fit-note i { width: 18px; height: 18px; flex: none; margin-top: 3px; }
