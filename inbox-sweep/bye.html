@@ -161,31 +161,33 @@
         <a class="btn btn-block" href="/book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
     </div>
 
-    <main id="main-content" class="is-main">
-        <section class="is-narrow is-center">
-            <a class="is-app" href="/inbox-sweep"><img src="/assets/inbox-sweep/inbox-sweep-icon-128.png" alt="" width="40" height="40"><span>Inbox Sweep <small>by KlarityOps · works with Asana</small></span></a>
-            <h1 class="is-h1">Sorry to see you go</h1>
-            <p class="is-lead">One click tells us what to fix. Thank you for trying Inbox Sweep.</p>
+    <main id="main-content" class="is-main is-flush">
+        <section class="hero phero is-page">
+            <div class="wrap">
+            <a class="chip is-chip" href="/inbox-sweep"><svg class="is-icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2F5BFF"/><path d="M9 21h6.2c.5 2.2 2.4 3.6 4.8 3.6s4.3-1.4 4.8-3.6H31v6.5c0 1.4-1.1 2.5-2.5 2.5h-17A2.5 2.5 0 0 1 9 27.5z" fill="#fff"/><path d="M13.5 13.5l4.6 4.6 9.4-9.6" fill="none" stroke="#FFE14D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Inbox Sweep by KlarityOps · works with Asana</a>
+            <h1 class="rv">Sorry to see you go</h1>
+            <p class="lead rv" style="--d:1">One click tells us what to fix. Thank you for trying Inbox Sweep.</p>
             <input type="hidden" id="is-bye-v" data-param="v">
             <div id="is-reasons" class="is-reasons" role="group" aria-label="Why did you uninstall Inbox Sweep?">
-                <button type="button" class="is-reason" data-reason="It archived something I needed">It archived something I needed <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="is-reason" data-reason="It didn&#x27;t clear enough">It didn't clear enough <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="is-reason" data-reason="It stopped working or broke">It stopped working or broke <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="is-reason" data-reason="I don&#x27;t use Asana&#x27;s Inbox much">I don't use Asana's Inbox much <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="is-reason" data-reason="Something else">Something else <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="is-reason" aria-pressed="false" data-reason="It archived something I needed">It archived something I needed <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="is-reason" aria-pressed="false" data-reason="It didn&#x27;t clear enough">It didn't clear enough <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="is-reason" aria-pressed="false" data-reason="It stopped working or broke">It stopped working or broke <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="is-reason" aria-pressed="false" data-reason="I don&#x27;t use Asana&#x27;s Inbox much">I don't use Asana's Inbox much <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="is-reason" aria-pressed="false" data-reason="Something else">Something else <i data-lucide="arrow-right"></i></button>
             </div>
-            <p id="is-bye-err" class="is-err" hidden>That did not save. Please try again.</p>
+            <p id="is-bye-err" class="is-err" role="alert" hidden>That did not save. Please try again.</p>
             <p id="is-noted" class="is-noted" hidden role="status"><i data-lucide="check-circle-2"></i>Thanks, noted.</p>
             <div id="is-more" class="is-card is-formcard" hidden>
                 <form id="is-more-form" novalidate>
                     <div class="fg"><label for="is-details">Anything else? <span class="opt">Optional</span></label><textarea id="is-details" name="details" rows="3" maxlength="4000" placeholder="What should we fix?"></textarea></div>
-                    <div class="fg"><label for="is-bye-email">Want a reply? Leave your email <span class="opt">Optional</span></label><input type="email" id="is-bye-email" name="email" placeholder="jane@company.com" autocomplete="email"></div>
-                    <p id="is-more-err" class="is-err" hidden>That did not send. Please try again.</p>
+                    <div class="fg"><label for="is-bye-email">Want a reply? Leave your email <span class="opt">Optional</span></label><input type="email" id="is-bye-email" name="email" maxlength="320" autocapitalize="off" spellcheck="false" placeholder="jane@company.com" autocomplete="email"></div>
+                    <p id="is-more-err" class="is-err" role="alert" hidden>That did not send. Please try again.</p>
                     <button type="submit" id="is-more-submit" class="btn btn-block">Send</button>
                 </form>
                 <div id="is-more-done" class="is-done" hidden role="status"><p><b>Thanks, noted.</b></p></div>
             </div>
             <p class="is-small"><a class="is-textlink" data-store-link hidden href="#">Changed your mind? Reinstall</a></p>
+            </div>
         </section>
     </main>
     <footer>

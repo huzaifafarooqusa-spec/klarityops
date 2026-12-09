@@ -1,160 +1,177 @@
 /* =========================================================
    Inbox Sweep pages: store link, UTM + version pass-through,
    report sign-up form and uninstall reasons.
-   Needs the Supabase client (`sb`) from the page.
+   Needs the Supabase client (`sb`) created in the page.
    ========================================================= */
-(function () {
+(() => {
     'use strict';
 
     // ---- Paste the Chrome Web Store link here once Google approves. ----
     // While empty, every page shows "Coming soon to the Chrome Web Store"
     // and hides the Add to Chrome button and the Reinstall link.
-    var CHROME_STORE_LINK = '';
+    const CHROME_STORE_LINK = '';
 
-    // ---- 1. Keep utm_source, utm_medium and v from the URL ----
-    var KEYS = ['utm_source', 'utm_medium', 'v'];
-    var params = new URLSearchParams(window.location.search);
-    var vals = {};
-    KEYS.forEach(function (k) {
-        var val = params.get(k);
+    // Values the extension adds to its links. Kept for the browser session
+    // so they survive a click from the product page to the report page.
+    const PARAM_KEYS = ['utm_source', 'utm_medium', 'v'];
+
+    // Column length limits, matching the checks on the Supabase tables.
+    const MAX = { email: 320, firstName: 120, company: 200, details: 4000, url: 2000, userAgent: 1000, param: 200 };
+
+    const $ = (id) => document.getElementById(id);
+    const clip = (value, max) => (value || '').trim().slice(0, max) || null;
+    const refreshIcons = () => window.lucide?.createIcons();
+    const show = (el, visible = true) => { el.hidden = !visible; };
+
+    /** Runs a Supabase call and reports only whether it worked. */
+    async function save(label, request) {
         try {
-            if (val) sessionStorage.setItem('is_' + k, val);
-            else val = sessionStorage.getItem('is_' + k);
-        } catch (e) { /* private mode: URL value only */ }
-        vals[k] = val ? String(val).slice(0, 200) : '';
-    });
+            const { error } = await request();
+            if (!error) return true;
+            console.error(`${label} failed:`, error);
+        } catch (err) {
+            console.error(`${label} threw:`, err);
+        }
+        return false;
+    }
 
-    document.querySelectorAll('input[type="hidden"][data-param]').forEach(function (el) {
-        el.value = vals[el.getAttribute('data-param')] || '';
-    });
-
-    // Internal links keep the same values, so a visitor who goes from the
-    // product page to the report page is still counted as from the extension.
-    document.querySelectorAll('a[data-keep-params]').forEach(function (a) {
-        var u = new URL(a.getAttribute('href'), window.location.origin);
-        KEYS.forEach(function (k) { if (vals[k] && !u.searchParams.has(k)) u.searchParams.set(k, vals[k]); });
-        a.setAttribute('href', u.pathname + u.search + u.hash);
-    });
-
-    // ---- 2. Chrome Web Store link or "Coming soon" ----
-    document.querySelectorAll('[data-store-link]').forEach(function (el) {
-        if (CHROME_STORE_LINK) { el.href = CHROME_STORE_LINK; el.hidden = false; }
-        else { el.hidden = true; }
-    });
-    document.querySelectorAll('[data-store-soon]').forEach(function (el) { el.hidden = !!CHROME_STORE_LINK; });
-
-    function clip(s, n) { s = (s || '').trim(); return s ? s.slice(0, n) : null; }
-    function icons() { if (window.lucide) window.lucide.createIcons(); }
-    function db() { return (typeof sb !== 'undefined') ? sb : null; }
-
-    // ---- 3. Weekly report sign-up (/inbox-sweep/report) ----
-    var rf = document.getElementById('is-report-form');
-    if (rf) {
-        var rBtn = document.getElementById('is-report-submit');
-        var rErr = document.getElementById('is-report-err');
-        var rDone = document.getElementById('is-report-done');
-        var rLabel = rBtn.innerHTML;
-        var showDone = function () { rf.hidden = true; rDone.hidden = false; rDone.focus(); icons(); };
-
-        rf.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            if (!rf.reportValidity()) return;
-            if (rf.elements.website.value) { showDone(); return; } // spam trap
-
-            rBtn.disabled = true; rBtn.textContent = 'Saving…'; rErr.hidden = true;
-            var row = {
-                email: clip(rf.elements.email.value, 320).toLowerCase(),
-                first_name: clip(rf.elements.first_name.value, 120),
-                company: clip(rf.elements.company.value, 200),
-                team_size: rf.elements.team_size.value || null,
-                utm_source: rf.elements.utm_source.value || null,
-                utm_medium: rf.elements.utm_medium.value || null,
-                v: rf.elements.v.value || null,
-                page_url: window.location.href.slice(0, 2000),
-                referrer: document.referrer ? document.referrer.slice(0, 2000) : null,
-                user_agent: navigator.userAgent.slice(0, 1000)
-            };
-            var ok = false;
+    function readParams() {
+        const query = new URLSearchParams(window.location.search);
+        const values = {};
+        for (const key of PARAM_KEYS) {
+            let value = query.get(key);
             try {
-                var res = await db().from('inbox_sweep_signups').insert(row);
-                if (res.error) console.error('Sign-up failed:', res.error); else ok = true;
-            } catch (x) { console.error('Sign-up threw:', x); }
+                if (value) sessionStorage.setItem(`is_${key}`, value);
+                else value = sessionStorage.getItem(`is_${key}`);
+            } catch { /* private mode: the URL value is still used */ }
+            values[key] = (value || '').slice(0, MAX.param);
+        }
+        return values;
+    }
 
-            if (ok) { showDone(); return; }
-            rBtn.disabled = false; rBtn.innerHTML = rLabel; icons(); rErr.hidden = false;
+    function applyParams(values) {
+        document.querySelectorAll('input[type="hidden"][data-param]').forEach((input) => {
+            input.value = values[input.dataset.param] || '';
+        });
+        document.querySelectorAll('a[data-keep-params]').forEach((link) => {
+            const url = new URL(link.getAttribute('href'), window.location.origin);
+            for (const key of PARAM_KEYS) {
+                if (values[key] && !url.searchParams.has(key)) url.searchParams.set(key, values[key]);
+            }
+            link.setAttribute('href', url.pathname + url.search + url.hash);
         });
     }
 
-    // ---- 4. Uninstall reasons (/inbox-sweep/bye) ----
-    var reasons = document.getElementById('is-reasons');
-    if (reasons) {
-        var buttons = Array.prototype.slice.call(reasons.querySelectorAll('.is-reason'));
-        var noted = document.getElementById('is-noted');
-        var more = document.getElementById('is-more');
-        var bErr = document.getElementById('is-bye-err');
-        var vField = document.getElementById('is-bye-v');
-        var rowId = null;
+    function applyStoreLink() {
+        document.querySelectorAll('[data-store-link]').forEach((link) => {
+            if (CHROME_STORE_LINK) link.href = CHROME_STORE_LINK;
+            show(link, Boolean(CHROME_STORE_LINK));
+        });
+        document.querySelectorAll('[data-store-soon]').forEach((el) => show(el, !CHROME_STORE_LINK));
+    }
 
-        var uuid = function () {
-            if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-                var r = crypto.getRandomValues(new Uint8Array(1))[0] % 16;
-                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-            });
+    // ---- Weekly report sign-up (/inbox-sweep/report) ----
+    function initReportForm() {
+        const form = $('is-report-form');
+        if (!form) return;
+        const button = $('is-report-submit');
+        const error = $('is-report-err');
+        const done = $('is-report-done');
+        const buttonLabel = button.innerHTML;
+
+        const showDone = () => { show(form, false); show(done); done.focus(); refreshIcons(); };
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (button.disabled || !form.reportValidity()) return;
+            const fields = form.elements;
+            if (fields.website.value) { showDone(); return; } // spam trap: real visitors never see this field
+
+            button.disabled = true;
+            button.textContent = 'Saving…';
+            show(error, false);
+
+            const row = {
+                email: clip(fields.email.value, MAX.email).toLowerCase(),
+                first_name: clip(fields.first_name.value, MAX.firstName),
+                company: clip(fields.company.value, MAX.company),
+                team_size: fields.team_size.value || null,
+                utm_source: fields.utm_source.value || null,
+                utm_medium: fields.utm_medium.value || null,
+                v: fields.v.value || null,
+                page_url: clip(window.location.href, MAX.url),
+                referrer: clip(document.referrer, MAX.url),
+                user_agent: clip(navigator.userAgent, MAX.userAgent)
+            };
+            if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row))) { showDone(); return; }
+
+            button.disabled = false;
+            button.innerHTML = buttonLabel;
+            refreshIcons();
+            show(error);
+        });
+    }
+
+    // ---- Uninstall reasons (/inbox-sweep/bye) ----
+    function initUninstallPage() {
+        const group = $('is-reasons');
+        if (!group) return;
+        const buttons = [...group.querySelectorAll('.is-reason')];
+        const error = $('is-bye-err');
+        let rowId = null; // set once a reason is saved; the optional details attach to this row
+
+        const setPicked = (button, picked) => {
+            buttons.forEach((b) => { b.disabled = picked; });
+            button.classList.toggle('is-picked', picked);
+            button.setAttribute('aria-pressed', String(picked));
         };
 
-        buttons.forEach(function (b) {
-            b.addEventListener('click', async function () {
-                if (rowId) return;
-                buttons.forEach(function (x) { x.disabled = true; });
-                b.classList.add('is-picked'); b.setAttribute('aria-pressed', 'true');
-                bErr.hidden = true;
-                var id = uuid();
-                var ok = false;
-                try {
-                    var res = await db().from('inbox_sweep_uninstalls').insert({
-                        id: id,
-                        reason: b.getAttribute('data-reason'),
-                        v: vField.value || null,
-                        user_agent: navigator.userAgent.slice(0, 1000)
-                    });
-                    if (res.error) console.error('Reason failed:', res.error); else ok = true;
-                } catch (x) { console.error('Reason threw:', x); }
+        buttons.forEach((button) => button.addEventListener('click', async () => {
+            if (rowId) return;
+            setPicked(button, true);
+            show(error, false);
+            const id = crypto.randomUUID();
+            const saved = await save('Reason', () => sb.from('inbox_sweep_uninstalls').insert({
+                id,
+                reason: button.dataset.reason,
+                v: $('is-bye-v').value || null,
+                user_agent: clip(navigator.userAgent, MAX.userAgent)
+            }));
+            if (!saved) { setPicked(button, false); show(error); return; }
+            rowId = id;
+            show($('is-noted'));
+            show($('is-more'));
+            refreshIcons();
+        }));
 
-                if (!ok) {
-                    buttons.forEach(function (x) { x.disabled = false; });
-                    b.classList.remove('is-picked'); b.removeAttribute('aria-pressed');
-                    bErr.hidden = false;
-                    return;
-                }
-                rowId = id;
-                noted.hidden = false;
-                more.hidden = false;
-                icons();
-            });
-        });
+        const form = $('is-more-form');
+        const sendButton = $('is-more-submit');
+        const formError = $('is-more-err');
+        const showSent = () => { show(form, false); show($('is-more-done')); };
 
-        var mf = document.getElementById('is-more-form');
-        mf.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            if (!mf.reportValidity() || !rowId) return;
-            var mBtn = document.getElementById('is-more-submit');
-            var mErr = document.getElementById('is-more-err');
-            var details = clip(mf.elements.details.value, 4000);
-            var email = clip(mf.elements.email.value, 320);
-            if (!details && !email) { mf.hidden = true; document.getElementById('is-more-done').hidden = false; return; }
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!rowId || sendButton.disabled || !form.reportValidity()) return;
+            const details = clip(form.elements.details.value, MAX.details);
+            const email = clip(form.elements.email.value, MAX.email);
+            if (!details && !email) { showSent(); return; }
 
-            mBtn.disabled = true; mBtn.textContent = 'Sending…'; mErr.hidden = true;
-            var ok = false;
-            try {
-                var res = await db().rpc('inbox_sweep_uninstall_add_details', {
-                    p_id: rowId, p_details: details, p_email: email ? email.toLowerCase() : null
-                });
-                if (res.error) console.error('Details failed:', res.error); else ok = true;
-            } catch (x) { console.error('Details threw:', x); }
+            sendButton.disabled = true;
+            sendButton.textContent = 'Sending…';
+            show(formError, false);
+            const saved = await save('Details', () => sb.rpc('inbox_sweep_uninstall_add_details', {
+                p_id: rowId, p_details: details, p_email: email ? email.toLowerCase() : null
+            }));
+            if (saved) { showSent(); return; }
 
-            if (ok) { mf.hidden = true; document.getElementById('is-more-done').hidden = false; icons(); return; }
-            mBtn.disabled = false; mBtn.textContent = 'Send'; mErr.hidden = false;
+            sendButton.disabled = false;
+            sendButton.textContent = 'Send';
+            show(formError);
         });
     }
+
+    applyParams(readParams());
+    applyStoreLink();
+    initReportForm();
+    initUninstallPage();
 })();

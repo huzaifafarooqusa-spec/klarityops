@@ -200,25 +200,26 @@
         <a class="btn btn-block" href="/book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
     </div>
 
-    <main id="main-content" class="is-main">
-        <section class="is-narrow is-center">
-            <a class="is-app" href="/inbox-sweep" data-keep-params><img src="/assets/inbox-sweep/inbox-sweep-icon-128.png" alt="" width="40" height="40"><span>Inbox Sweep <small>by KlarityOps · works with Asana</small></span></a>
-            <h1 class="is-h1">The weekly <span class="hl in">Asana ops report</span></h1>
-            <p class="is-lead">One email a week: one Asana fix you can make in 10 minutes, plus what changed in Asana. Free, unsubscribe anytime.</p>
+    <main id="main-content" class="is-main is-flush">
+        <section class="hero phero is-page">
+            <div class="wrap">
+            <a class="chip is-chip" href="/inbox-sweep" data-keep-params><svg class="is-icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2F5BFF"/><path d="M9 21h6.2c.5 2.2 2.4 3.6 4.8 3.6s4.3-1.4 4.8-3.6H31v6.5c0 1.4-1.1 2.5-2.5 2.5h-17A2.5 2.5 0 0 1 9 27.5z" fill="#fff"/><path d="M13.5 13.5l4.6 4.6 9.4-9.6" fill="none" stroke="#FFE14D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Inbox Sweep by KlarityOps · works with Asana</a>
+            <h1 class="rv">The weekly <span class="hl">Asana ops report</span></h1>
+            <p class="lead rv" style="--d:1">One email a week: one Asana fix you can make in 10 minutes, plus what changed in Asana. Free, unsubscribe anytime.</p>
             <div class="is-card is-formcard">
                 <form id="is-report-form" novalidate>
                     <input type="hidden" name="utm_source" data-param="utm_source">
                     <input type="hidden" name="utm_medium" data-param="utm_medium">
                     <input type="hidden" name="v" data-param="v">
                     <div class="is-hp" aria-hidden="true"><label for="is-website">Website</label><input type="text" id="is-website" name="website" tabindex="-1" autocomplete="off"></div>
-                    <div class="fg"><label for="is-email">Work email</label><input type="email" id="is-email" name="email" required placeholder="jane@company.com" autocomplete="email"></div>
+                    <div class="fg"><label for="is-email">Work email</label><input type="email" id="is-email" name="email" required maxlength="320" autocapitalize="off" spellcheck="false" placeholder="jane@company.com" autocomplete="email"></div>
                     <div class="fgrid">
-                        <div class="fg"><label for="is-first">First name <span class="opt">Optional</span></label><input type="text" id="is-first" name="first_name" placeholder="Jane" autocomplete="given-name"></div>
-                        <div class="fg"><label for="is-company">Company <span class="opt">Optional</span></label><input type="text" id="is-company" name="company" placeholder="Your company" autocomplete="organization"></div>
+                        <div class="fg"><label for="is-first">First name <span class="opt">Optional</span></label><input type="text" id="is-first" name="first_name" maxlength="120" placeholder="Jane" autocomplete="given-name"></div>
+                        <div class="fg"><label for="is-company">Company <span class="opt">Optional</span></label><input type="text" id="is-company" name="company" maxlength="200" placeholder="Your company" autocomplete="organization"></div>
                     </div>
                     <div class="fg"><label for="is-team">How big is your team in Asana?</label>
                         <select id="is-team" name="team_size"><option value="">Select…</option><option value="1-10">1-10</option><option value="11-50">11-50</option><option value="51-200">51-200</option><option value="200+">200+</option></select></div>
-                    <p id="is-report-err" class="is-err" hidden>Something went wrong. Please try again, or email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>.</p>
+                    <p id="is-report-err" class="is-err" role="alert" hidden>Something went wrong. Please try again, or email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>.</p>
                     <button type="submit" id="is-report-submit" class="btn btn-block">Send me the weekly report <i data-lucide="arrow-right"></i></button>
                     <p class="is-note">We use your email only to send this report. Unsubscribe in one click. <a href="/privacy">Privacy policy</a></p>
                 </form>
@@ -226,6 +227,7 @@
                     <span class="is-done-ic"><i data-lucide="check"></i></span>
                     <h2>You're in. First report lands next week.</h2>
                 </div>
+            </div>
             </div>
         </section>
     </main>
