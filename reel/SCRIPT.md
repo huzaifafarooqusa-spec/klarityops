@@ -14,9 +14,10 @@ This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutawa
 | 13.7–14.6 | Cutaway: laptop photo (Kumar's first silhouette cutaway) | Kumar's montage music starts | none |
 | 14.6–15.5 | Cutaway: sitting, glasses, hands at chin (6567), centred (Kumar's second cutaway) | Kumar's music | none |
 | 15.5–17.3 | **Split screen, 3 bands that pop in one by one:** side profile (6562) / laptop typing (6574) / shoe walk (6564), on the same music beat as Kumar's | Kumar's music | **HASAN** strobes in all three bands on the same frames as his KUMAR flash |
-| 17.3–21.7 | Montage on Kumar's cut grid: desk photo (IMG_6569), shoes, standing, full-body standing on the last hit | Kumar's music | none |
-| 21.7–24.5 | Facepalm, then laugh (6546), bright natural look | Your laugh only | none, fades out |
+| 17.3–19.2 | Desk photo (IMG_6569, centred), shoes | Kumar's music | none |
+| 19.2–21.7 | Kumar-style silhouettes: you standing (6557, then 6565) as a black figure against his pale lavender backdrop. The last one washes to white, like his. | Kumar's music | none |
+| 21.7–24.5 | Fades up out of the white flash: facepalm, then laugh (6546), bright natural look | Your laugh only | none, fades out |
 
-**Fonts (measured off Kumar's frames):** titles use Bodoni Moda, the closest match to his Didone. Short words keep their natural width (his IM is 415px wide, THE is 745px), and long words are squashed to 970px, which gives the same stroke thickness as his on every word. Every word has a 270px cap height with the cap line at y=319, in flat red with no glow. The HASAN flash uses the same font at natural width, bolder, left-aligned like his KUMAR. Subtitles use Montserrat Bold with a soft red glow, wrapped like his.
+**Fonts (measured off Kumar's frames):** titles use Bodoni Moda, the closest match to his Didone. Short words keep their natural width (his IM is 415px wide, THE is 745px), and long words are squashed to 970px, which gives the same stroke thickness as his on every word. Every word has a 270px cap height with the cap line at y=319, in flat red with no glow. Each title's baseline sits on the top of your head, overlapping it slightly like his. The HASAN flash uses the same font at natural width, bolder, left-aligned like his KUMAR. Subtitles use Montserrat Bold in deep red with his wide red glow, wrapped like his.
 
 **Look:** all talking-head shots have the room pushed down to near-black around you, like Kumar's dark office, so the red pops.
