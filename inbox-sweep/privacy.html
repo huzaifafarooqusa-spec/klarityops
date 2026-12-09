@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- ================= Ad attribution capture =================
+         Persists gclid / fbclid / UTMs from the first landing so every lead row
+         can be matched back to the exact ad click. Do not remove.            -->
+    <script>
+        (function captureAttribution() {
+            const ATTR_KEYS = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'
+            ];
+            let store;
+            try { store = window.localStorage; } catch (e) { return; }
+            const params = new URLSearchParams(window.location.search);
+            ATTR_KEYS.forEach(function (k) {
+                const v = params.get(k);
+                if (v) store.setItem('attr_' + k, v);
+            });
+            if (!store.getItem('attr_first_landing')) {
+                store.setItem('attr_first_landing', window.location.href);
+                store.setItem('attr_referrer', document.referrer || 'direct');
+            }
+        })();
+
+        // Returns only keys that exist as columns on public.leads.
+        function getAttribution() {
+            const keys = [
+                'gclid', 'wbraid', 'gbraid', 'fbclid',
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+                'first_landing', 'referrer'
+            ];
+            const out = {};
+            try {
+                keys.forEach(function (k) { out[k] = window.localStorage.getItem('attr_' + k) || null; });
+            } catch (e) {
+                keys.forEach(function (k) { out[k] = null; });
+            }
+            return out;
+        }
+    </script>
+
+    <title>Inbox Sweep by KlarityOps: Privacy Policy</title>
+    <meta name="description" content="Privacy policy for Inbox Sweep, a free Chrome extension by KlarityOps that works with Asana.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="KlarityOps">
+    <meta name="theme-color" content="#0A1A3F">
+    <link rel="canonical" href="https://klarityops.com/inbox-sweep/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KlarityOps">
+    <meta property="og:title" content="Inbox Sweep by KlarityOps: Privacy Policy">
+    <meta property="og:description" content="Privacy policy for Inbox Sweep, a free Chrome extension by KlarityOps that works with Asana.">
+    <meta property="og:url" content="https://klarityops.com/inbox-sweep/privacy">
+    <meta property="og:image" content="https://klarityops.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inbox Sweep by KlarityOps: Privacy Policy">
+    <meta name="twitter:description" content="Privacy policy for Inbox Sweep, a free Chrome extension by KlarityOps that works with Asana.">
+    <meta name="twitter:image" content="https://klarityops.com/og-image.jpg">
+
+    <link rel="preload" href="/assets/fonts/CabinetGrotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/inbox-sweep.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="nav" id="site-nav-wrap">
+        <div class="wrap">
+            <a href="/" class="logo" aria-label="KlarityOps home"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <nav class="nav-links" aria-label="Primary">
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="tools-menu">Free tools <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-3" id="tools-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Checks and calculators</span>
+                            <a class="mg-l" href="/founder-dependency-check.html">Founder dependency check</a>
+                            <a class="mg-l" href="/weekly-scorecard.html">Weekly founder scorecard</a>
+                            <a class="mg-l" href="/priorities-bridge.html">Priorities bridge</a>
+                            <a class="mg-l" href="/ai-readiness-check.html">AI readiness check</a>
+                            <a class="mg-l" href="/meeting-cost-calculator.html">Meeting cost calculator</a>
+                            <a class="mg-all" href="/tools.html">All free tools</a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">Template kits</span>
+                            <a class="mg-l" href="/tools.html#kits">Product launch template</a>
+                            <a class="mg-l" href="/tools.html#kits">Weekly ops meeting agenda</a>
+                            <a class="mg-l" href="/tools.html#kits">One page SOP template</a>
+                            <a class="mg-l" href="/tools.html#kits">30 day onboarding checklist</a>
+                            <a class="mg-l" href="/tools.html#kits">Inventory reorder tracker</a>
+                            <a class="mg-all" href="/tools.html#kits">All 12 kits</a>
+                        </div>
+                        <a class="mg-feat" href="/founder-dependency-check.html">
+                            <small>Start here · 2 minutes</small>
+                            <b>How much of your business still runs through you?</b>
+                            <span>12 yes or no questions. No sign up. Your answers stay in your browser.</span>
+                            <em>Run the check <i data-lucide="arrow-right"></i></em>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="builds-menu">Builds <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-2" id="builds-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">What we build</span>
+                            <a href="/asana.html"><span class="dd-ic asana"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="27" r="18" fill="#F06A6A"/><circle cx="23" cy="72" r="18" fill="#F06A6A"/><circle cx="77" cy="72" r="18" fill="#F06A6A"/></svg></span><span><b>Asana builds</b><small>Your operating system, built in Asana</small></span></a>
+                            <a href="/clickup.html"><span class="dd-ic clickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l3.2-2.5c1.6 2.1 3.2 3.1 4.9 3.1s3.2-1 4.8-3.1l3.2 2.5c-2.3 3-5 4.5-8 4.5s-5.8-1.5-8.1-4.5z" fill="#7B68EE"/><path d="M12 7.3l-5.3 4.5L4.6 9.4 12 3l7.4 6.4-2.1 2.4z" fill="#FF02F0"/></svg></span><span><b>ClickUp builds</b><small>Your operating system, built in ClickUp</small></span></a>
+                        </div>
+                        <div class="mg-col">
+                            <span class="mg-h">How we work</span>
+                            <a class="mg-l" href="/#system">How it works</a>
+                            <a class="mg-l" href="/#engagement">Pricing</a>
+                            <a class="mg-l" href="/roadmap.html">Roadmap</a>
+                            <a class="mg-l" href="/faq.html">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-dd">
+                    <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="cases-menu">Case studies <i data-lucide="chevron-down"></i></button>
+                    <div class="nav-dd-menu mg mg-1" id="cases-menu">
+                        <div class="mg-col">
+                            <span class="mg-h">Client work</span>
+                            <a class="mg-l" href="/case-pridola.html">Pridola<small>The weekly status meeting was deleted</small></a>
+                            <a class="mg-l" href="/case-solawave.html">Solawave<small>Three teams, one operating model</small></a>
+                            <a class="mg-l" href="/case-black-and-black.html">Black and Black<small>Delivery on stage gates</small></a>
+                            <a class="mg-all" href="/case-studies.html">All case studies and reviews</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/team.html">About</a>
+            </nav>
+            <div class="nav-right">
+                <a class="btn btn-sm" href="/book.html">Book a free 20 min call</a>
+                <button id="mobile-nav-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-panel" class="mnav" hidden>
+        <div class="mnav-top">
+            <a href="/" class="logo"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a>
+            <button class="x-btn" type="button" onclick="closeMobileNav()" aria-label="Close menu"><i data-lucide="x"></i></button>
+        </div>
+        <span class="ml-group">Free tools</span>
+        <a class="ml ml-sub" href="/tools.html" onclick="closeMobileNav()">All free tools <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/founder-dependency-check.html" onclick="closeMobileNav()">Founder dependency check <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/tools.html#kits" onclick="closeMobileNav()">Template kits <i data-lucide="arrow-right"></i></a>
+        <span class="ml-group">Builds</span>
+        <a class="ml ml-sub" href="/asana.html" onclick="closeMobileNav()">Asana builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/clickup.html" onclick="closeMobileNav()">ClickUp builds <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#system" onclick="closeMobileNav()">How it works <i data-lucide="arrow-right"></i></a>
+        <a class="ml ml-sub" href="/#engagement" onclick="closeMobileNav()">Pricing <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="/case-studies.html" onclick="closeMobileNav()">Case studies <i data-lucide="arrow-right"></i></a>
+        <a class="ml" href="/team.html" onclick="closeMobileNav()">About <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-block" href="/book.html">Book a free 20 min call <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <main id="main-content" class="is-main">
+        <article class="is-doc is-narrow">
+            <h1>Inbox Sweep by KlarityOps: Privacy Policy</h1>
+            <p class="is-updated">Last updated: 9 December 2026 (v1.1.6)</p>
+            <p>Inbox Sweep is a Chrome extension that archives automation noise in your Asana Inbox. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</p>
+            <h2>What it reads</h2>
+            <ul>
+                <li>Your Asana Inbox notifications (type, who made them, item name, comment text), from app.asana.com, using the Asana login already in your browser.</li>
+                <li>Project names of those tasks, only when a custom rule filters by project.</li>
+                <li>Your current tab's address, only to check whether it is an Asana page. This is not stored.</li>
+            </ul>
+            <h2>What it stores</h2>
+            <p>On this computer (Chrome local storage):</p>
+            <ul>
+                <li>The last scan: your Asana name, workspace name and ID, item names and IDs, names of people who triggered notifications, the first 200 characters of each notification's text, and project names your rules use.</li>
+                <li>The archive log (last 400 items) and undo history (last 5 runs): item names, IDs, workspace and matching rule.</li>
+                <li>Your custom rules, your Asana Inbox page address, a status flag, the date the last daily summary was shown and a count used to decide when to ask for a store review.</li>
+            </ul>
+            <p>In Chrome sync, if you have it on: your settings (general rule switches, Always keep names, Bots and integrations names, schedule, run limit, daily summary time), synced by Google under your Google account.</p>
+            <h2>What it sends</h2>
+            <ul>
+                <li>Requests go only to Asana (app.asana.com), as you, to read your Inbox and press Asana's own Archive and Move to inbox buttons.</li>
+                <li>Nothing is sent to KlarityOps or anyone else. No analytics, ads, tracking or remote code.</li>
+                <li>Feedback opens a draft to <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> in Gmail or your mail app (or copies it). Nothing is sent until you press send. The draft holds your note and, if you leave the box ticked, app details: extension and Chrome version, how many rules are on, and counts from the last scan and run. No names, task titles or Asana data. We use it only to reply and improve Inbox Sweep.</li>
+                <li>The weekly report link opens a sign-up page on klarityops.com. You choose whether to enter your email there; that page has its own privacy policy and an unsubscribe link in every email.</li>
+                <li>Links to klarityops.com are tagged as coming from the extension.</li>
+                <li>The daily summary is a Chrome notification built in your browser from the last scan. It is not sent anywhere.</li>
+                <li>When you uninstall, Chrome opens a short page on klarityops.com. The address includes only the extension version.</li>
+            </ul>
+            <h2>How data is used</h2>
+            <p>Only to show and run your Inbox cleanup. We do not sell or share it, use it for ads, or use it for credit or lending decisions. We follow the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+            <h2>Your choices</h2>
+            <ul>
+                <li>Rule book &gt; Clear my data deletes the last scan, archive log, undo history and saved Inbox address. The next scan stores a new one.</li>
+                <li>Edit or delete rules and settings in the rule book. Exported rule books are saved only where you choose.</li>
+                <li>Uninstalling removes everything stored on this computer.</li>
+            </ul>
+            <h2>Contact</h2>
+            <p>Questions: <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>. We will update this page and its date if anything changes.</p>
+        </article>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div><a href="/" class="logo"><img src="/assets/brand/klarityops-mark.svg" alt="" width="36" height="36"><span>KlarityOps</span></a><p>Done for you ops for $10M+ ecommerce founders. Live in 30 days.</p></div>
+                <div><h4>Company</h4><a href="/#system">How it works</a><a href="/asana.html">Asana builds</a><a href="/clickup.html">ClickUp builds</a><a href="/case-studies.html">Case studies</a><a href="/#engagement">Pricing</a><a href="/team.html">Team</a></div>
+                <div><h4>Free tools</h4><a href="/tools.html">All free tools</a><a href="/founder-dependency-check.html">Founder dependency check</a><a href="/weekly-scorecard.html">Weekly founder scorecard</a><a href="/meeting-cost-calculator.html">Meeting cost calculator</a><a href="/tools.html#kits">Template kits</a><a href="/faq.html">FAQ</a></div>
+                <div><h4>Get in touch</h4><a href="mailto:hello@klarityops.com">hello@klarityops.com</a><a href="/book.html">Book a free 20 min call</a><a href="/roadmap.html">Roadmap</a><a href="https://hasan-ijaz-portfolio.vercel.app/" target="_blank" rel="noopener">Founder portfolio ↗</a></div>
+            </div>
+            <div class="is-foot"><span>Inbox Sweep works with Asana. It is made by KlarityOps and is not affiliated with or endorsed by Asana, Inc.</span><span>Support: <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a> · <a href="/inbox-sweep/privacy">Inbox Sweep privacy policy</a></span></div>
+            <div class="foot-bot"><span>© 2026 KlarityOps. All rights reserved.</span><span class="endstop" aria-hidden="true"><i></i><b></b></span><span>Klarity, Kontrol, Kompounding. Live in 30 days.</span></div>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY MODAL ================= -->
+    <div id="cs-modal" class="modal-overlay" onclick="closeCaseStudy(event)" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" aria-hidden="true">
+        <div class="modal-panel cs-panel" id="cs-modal-panel"></div>
+    </div>
+
+    <!-- ================= SCREENSHOT LIGHTBOX ================= -->
+    <div id="lightbox" class="modal-overlay lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeLightbox()" aria-label="Close preview"><i data-lucide="x"></i></button>
+        <button class="lb-nav prev" type="button" onclick="lbStep(-1)" aria-label="Previous screen"><i data-lucide="chevron-left"></i></button>
+        <figure><img id="lightbox-img" src="data:," alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+        <button class="lb-nav next" type="button" onclick="lbStep(1)" aria-label="Next screen"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <!-- ================= VIDEO MODAL ================= -->
+    <div id="video-modal" class="modal-overlay vmodal" role="dialog" aria-modal="true" aria-label="Video from Hasan Ijaz" aria-hidden="true">
+        <button class="x-btn" type="button" onclick="closeVideoModal()" aria-label="Close video"><i data-lucide="x"></i></button>
+        <video id="hasan-video" controls playsinline preload="none" poster="/assets/posters/hasan-intro.jpg" data-src="/assets/video/hasan-intro.mp4"></video>
+    </div>
+
+    <!-- ================= FREE KIT MODAL ================= -->
+    <div id="kit-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="kit-title">
+        <div class="modal-panel kit-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free template</span>
+                    <h2 id="kit-title">Get <span id="kit-name">the kit</span>, plus every other free template.</h2>
+                </div>
+                <button type="button" class="x-btn" onclick="closeKitModal()" aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="kit-form" novalidate>
+                    <div class="fgrid">
+                        <div class="fg"><label for="kit-fullname">Full name</label><input type="text" id="kit-fullname" required placeholder="Jane Doe" autocomplete="name"></div>
+                        <div class="fg"><label for="kit-mail">Work email</label><input type="email" id="kit-mail" required placeholder="jane@brand.com" autocomplete="email"></div>
+                        <div class="fg"><label for="kit-brand">Brand</label><input type="text" id="kit-brand" required placeholder="Your brand" autocomplete="organization"></div>
+                        <div class="fg"><label for="kit-role">Your role</label>
+                            <select id="kit-role" required><option value="">Select…</option><option>Founder / CEO</option><option>VP or Head of Ops</option><option>Marketing / Growth</option><option>Ops or project manager</option><option>Other</option></select></div>
+                        <div class="fg full"><label for="kit-rev">Annual revenue</label>
+                            <select id="kit-rev" required><option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option></select></div>
+                    </div>
+                    <p id="kit-err" class="kit-err" hidden>Something went wrong. Please try again in a minute.</p>
+                    <button type="submit" id="kit-submit" class="btn btn-block">Get every free template</button>
+                    <p class="form-note"><i data-lucide="lock"></i>One form opens every template. We never share your details.</p>
+                </form>
+                <div id="kit-done" class="loom-thanks" hidden>
+                    <span class="lt-ic"><i data-lucide="check"></i></span>
+                    <h3>Done. Every free template is yours.</h3>
+                    <p>Open this one now. Every other template on the site now opens straight away.</p>
+                    <a id="kit-open" class="btn" href="#" target="_blank" rel="noopener">Open the kit <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL ================= -->
+    <div id="booking-modal" class="modal-overlay" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="booking-modal-title">
+        <div class="modal-panel">
+            <div class="mp-head">
+                <div>
+                    <span class="label"><i></i>Free 20 minute call</span>
+                    <h2 id="booking-modal-title">Book your free call</h2>
+                    <p class="mp-sub">Four quick fields, then pick a time that suits you.</p>
+                </div>
+                <button type="button" class="x-btn" onclick="closeBookingModal()" aria-label="Close booking form"><i data-lucide="x"></i></button>
+            </div>
+            <div class="mp-body">
+                <form id="klarity-intake" class="bk-form" onsubmit="submitForm(event)">
+                    <input type="hidden" id="ctaSource" value="general_cta">
+                    <input type="hidden" id="selectedOffer" value="Free 20-min call">
+                    <input type="hidden" id="originOffer" value="Free 20-min call">
+                    <input type="hidden" id="pageUrl">
+                    <input type="hidden" id="pageTitle">
+                    <input type="hidden" id="team" value="">
+                    <input type="hidden" id="tools" value="">
+
+                    <div class="form-step active" data-step="1">
+                        <div class="fgrid">
+                            <div class="fg full">
+                                <label for="selectedOfferDisplay">I’m interested in</label>
+                                <select id="selectedOfferDisplay" onchange="handleOfferChange(this.value)">
+                                    <option>Free Loom</option>
+                                    <option value="Free 20-min call" selected>Free 20 min call</option>
+                                </select>
+                            </div>
+                            <div class="fg">
+                                <label for="name">Full name</label>
+                                <input type="text" id="name" required placeholder="Jane Doe" autocomplete="name">
+                            </div>
+                            <div class="fg">
+                                <label for="email">Work email</label>
+                                <input type="email" id="email" required placeholder="jane@brand.com" autocomplete="email">
+                            </div>
+                            <div class="fg">
+                                <label for="brand">Brand</label>
+                                <input type="text" id="brand" required placeholder="Your brand" autocomplete="organization">
+                            </div>
+                            <div class="fg">
+                                <label for="rev">Annual revenue</label>
+                                <select id="rev" required>
+                                    <option value="">Select range…</option><option>Under $10M</option><option>$10M to $20M</option><option>$20M to $50M</option><option>$50M to $100M</option><option>$100M+</option>
+                                </select>
+                            </div>
+                            <div class="fg full">
+                                <label for="pain">What still lands on you? <span class="opt">Optional</span></label>
+                                <textarea id="pain" rows="2" placeholder="e.g. Every approval still comes back to me."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="stepBackBtn" onclick="prevFormStep()" class="btn btn-ghost hidden"><i data-lucide="arrow-left"></i>Back</button>
+                        <div class="right">
+                            <button type="button" id="stepNextBtn" onclick="nextFormStep()" class="btn">Continue <i data-lucide="arrow-right"></i></button>
+                            <button type="submit" id="submitBtn" class="btn btn-block">Continue to pick a time <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <p class="form-note"><i data-lucide="lock"></i>30 seconds. Next you pick a time. We never share your details.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Supabase client ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://soapcwmhstmpcmfeennk.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_a92FcYF2qy0AnEKMt64VFQ_bD3bL60z';
+        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ---- Ad platform IDs. Fill these in, then conversions start firing. ----
+        // Google Ads conversion target, format: 'AW-1234567890/AbC-D_efGhIjKlMnOp'
+        const GOOGLE_ADS_CONVERSION = '';
+        // Meta Pixel ID, digits only, e.g. '1234567890123456'
+        const META_PIXEL_ID = '1121491817533131';
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script src="/assets/js/site.js"></script>
+    <script src="/assets/js/inbox-sweep.js"></script>
+</body>
+</html>

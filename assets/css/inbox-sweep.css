@@ -1,0 +1,95 @@
+/* =========================================================
+   Inbox Sweep pages (/inbox-sweep, /inbox-sweep/privacy,
+   /inbox-sweep/report, /inbox-sweep/bye). Builds on site.css.
+   ========================================================= */
+
+.is-main { padding: 72px 0 0; }
+.is-main [hidden] { display: none !important; } /* .btn and flex rows must not override the hidden attribute */
+.is-narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.is-center { text-align: center; }
+.is-app { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; margin-bottom: 18px; }
+.is-app img { width: 40px; height: 40px; border-radius: 10px; }
+.is-app small { font-weight: 500; color: var(--muted); font-size: 14.5px; }
+.is-h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.05; text-wrap: balance; }
+.is-lead { margin-top: 18px; font-size: clamp(1.08rem, 1.5vw, 1.25rem); color: var(--muted); line-height: 1.6; }
+.is-acts { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.is-center .is-acts { justify-content: center; }
+.is-soon { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 20px; border-radius: 12px; background: var(--yellow-50); color: var(--ink); font-weight: 700; font-size: 16px; box-shadow: inset 0 0 0 1.5px var(--yellow); }
+.is-soon .lucide { width: 18px; height: 18px; }
+.is-textlink { color: var(--blue-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.is-textlink:hover { color: var(--blue); }
+
+/* ---------- Product page ---------- */
+.is-hero { padding: 24px 0 64px; }
+.is-hero-shot { margin: 56px auto 0; max-width: 1080px; }
+.is-shots { display: grid; gap: 72px; max-width: 1080px; margin: 0 auto; }
+.is-shot img, .is-hero-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: var(--bg-2); }
+.is-shot figcaption, .is-hero-shot figcaption { margin-top: 20px; text-align: center; font-family: var(--display); font-weight: 800; color: var(--ink); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
+.is-shot figcaption span, .is-hero-shot figcaption span { display: block; font-family: var(--sans); font-weight: 700; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.is-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; }
+.is-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px; box-shadow: var(--shadow-sm); }
+.is-card h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; margin-bottom: 18px; }
+.is-list li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.is-list li:first-child { border-top: 0; }
+.is-list .lucide { width: 22px; height: 22px; margin-top: 2px; }
+.is-list.clears .lucide { color: var(--blue); }
+.is-list.keeps .lucide { color: var(--green); }
+.is-data { max-width: 1080px; margin: 24px auto 0; display: flex; gap: 22px; align-items: center; background: var(--navy); color: #DCE3F5; border-radius: 18px; padding: 32px; }
+.is-data h2 { color: #fff; font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 6px; }
+.is-data p { font-size: 17.5px; }
+.is-data a { color: var(--yellow); font-weight: 700; }
+.is-data-ic { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--blue); display: grid; place-items: center; color: #fff; }
+.is-data-ic .lucide { width: 26px; height: 26px; }
+.is-cta { max-width: 1080px; margin: 0 auto; text-align: center; background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: 22px; padding: 56px 28px; }
+.is-cta h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.1; text-wrap: balance; }
+
+/* ---------- Privacy page ---------- */
+.is-doc { padding-bottom: 24px; }
+.is-doc h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; text-wrap: balance; }
+.is-doc .is-updated { margin-top: 12px; color: var(--muted); font-weight: 700; font-size: 16px; }
+.is-doc h2 { font-size: clamp(1.4rem, 2.4vw, 1.7rem); margin: 40px 0 12px; }
+.is-doc p { margin-top: 14px; }
+.is-doc ul { list-style: disc; padding-left: 1.3em; margin-top: 12px; }
+.is-doc li { margin-top: 10px; padding-left: 4px; }
+.is-doc li::marker { color: var(--blue); }
+.is-doc a { color: var(--blue-700); font-weight: 700; }
+
+/* ---------- Forms (report + bye) ---------- */
+.is-formcard { max-width: 620px; margin: 40px auto 0; text-align: left; }
+.is-formcard .fg { margin-bottom: 18px; }
+.is-formcard .opt { font-weight: 500; color: var(--muted); font-size: 13.5px; margin-left: 6px; }
+.is-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.is-note { margin-top: 16px; font-size: 14.5px; color: var(--muted); }
+.is-note a { color: var(--blue-700); font-weight: 700; }
+.is-err { margin-top: 12px; color: var(--red); font-size: 14.5px; font-weight: 700; }
+.is-done { text-align: center; padding: 12px 0; }
+.is-done-ic { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; }
+.is-done-ic .lucide { width: 28px; height: 28px; }
+.is-done h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.is-done p { margin-top: 8px; color: var(--muted); }
+
+.is-reasons { display: grid; gap: 12px; max-width: 620px; margin: 36px auto 0; }
+.is-reason { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); font-weight: 700; font-size: 17px; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
+.is-reason:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-50); transform: translateY(-1px); }
+.is-reason:disabled { cursor: default; opacity: .55; }
+.is-reason.is-picked { opacity: 1; border-color: var(--blue); background: var(--blue-50); }
+.is-reason .lucide { color: var(--blue); }
+.is-noted { max-width: 620px; margin: 18px auto 0; display: flex; align-items: center; gap: 10px; justify-content: center; font-weight: 700; color: var(--green); font-size: 18px; }
+.is-small { margin-top: 40px; text-align: center; font-size: 15px; color: var(--muted); }
+
+/* ---------- Footer line on every Inbox Sweep page ---------- */
+.is-foot { margin-top: 40px; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.06); color: #DCE3F5; font-size: 15px; line-height: 1.55; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.foot .is-foot a, .is-foot a { display: inline; padding: 0; color: #fff; font-weight: 700; }
+.is-foot a:hover { color: var(--yellow); }
+
+@media (max-width: 860px) {
+    .is-cols { grid-template-columns: 1fr; }
+    .is-data { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 760px) {
+    .is-main { padding-top: 44px; }
+    .is-shots { gap: 52px; }
+    .is-card, .is-data { padding: 24px; }
+    .is-cta { padding: 40px 20px; }
+    .is-acts .btn, .is-soon { width: 100%; justify-content: center; }
+}
