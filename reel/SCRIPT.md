@@ -5,14 +5,18 @@ This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutawa
 | Time | Shot (your clip) | Audio | On-screen text |
 |---|---|---|---|
 | 0.0–2.6 | Talking head (IMG_6549) | **You:** "This is a message to all COOs." | Red subtitle: This is a / message to / all COOs. |
-| 2.6–3.2 | Sitting at desk, hands in front, glasses, looking at camera (6567) | Music bit (Kumar's song) | none |
+| 2.6–3.2 | Sitting at desk, hands in front, glasses, looking at camera (6567), centred in frame | Music bit (Kumar's song) | none |
 | 3.2–4.6 | Talking head (6550) | **You:** "My name is Hasan." | MY · NAME · IS · HASAN (giant red serif) |
 | 4.6–5.4 | Close-up stare (6568) | Music bit | none |
 | 5.4–7.4 | Talking head (6550) | **You:** "I am an Ops guy from Pakistan." | I AM · AN · OPS · GUY · FROM · PAKISTAN |
 | 7.4–8.3 | Sitting in chair (6566) | Music bit | none |
-| 8.3–13.7 | Talking head (6556) | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
-| 13.7–15.5 | **Split screen, 3 bands that pop in one by one:** side profile (6562) / laptop typing (6574) / shoe walk (6564) | Kumar's montage music starts | **HASAN** strobes in all three bands (like Kumar's KUMAR flash) |
-| 15.5–21.7 | Montage on Kumar's cut grid: eyes close-up, laptop photo, desk photo (IMG_6569), shoes, standing, full-body standing on the last hit | Kumar's montage music | none |
+| 8.3–13.7 | Talking head (6556), room darkened behind you like Kumar's | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
+| 13.7–14.6 | Cutaway: laptop photo (Kumar's first silhouette cutaway) | Kumar's montage music starts | none |
+| 14.6–15.5 | Cutaway: sitting, glasses, hands at chin (6567), centred (Kumar's second cutaway) | Kumar's music | none |
+| 15.5–17.3 | **Split screen, 3 bands that pop in one by one:** side profile (6562) / laptop typing (6574) / shoe walk (6564), on the same music beat as Kumar's | Kumar's music | **HASAN** strobes in all three bands on the same frames as his KUMAR flash |
+| 17.3–21.7 | Montage on Kumar's cut grid: desk photo (IMG_6569), shoes, standing, full-body standing on the last hit | Kumar's music | none |
 | 21.7–24.5 | Facepalm, then laugh (6546), bright natural look | Your laugh only | none, fades out |
 
-**Fonts (measured off Kumar's frames):** titles use Playfair, thin weight, extra-condensed, flat red, no glow. Every word is 267px tall with its top at y=319, and long words are squashed to 975px wide, exactly like his. The HASAN flash uses the regular-width cut, left-aligned like his KUMAR flash. Subtitles use Montserrat Bold with a soft red glow, wrapped the way his are.
+**Fonts (measured off Kumar's frames):** titles use Bodoni Moda, the closest match to his Didone. Short words keep their natural width (his IM is 415px wide, THE is 745px), and long words are squashed to 970px, which gives the same stroke thickness as his on every word. Every word has a 270px cap height with the cap line at y=319, in flat red with no glow. The HASAN flash uses the same font at natural width, bolder, left-aligned like his KUMAR. Subtitles use Montserrat Bold with a soft red glow, wrapped like his.
+
+**Look:** all talking-head shots have the room pushed down to near-black around you, like Kumar's dark office, so the red pops.
