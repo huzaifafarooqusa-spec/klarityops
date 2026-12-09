@@ -1,15 +1,14 @@
-# KlarityOps "Debut" reel: script and shot list (23.6s, 1080x1920, 30fps)
+# Hassan's Debut reel: script and shot list (20.7s, 1080x1920, 30fps)
 
-Same structure as the inspo: cold open, then giant red serif words, then a music montage, then a hard cut to the twist, then the DEBUT title card.
+This is a beat-for-beat copy of Kumar's reel. Every cut lands on the same frame as his, and his music plays only on the cutaways and the montage, exactly like his video. Your voice is never under music.
 
 | Time | Shot (your clip) | Audio | On-screen text |
 |---|---|---|---|
-| 0.0–2.8 | Talking head, IMG_6549 (punch-in at 0.47s hides the pause) | **Your VO:** "This is a message to all COOs." + low drone, ticking | Red bold subtitle, builds word by word: *This is a message to all COOs.* |
-| 2.8–3.7 | Standing, chin on hand (IMG_6557) | Cinematic hit | none |
-| 3.7–4.7 | Close-up stare (IMG_6568) | Hit + whoosh | none |
-| 4.7–9.8 | Talking head (IMG_6556) | **Your VO:** "I am going to steal your jobs by building systems that run businesses without you." + heartbeat kick | One giant red serif word at a time: I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
-| 9.8–17.3 | Montage, one cut every 2 beats: profile (6562) → shoes (6564) → typing (6574) → chair (6566) → shoes (6563) → laptop photo (IMG_6571) → eyes close-up (6568) → standing (6557) | BRAAM, then strings, drums, riser | none |
-| 17.3–21.1 | Facepalm, then laugh (IMG_6546), bright natural grade | **Music cuts to silence.** Your own laugh audio only | Small yellow captions: *okay that was a lot* → *but seriously* → *follow me* |
-| 21.1–23.6 | Full-body standing (IMG_6565) | BOOM, then second hit on DEBUT | **KLARITYOPS** (behind your head) → **DEBUT** (over your legs) |
-
-The music is an original score generated for this edit (copyright-free, safe to post).
+| 0.0–2.6 | Talking head (IMG_6549) | **You:** "This is a message to all COOs." | Red bold subtitle that builds word by word |
+| 2.6–3.2 | Standing, chin on hand (6557) | Music bit (Kumar's song) | none |
+| 3.2–4.2 | Face in hands (6546) | **You:** "I am Hassan." | **I AM** then **HASSAN** (giant red serif) |
+| 4.2–5.0 | Close-up stare (6568) | Music bit | none |
+| 5.0–5.9 | Sitting in chair (6566) | Music bit | none |
+| 5.9–11.2 | Talking head (6556) | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
+| 11.2–18.4 | Montage on Kumar's cut grid: profile, shoes, typing, laptop photo, shoes, eyes, standing, stare | Kumar's montage music | none |
+| 18.4–20.7 | Full body (6565) | Song's final hit, then silence | **HASSAN'S** (behind your head), then **DEBUT** on the hit |
