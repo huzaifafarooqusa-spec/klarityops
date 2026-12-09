@@ -9,7 +9,7 @@ This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutawa
 | 3.2–4.6 | Talking head (6550) | **You:** "My name is Hasan." | MY · NAME · IS · HASAN |
 | 4.6–5.4 | Face close-up (6568) on the backdrop, crown out of frame | Music bit | none |
 | 5.4–7.4 | Talking head (6550) | **You:** "I am an Ops guy from Pakistan." | I · AM · AN · OPS · GUY · FROM · PAKISTAN |
-| 7.4–8.3 | Seated, hands at chin (6567) on the backdrop, dark desk base | Music bit | none |
+| 7.4–8.3 | Seated, hands at chin (6567) on the backdrop | Music bit | none |
 | 8.3–13.7 | Talking head (6556) | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I · AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
 | 13.7–14.6 | Chest-up, hand on chin (6557) on the backdrop | Kumar's montage music starts | none |
 | 14.6–15.5 | Seated side-on in the chair (6566) on the backdrop | Kumar's music | none |
@@ -28,4 +28,4 @@ This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutawa
 
 **Motion:** one slow continuous push across all the talking heads (eased out, sub-pixel, no stair-stepping). Every cutaway is locked off with the handheld shake removed. Second-half cuts settle in over 3 frames (blurred, 2% big, then sharp), like his.
 
-**Backdrop shots:** his measured backdrop RGB (205,195,197), darkening slightly toward the floor, no side vignette, no grain. Your clothes read as black and your face as a dim low-colour shape you can still recognise. Hard edges with a faint veil just inside, no halo.
+**Backdrop shots (backlit silhouettes):** his measured backdrop RGB (205,195,197), darkening slightly toward the floor, no side vignette, no grain. Lit like Kumar's: the whole body and coat crushed to near-black, desaturated (luma ~0–4, like his black sweater). Only the face and any hand at the chin keep a dim, low-colour key (median ~10, highlights ~40). A thin rim of top light sits on the crown. Hard 3–5 px edges with a faint veil just inside, no halo, no fake furniture or floor slabs.
