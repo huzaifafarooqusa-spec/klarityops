@@ -1,0 +1,6 @@
+# Repo docs and Claude files are not part of the website
+.claude
+.github
+CLAUDE.md
+*.md
+.DS_Store
