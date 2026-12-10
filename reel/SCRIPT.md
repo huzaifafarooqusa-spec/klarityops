@@ -1,22 +1,24 @@
-# Hasan reel: script and shot list (24.5s, 1080x1920, 30fps)
+# Hasan reel: script and shot list (25.5s, 1080x1920, 30fps)
 
-This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutaways and the montage, exactly like his video, and your voice is never under music.
+This is a shot-by-shot copy of Kumar's edit: same shot order, same cutaway lengths (27/28/53/30/27/27/23 frames), same camera moves and same transitions, with your clips in each of his slots. His music plays only on the cutaways and the montage, exactly like his video, and your voice is never under music. The talking-head slots are longer than his only because your lines are longer.
 
-| Time | Shot (your clip) | Audio | On-screen text |
-|---|---|---|---|
-| 0.0–2.6 | Talking head (IMG_6549) | **You:** "This is a message to all COOs." | Red subtitle: This is a / message to / all COOs. |
-| 2.6–3.2 | Sitting at desk, hands in front, glasses, looking at camera (6567), centred in frame | Music bit (Kumar's song) | none |
-| 3.2–4.6 | Talking head (6550) | **You:** "My name is Hasan." | MY · NAME · IS · HASAN (giant red serif) |
-| 4.6–5.4 | Close-up stare (6568) | Music bit | none |
-| 5.4–7.4 | Talking head (6550) | **You:** "I am an Ops guy from Pakistan." | I AM · AN · OPS · GUY · FROM · PAKISTAN |
-| 7.4–8.3 | Sitting in chair (6566) | Music bit | none |
-| 8.3–13.7 | Talking head (6556), room darkened behind you like Kumar's | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
-| 13.7–14.6 | Cutaway: laptop photo (Kumar's first silhouette cutaway) | Kumar's montage music starts | none |
-| 14.6–15.5 | Cutaway: sitting, glasses, hands at chin (6567), centred (Kumar's second cutaway) | Kumar's music | none |
-| 15.5–17.3 | **Split screen, 3 bands that pop in one by one:** side profile (6562) / laptop typing (6574) / shoe walk (6564), on the same music beat as Kumar's | Kumar's music | **HASAN** strobes in all three bands on the same frames as his KUMAR flash |
-| 17.3–18.3 | Desk photo (IMG_6569, centred) | Kumar's music | none |
-| 18.3–21.7 | Sitting shot (6567), hands at chin, darker mode on the lavender backdrop, dark desk base, like his couch shot; washes to white | Kumar's music | none |
-| 21.7–25.5 | Fades up out of the white flash: the whole blooper take (6546) from its first frame: facepalm, then laugh, bright natural look | The take's real audio: "I'm sorry… I'm sorry" and the laugh | none, fades out |
+| Time | Kumar's shot | Your clip | Move (copied from Kumar) | Audio | On-screen text |
+|---|---|---|---|---|---|
+| 0.0–2.6 | S1 talking head | IMG_6549 | Slow push-in that keeps running under every cutaway (1.00 → 1.146, eases out at the end of your last line) | **You:** "This is a message to all COOs." | Red subtitle: This is a / message to / all COOs. |
+| 2.6–3.5 | S2 silhouette | Sitting at desk, hands in front, glasses (6567) | Linear slide, 0.79 px/frame | Music bit | none |
+| 3.5–4.9 | S3 talking head | 6550 | Push continues | **You:** "My name is Hasan." | MY · NAME · IS · HASAN |
+| 4.9–5.8 | S4 extreme close-up, crown cropped | 6568 | Same slide as S2 | Music bit | none |
+| 5.8–7.9 | S5 talking head | 6550 | Push continues | **You:** "I am an Ops guy from Pakistan." | I AM · AN · OPS · GUY · FROM · PAKISTAN |
+| 7.9–8.8 | S6 seated, locked off | 6568 | Locked off (stabilised) | Music bit | none |
+| 8.8–14.1 | S7 talking head | 6556 | Push eases out | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · … · WITHOUT · YOU |
+| 14.1–15.1 | S8 standing, chest up | 6565 | Blur-in settle, slow drift | Kumar's montage music starts | none |
+| 15.1–16.0 | S9 seated side-on | 6566 | Blur-in settle, keeps playing under the split screen | Kumar's music | none |
+| 16.0–17.8 | S10 split screen | Side profile (6562) / laptop typing (6574) / shoe walk (6564) | Bands pop at +0 / +7 / +14 frames over the still-playing side shot | Kumar's music | **HASAN** strobes in all three bands on his KUMAR frames |
+| 17.8–18.8 | S11 standing, arm across | 6557 | Blur-in settle | Kumar's music | none |
+| 18.8–19.7 | S12 extreme close-up | 6567 | Blur-in settle + same slide | Kumar's music | none |
+| 19.7–20.6 | S13 wide standing | 6565 | Blur-in settle | Kumar's music | none |
+| 20.6–21.7 | S14 seated, hand to chin | 6567 | Light settle, then his white flash: 5-frame wash, 5 frames pure white on the music's last hit | Kumar's music | none |
+| 21.7–25.5 | S15 the twist | The whole blooper take (6546) from its first frame, bright natural look | Dissolves up out of the white over 21 frames, hard end (no fade) | The take's real audio: "I'm sorry… I'm sorry" and the laugh | none |
 
 **Fonts (measured off Kumar's frames):** titles use Bodoni Moda at its heaviest weight (900) and sturdiest optical size, with the thin strokes thickened slightly so the words read bold. Short words keep their natural width (his IM is 415px wide, THE is 745px), and long words are squashed to 970px, Every word has a 270px cap height with the cap line at y=319, in flat red with no glow. Each word sits behind your head, like his: your hair covers the bottom of the letters (full-res person cut-out on every title frame). The HASAN flash uses the same bold font, left-aligned like his KUMAR and kept inside the frame. Subtitles use Montserrat Bold in deep red with his wide red glow, wrapped like his.
 
