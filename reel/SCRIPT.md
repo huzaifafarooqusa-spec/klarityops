@@ -4,28 +4,23 @@ This is a beat-for-beat copy of Kumar's reel. His music plays only on the cutawa
 
 | Time | Shot (your clip) | Audio | On-screen text |
 |---|---|---|---|
-| 0.0–2.6 | Talking head (IMG_6549), low-key: room dropped to neutral dark grey, coat falls off into shadow, face lit warm | **You:** "This is a message to all COOs" | Red subtitle, laid out once and revealed word by word in place, 40px under the chin |
-| 2.6–3.2 | Standing, hand on chin (6557), dark figure on Kumar's mauve-grey backdrop | Music bit | none |
-| 3.2–4.6 | Talking head (6550) | **You:** "My name is Hasan." | MY · NAME · IS · HASAN |
-| 4.6–5.4 | Face close-up (6568) on the backdrop, crown out of frame | Music bit | none |
-| 5.4–7.4 | Talking head (6550) | **You:** "I am an Ops guy from Pakistan." | I · AM · AN · OPS · GUY · FROM · PAKISTAN |
-| 7.4–8.3 | Seated, hands at chin (6567) on the backdrop | Music bit | none |
-| 8.3–13.7 | Talking head (6556) | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I · AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
-| 13.7–14.6 | Chest-up, hand on chin (6557) on the backdrop | Kumar's montage music starts | none |
-| 14.6–15.5 | Seated side-on in the chair (6566) on the backdrop | Kumar's music | none |
-| 15.5–17.3 | Split screen, 3 bands (unchanged) | Kumar's music | HASAN strobes in all three bands, centred, on top |
-| 17.3–18.3 | Standing, hands in pockets (6565), waist up, on the backdrop | Kumar's music | none |
-| 18.3–19.2 | Face close-up (6567) on the backdrop | Kumar's music | none |
-| 19.2–20.1 | Full standing figure (6565) on the backdrop | Kumar's music | none |
-| 20.1–21.7 | Seated, hands at chin (6568), ramps to white on the song's last hit | Kumar's music | none |
-| 21.7–24.5 | Twist: dissolves out of the white (5-frame ramp, 5 frames pure white, 21-frame dissolve) into the facepalm and laugh (6546), natural colour, hard cut at the end | Your laugh only | none |
+| 0.0–2.6 | Talking head (IMG_6549) | **You:** "This is a message to all COOs." | Red subtitle: This is a / message to / all COOs. |
+| 2.6–3.2 | Sitting at desk, hands in front, glasses, looking at camera (6567), centred in frame | Music bit (Kumar's song) | none |
+| 3.2–4.6 | Talking head (6550) | **You:** "My name is Hasan." | MY · NAME · IS · HASAN (giant red serif) |
+| 4.6–5.4 | Close-up stare (6568) | Music bit | none |
+| 5.4–7.4 | Talking head (6550) | **You:** "I am an Ops guy from Pakistan." | I AM · AN · OPS · GUY · FROM · PAKISTAN |
+| 7.4–8.3 | Sitting in chair (6566) | Music bit | none |
+| 8.3–13.7 | Talking head (6556), room darkened behind you like Kumar's | **You:** "I am going to steal your jobs by building systems that run businesses without you." | I AM · GOING · STEAL · YOUR · JOBS · BUILDING · SYSTEMS · THAT · RUN · BUSINESSES · WITHOUT · YOU |
+| 13.7–14.6 | Cutaway: laptop photo (Kumar's first silhouette cutaway) | Kumar's montage music starts | none |
+| 14.6–15.5 | Cutaway: sitting, glasses, hands at chin (6567), centred (Kumar's second cutaway) | Kumar's music | none |
+| 15.5–17.3 | **Split screen, 3 bands that pop in one by one:** side profile (6562) / laptop typing (6574) / shoe walk (6564), on the same music beat as Kumar's | Kumar's music | **HASAN** strobes in all three bands on the same frames as his KUMAR flash |
+| 17.3–18.3 | Desk photo (IMG_6569, centred) | Kumar's music | none |
+| 18.3–20.1 | Standing shot (6557), hand at chin: you stay visible in a darker mode (real colour, pulled down) against Kumar's pale lavender backdrop, clean filled edges | Kumar's music | none |
+| 20.1–21.7 | Sitting shot (6567), hands at chin, darker mode on the lavender backdrop, dark desk base, like his couch shot; washes to white | Kumar's music | none |
+| 21.7–24.5 | Fades up out of the white flash: facepalm, then laugh (6546), bright natural look | Your laugh only | none, fades out |
 
-**How this was matched:** four studies of Kumar's reel measured typography, motion, colour and the shot-by-shot gap to our cut. The specs are in the session scratchpad.
+**Fonts (measured off Kumar's frames):** titles use Bodoni Moda, the closest match to his Didone. Short words keep their natural width (his IM is 415px wide, THE is 745px), and long words are squashed to 970px, which gives the same stroke thickness as his on every word. Every word has a 270px cap height with the cap line at y=319, in flat red with no glow. Each word sits behind your head, like his: your hair covers the bottom of the letters (full-res person cut-out on every title frame). The HASAN flash uses the same font at natural width, bolder, left-aligned like his KUMAR. Subtitles use Montserrat Bold in deep red with his wide red glow, wrapped like his.
 
-**Titles:** Playfair (opsz 300, width 87.5, weight 400) at 94% width, the closest match to his narrow Didot. Cap height is 274px with the cap line fixed at y=315 on every word. Words keep their tight natural width unless wider than 972px, in which case they are squashed. Pure #FF0000 with his soft black drop shadow (blur 19, 49%). One word at a time; each hard-cuts in on the beat, and the first word lands on the cut. Every word sits behind your hair.
+**Colour:** the red text is pure red, measured at (226,4,6) against Kumar's (232,8,9). Earlier versions had a colour-matrix error on export that turned the red slightly orange and warmed the whole image.
 
-**Subtitle:** Figtree Bold 126px, pure red, additive red glow. The full sentence is laid out once and each word appears in its final place (no reflow).
-
-**Motion:** one slow continuous push across all the talking heads (eased out, sub-pixel, no stair-stepping). Every cutaway is locked off with the handheld shake removed. Second-half cuts settle in over 3 frames (blurred, 2% big, then sharp), like his.
-
-**Backdrop shots (backlit silhouettes):** his measured backdrop RGB (205,195,197), darkening slightly toward the floor, no side vignette, no grain. Lit like Kumar's: the whole body and coat crushed to near-black, desaturated (luma ~0–4, like his black sweater). Only the face and any hand at the chin keep a dim, low-colour key (median ~10, highlights ~40). A thin rim of top light sits on the crown. Hard 3–5 px edges with a faint veil just inside, no halo, no fake furniture or floor slabs.
+**Look:** blackish low-colour grade (low saturation, deep blacks, faint cool cast, no faded vintage tint) on every shot before the laugh. Talking heads have the room pulled down around you so the red pops. The laugh stays in natural colour.
