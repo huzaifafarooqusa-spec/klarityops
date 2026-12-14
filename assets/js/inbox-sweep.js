@@ -10,6 +10,7 @@
     // While empty, every page shows "Coming soon to the Chrome Web Store"
     // and hides the Add to Chrome button and the Reinstall link.
     const CHROME_STORE_LINK = 'https://chromewebstore.google.com/detail/inbox-sweep-by-klarityops/acgcaolfkinlkmflkneenddbcmimmhib?utm_source=klarityops.com&utm_medium=website';
+    const ACCESS_FORM_LINK = '/inbox-sweep/report?access=1';
 
     // Values the extension adds to its links. Kept for the browser session
     // so they survive a click from the product page to the report page.
@@ -64,7 +65,7 @@
 
     function applyStoreLink() {
         document.querySelectorAll('[data-store-link]').forEach((link) => {
-            if (CHROME_STORE_LINK) link.href = CHROME_STORE_LINK;
+            if (CHROME_STORE_LINK) link.href = ACCESS_FORM_LINK;
             show(link, Boolean(CHROME_STORE_LINK));
         });
         document.querySelectorAll('[data-store-soon]').forEach((el) => show(el, !CHROME_STORE_LINK));
@@ -74,39 +75,81 @@
     function initReportForm() {
         const form = $('is-report-form');
         if (!form) return;
+        const accessMode = new URLSearchParams(window.location.search).get('access') === '1';
         const button = $('is-report-submit');
+        const buttonLabel = $('is-report-submit-label');
         const error = $('is-report-err');
         const done = $('is-report-done');
-        const buttonLabel = button.innerHTML;
+        const titleLead = $('is-report-title-lead');
+        const titleHighlight = $('is-report-title-highlight');
+        const intro = $('is-report-intro');
+        const note = $('is-report-note-copy');
+        const privacyLink = $('is-report-privacy-link');
+        const doneTitle = $('is-report-done-title');
+        const installLink = $('is-access-install-link');
+        const originalButtonLabel = buttonLabel.textContent;
 
-        const showDone = () => { show(form, false); show(done); done.focus(); refreshIcons(); };
+        if (accessMode) {
+            document.title = 'Get Inbox Sweep access | KlarityOps';
+            titleLead.textContent = 'Get access to';
+            titleHighlight.textContent = 'Inbox Sweep';
+            intro.textContent = 'Fill in the short form to get the unlisted Chrome Web Store link.';
+            buttonLabel.textContent = 'Get the install link';
+            note.textContent = 'We use these details only for access and keep them until manually deleted. No email updates. The unlisted link can be shared.';
+            privacyLink.href = '/inbox-sweep/privacy';
+        }
+
+        const showDone = () => {
+            if (accessMode) {
+                doneTitle.textContent = 'Your install link is ready.';
+                installLink.href = CHROME_STORE_LINK;
+                show(installLink, Boolean(CHROME_STORE_LINK));
+            } else {
+                doneTitle.textContent = "You're in. First report lands next week.";
+            }
+            show(form, false);
+            show(done);
+            done.focus();
+            refreshIcons();
+        };
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
             if (button.disabled || !form.reportValidity()) return;
             const fields = form.elements;
-            if (fields.website.value) { showDone(); return; } // spam trap: real visitors never see this field
+            if (fields.website.value) {
+                if (!accessMode) showDone();
+                return;
+            }
 
             button.disabled = true;
-            button.textContent = 'Saving…';
+            buttonLabel.textContent = 'Saving…';
             show(error, false);
 
-            const row = {
+            const contact = {
                 email: clip(fields.email.value, MAX.email).toLowerCase(),
                 first_name: clip(fields.first_name.value, MAX.firstName),
                 company: clip(fields.company.value, MAX.company),
-                team_size: fields.team_size.value || null,
-                utm_source: fields.utm_source.value || null,
-                utm_medium: fields.utm_medium.value || null,
-                v: fields.v.value || null,
-                page_url: clip(window.location.href, MAX.url),
-                referrer: clip(document.referrer, MAX.url),
-                user_agent: clip(navigator.userAgent, MAX.userAgent)
+                team_size: fields.team_size.value || null
             };
-            if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row))) { showDone(); return; }
+
+            if (accessMode) {
+                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(contact))) { showDone(); return; }
+            } else {
+                const row = {
+                    ...contact,
+                    utm_source: fields.utm_source.value || null,
+                    utm_medium: fields.utm_medium.value || null,
+                    v: fields.v.value || null,
+                    page_url: clip(window.location.href, MAX.url),
+                    referrer: clip(document.referrer, MAX.url),
+                    user_agent: clip(navigator.userAgent, MAX.userAgent)
+                };
+                if (await save('Sign-up', () => sb.from('inbox_sweep_signups').insert(row))) { showDone(); return; }
+            }
 
             button.disabled = false;
-            button.innerHTML = buttonLabel;
+            buttonLabel.textContent = originalButtonLabel;
             refreshIcons();
             show(error);
         });

@@ -204,8 +204,8 @@
         <section class="hero phero is-page">
             <div class="wrap">
             <a class="chip is-chip" href="/inbox-sweep" data-keep-params><svg class="is-icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2F5BFF"/><path d="M9 21h6.2c.5 2.2 2.4 3.6 4.8 3.6s4.3-1.4 4.8-3.6H31v6.5c0 1.4-1.1 2.5-2.5 2.5h-17A2.5 2.5 0 0 1 9 27.5z" fill="#fff"/><path d="M13.5 13.5l4.6 4.6 9.4-9.6" fill="none" stroke="#FFE14D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Inbox Sweep by KlarityOps · works with Asana</a>
-            <h1 class="rv">The weekly <span class="hl">Asana ops report</span></h1>
-            <p class="lead rv" style="--d:1">One email a week: one Asana fix you can make in 10 minutes, plus what changed in Asana. Free, unsubscribe anytime.</p>
+            <h1 class="rv"><span id="is-report-title-lead">The weekly</span> <span id="is-report-title-highlight" class="hl">Asana ops report</span></h1>
+            <p id="is-report-intro" class="lead rv" style="--d:1">One email a week: one Asana fix you can make in 10 minutes, plus what changed in Asana. Free, unsubscribe anytime.</p>
             <div class="is-card is-formcard">
                 <form id="is-report-form" novalidate>
                     <input type="hidden" name="utm_source" data-param="utm_source">
@@ -217,15 +217,16 @@
                         <div class="fg"><label for="is-first">First name <span class="opt">Optional</span></label><input type="text" id="is-first" name="first_name" maxlength="120" placeholder="Jane" autocomplete="given-name"></div>
                         <div class="fg"><label for="is-company">Company <span class="opt">Optional</span></label><input type="text" id="is-company" name="company" maxlength="200" placeholder="Your company" autocomplete="organization"></div>
                     </div>
-                    <div class="fg"><label for="is-team">How big is your team in Asana?</label>
+                    <div class="fg"><label for="is-team">Team size <span class="opt">Optional</span></label>
                         <select id="is-team" name="team_size"><option value="">Select…</option><option value="1-10">1-10</option><option value="11-50">11-50</option><option value="51-200">51-200</option><option value="200+">200+</option></select></div>
                     <p id="is-report-err" class="is-err" role="alert" hidden>Something went wrong. Please try again, or email <a href="mailto:inboxsweep@klarityops.com">inboxsweep@klarityops.com</a>.</p>
-                    <button type="submit" id="is-report-submit" class="btn btn-block">Send me the weekly report <i data-lucide="arrow-right"></i></button>
-                    <p class="is-note">We use your email only to send this report. Unsubscribe in one click. <a href="/privacy">Privacy policy</a></p>
+                    <button type="submit" id="is-report-submit" class="btn btn-block"><span id="is-report-submit-label">Send me the weekly report</span> <i data-lucide="arrow-right"></i></button>
+                    <p class="is-note"><span id="is-report-note-copy">We use your email only to send this report. Unsubscribe in one click.</span> <a id="is-report-privacy-link" href="/privacy">Privacy policy</a></p>
                 </form>
                 <div id="is-report-done" class="is-done" hidden tabindex="-1" role="status">
                     <span class="is-done-ic"><i data-lucide="check"></i></span>
-                    <h2>You're in. First report lands next week.</h2>
+                    <h2 id="is-report-done-title">You're in. First report lands next week.</h2>
+                    <a id="is-access-install-link" class="btn btn-block" hidden href="#" target="_blank" rel="noopener">Install Inbox Sweep <i data-lucide="arrow-up-right"></i></a>
                 </div>
             </div>
             </div>
