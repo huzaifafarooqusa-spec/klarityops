@@ -6,10 +6,10 @@
 (() => {
     'use strict';
 
-    // ---- Paste the Chrome Web Store link here once Google approves. ----
+    // ---- Chrome Web Store link (live since 10 Dec 2026). UTM tags show up in the store's GA4. ----
     // While empty, every page shows "Coming soon to the Chrome Web Store"
     // and hides the Add to Chrome button and the Reinstall link.
-    const CHROME_STORE_LINK = '';
+    const CHROME_STORE_LINK = 'https://chromewebstore.google.com/detail/inbox-sweep-by-klarityops/acgcaolfkinlkmflkneenddbcmimmhib?utm_source=klarityops.com&utm_medium=website';
 
     // Values the extension adds to its links. Kept for the browser session
     // so they survive a click from the product page to the report page.
