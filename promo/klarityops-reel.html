@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KlarityOps reel</title>
+<style>
+@font-face { font-family: 'Cabinet Grotesk'; src: url('../assets/fonts/CabinetGrotesk-800.woff2') format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Cabinet Grotesk'; src: url('../assets/fonts/CabinetGrotesk-700.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Cabinet Grotesk'; src: url('../assets/fonts/CabinetGrotesk-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Satoshi'; src: url('../assets/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; }
+
+:root {
+  --blue: #2F5BFF; --navy: #0A1A3F; --ink: #0E1A33; --yellow: #FFE14D;
+  --cream: #F5F7FC; --white: #FFFFFF; --line: #C9D3EA;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #05091a; overflow: hidden; }
+body { display: grid; place-items: center; font-family: 'Satoshi', system-ui, sans-serif; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--blue); transform-origin: 0 0; }
+body.render { display: block; background: none; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform; }
+.center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.disp { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+svg { overflow: visible; }
+
+/* A */
+#A { background: var(--blue); }
+#A .word { color: #fff; font-size: 168px; }
+/* B */
+#B { background: var(--cream); }
+#B .word { color: var(--navy); font-size: 200px; }
+/* C */
+#C { background: var(--yellow); }
+#C .word { color: var(--navy); font-size: 210px; }
+/* D */
+#D { background: var(--navy); }
+#D .logo { color: #fff; font-size: 172px; display: flex; align-items: baseline; }
+#D .logo .ops { color: var(--yellow); display: inline-block; }
+#D .logo .dot { color: var(--blue); display: inline-block; }
+#D .ypanel { position: absolute; left: -300px; width: 1680px; height: 2400px; background: var(--yellow); }
+/* E */
+#E { background: var(--yellow); }
+#E .tv { position: absolute; left: 50%; top: 50%; width: 860px; height: 1380px; margin: -690px 0 0 -430px; background: var(--blue); border-radius: 190px; }
+#E .pill { position: absolute; left: 50%; top: 50%; width: 700px; height: 560px; margin: -280px 0 0 -350px; background: var(--cream); border-radius: 280px; display: grid; place-items: center; }
+#E .pill span { color: var(--blue); font-size: 132px; }
+/* F */
+#F { background: var(--cream); }
+#F .logo { color: var(--blue); font-size: 176px; display: flex; }
+#F .logo span { display: inline-block; transform-origin: 50% 100%; }
+#F .logo span.y { color: var(--navy); }
+/* G */
+#G { background: var(--blue); perspective: 2200px; }
+#G .plane { position: absolute; left: 540px; top: 960px; transform-style: preserve-3d; }
+.card { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -20px rgba(5, 12, 40, .55), 0 0 0 2px rgba(255,255,255,.4) inset; background-size: cover; background-position: top center; }
+#G .long { position: absolute; left: 50%; top: 50%; width: 600px; height: 1560px; margin: -780px 0 0 -300px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 60px 120px -30px rgba(5,12,40,.6); }
+#G .long img { width: 100%; display: block; }
+/* H */
+#H { background: var(--blue); perspective: 2000px; }
+#H .mq { position: absolute; left: 0; white-space: nowrap; will-change: transform; }
+#H .mq.top { top: 70px; color: var(--yellow); font-size: 300px; }
+#H .mq.bot { top: 1580px; color: transparent; -webkit-text-stroke: 4px #fff; font-size: 210px; }
+#H .mq.bot b { color: var(--yellow); -webkit-text-stroke: 0; font-family: 'Satoshi'; font-weight: 700; font-style: italic; font-size: 70px; letter-spacing: 0; vertical-align: 60px; margin: 0 30px; }
+#H .browser { position: absolute; left: 50%; top: 470px; width: 960px; margin-left: -480px; height: 1020px; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 70px 140px -30px rgba(5,12,40,.65); }
+#H .chrome { height: 92px; background: #EEF1F8; display: flex; align-items: center; gap: 14px; padding: 0 30px; border-bottom: 2px solid #DCE3F5; }
+#H .chrome i { width: 20px; height: 20px; border-radius: 50%; background: #D93B41; display: block; }
+#H .chrome i:nth-child(2) { background: #FFC23D; } #H .chrome i:nth-child(3) { background: #0F9F6E; }
+#H .url { margin-left: 24px; flex: 1; height: 56px; border-radius: 28px; background: #fff; display: flex; align-items: center; padding: 0 26px; font: 600 30px 'Satoshi'; color: var(--navy); gap: 12px; }
+#H .url .lock { width: 22px; height: 22px; }
+#H .url .caret { width: 3px; height: 34px; background: var(--blue); }
+#H .view { position: absolute; left: 0; right: 0; top: 92px; bottom: 0; overflow: hidden; }
+#H .view img { width: 100%; display: block; }
+/* I */
+#I { background: var(--blue); }
+/* J */
+#J { background: var(--navy); color: #fff; }
+#J .cell { position: absolute; width: 470px; height: 380px; }
+#J .cell .lab { position: absolute; left: 0; top: 30px; font: 800 30px/1.05 'Cabinet Grotesk'; color: var(--yellow); letter-spacing: .01em; text-transform: uppercase; width: 230px; }
+#J .cell .icon { position: absolute; right: 10px; top: 0; width: 200px; height: 200px; }
+#J .cell .val { position: absolute; left: 0; right: 0; top: 280px; border-top: 3px solid rgba(255,255,255,.18); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; }
+#J .cell .val i { width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 7px rgba(255,225,77,.25); display: block; }
+#J .cell .val span { font: 800 50px 'Cabinet Grotesk'; color: var(--blue); }
+#J .big { position: absolute; left: 70px; top: 1170px; font: 800 104px/0.98 'Cabinet Grotesk'; color: var(--yellow); text-transform: uppercase; letter-spacing: -.01em; }
+#J .foot { position: absolute; left: 70px; right: 70px; top: 1660px; border-top: 3px solid rgba(255,255,255,.18); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; }
+#J .foot i { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 10px rgba(255,225,77,.25); display: block; }
+#J .foot span { font: 800 84px 'Cabinet Grotesk'; color: #fff; }
+/* K */
+#K { background: var(--yellow); }
+#K .wall { position: absolute; left: 50%; top: 50%; width: 3000px; margin-left: -1500px; }
+#K .row { white-space: nowrap; font: 800 250px/0.9 'Cabinet Grotesk'; color: var(--navy); letter-spacing: -.02em; text-transform: uppercase; height: 228px; }
+#K .row em { font: italic 600 74px 'Satoshi'; color: #fff; letter-spacing: 0; text-transform: none; vertical-align: 70px; margin: 0 34px; }
+/* L */
+#L { background: #fff; }
+#L .kick { position: absolute; left: 80px; top: 250px; font: 700 34px 'Satoshi'; color: var(--blue); display: flex; align-items: center; gap: 14px; }
+#L .kick i { width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 6px rgba(255,225,77,.35); }
+#L .h { position: absolute; left: 80px; top: 330px; font: 800 136px/1.02 'Cabinet Grotesk'; color: var(--navy); letter-spacing: -.025em; }
+#L .h .ln { display: block; overflow: hidden; padding-bottom: 10px; }
+#L .h .ln > span { display: inline-block; position: relative; }
+#L .h .hl { position: absolute; left: -6px; right: -6px; bottom: 6px; height: 46px; background: var(--yellow); z-index: -1; transform-origin: 0 50%; border-radius: 4px; }
+#L .cta { position: absolute; left: 50%; top: 1640px; height: 130px; padding: 0 64px; border-radius: 26px; background: var(--blue); color: #fff; font: 800 60px 'Cabinet Grotesk'; display: flex; align-items: center; gap: 22px; white-space: nowrap; box-shadow: 0 30px 60px -20px rgba(47,91,255,.6); }
+#L .sub { position: absolute; left: 0; right: 0; top: 1800px; text-align: center; font: 500 36px 'Satoshi'; color: #5E6A85; }
+
+#play { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,9,26,.55); color: #fff; font: 700 28px 'Satoshi'; cursor: pointer; z-index: 10; border: 0; }
+body.render #play { display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs id="fx"></defs>
+  <defs>
+    <!-- Original doodles, drawn for this reel -->
+    <g id="d-cloud" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-62,30 C-70,-40 -30,-70 0,-70 C30,-70 70,-40 62,30 C60,52 48,56 40,44 C32,62 18,62 12,46 C4,62 -10,62 -16,46 C-24,62 -38,62 -44,44 C-52,58 -60,50 -62,30 Z"/>
+      <path d="M-24,-14 Q-18,-24 -12,-14 M12,-14 Q18,-24 24,-14 M-16,6 Q0,22 16,6"/>
+    </g>
+    <g id="d-burst" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="burstPath"/>
+      <path d="M-22,-10 Q-16,-20 -10,-10 M10,-10 Q16,-20 22,-10 M-18,10 Q0,30 18,10"/>
+    </g>
+    <g id="d-flower" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="flowerPath"/>
+      <circle r="26"/>
+      <path d="M-9,-6 L-9,-2 M9,-6 L9,-2 M-10,8 Q0,16 10,8"/>
+    </g>
+    <path id="d-spark" d="M0,-1 C0.12,-0.12 0.12,-0.12 1,0 C0.12,0.12 0.12,0.12 0,1 C-0.12,0.12 -0.12,0.12 -1,0 C-0.12,-0.12 -0.12,-0.12 0,-1Z"/>
+    <path id="d-star8"/>
+    <g id="d-mark">
+      <rect x="-24" y="-24" width="48" height="48" rx="12" fill="#2F5BFF"/>
+      <rect x="-11.5" y="-13" width="6.5" height="26" rx="3.25" fill="#FFFFFF"/>
+      <path d="M5.5 11 L-1 3 L11.5 -11.5" fill="none" stroke="#FFE14D" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="d-hand">
+      <g fill="#0A1A3F" stroke="#0A1A3F" stroke-width="14" stroke-linejoin="round">
+        <rect x="40" y="96" width="122" height="116" rx="52"/>
+        <rect x="42" y="40" width="28" height="100" rx="14"/>
+        <rect x="73" y="18" width="28" height="110" rx="14"/>
+        <rect x="104" y="24" width="28" height="104" rx="14"/>
+        <rect x="134" y="48" width="26" height="92" rx="13"/>
+        <rect x="-14" y="0" width="28" height="84" rx="14" transform="translate(46,150) rotate(-58)"/>
+        <rect x="62" y="196" width="80" height="44" rx="12"/>
+      </g>
+      <g fill="#FFFFFF">
+        <rect x="40" y="96" width="122" height="116" rx="52"/>
+        <rect x="42" y="40" width="28" height="100" rx="14"/>
+        <rect x="73" y="18" width="28" height="110" rx="14"/>
+        <rect x="104" y="24" width="28" height="104" rx="14"/>
+        <rect x="134" y="48" width="26" height="92" rx="13"/>
+        <rect x="-14" y="0" width="28" height="84" rx="14" transform="translate(46,150) rotate(-58)"/>
+      </g>
+      <rect x="62" y="196" width="80" height="44" rx="12" fill="#FFE14D"/>
+      <circle cx="86" cy="146" r="7" fill="#0A1A3F"/><circle cx="118" cy="146" r="7" fill="#0A1A3F"/>
+      <path d="M82,166 Q102,188 122,166" fill="none" stroke="#0A1A3F" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="74" cy="168" r="8" fill="#FFB4B4" opacity=".7"/><circle cx="130" cy="168" r="8" fill="#FFB4B4" opacity=".7"/>
+    </g>
+    <g id="d-brush">
+      <!-- bristles at the top (y<0 is the painting edge), handle trailing down -->
+      <path d="M-190,10 L-190,-120 Q-170,-160 -140,-128 Q-120,-168 -92,-130 Q-70,-172 -44,-132 Q-20,-176 4,-134 Q28,-174 52,-132 Q78,-170 100,-128 Q128,-166 148,-126 Q174,-158 190,-118 L190,10 Z" fill="#FFE14D" stroke="#0A1A3F" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M-120,-100 L-120,-10 M-60,-110 L-60,-10 M0,-112 L0,-10 M60,-110 L60,-10 M120,-100 L120,-10" stroke="#E0A100" stroke-width="7" stroke-linecap="round"/>
+      <rect x="-200" y="0" width="400" height="120" rx="18" fill="#DCE3F5" stroke="#0A1A3F" stroke-width="10"/>
+      <path d="M-200,40 L200,40 M-200,80 L200,80" stroke="#0A1A3F" stroke-width="7"/>
+      <path d="M-70,115 L70,115 L52,640 Q0,690 -52,640 Z" fill="#2F5BFF" stroke="#0A1A3F" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M-30,150 L-24,560" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+      <circle cx="0" cy="600" r="16" fill="#0A1A3F"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="stage">
+
+  <!-- A · It's time -->
+  <section class="scene" id="A">
+    <svg class="abs" id="A-h1" width="220" height="260" viewBox="-20 0 200 250"><use href="#d-hand"/></svg>
+    <svg class="abs" id="A-h2" width="220" height="260" viewBox="-20 0 200 250"><use href="#d-hand"/></svg>
+    <div class="center disp word" id="A-w">It’s time</div>
+  </section>
+
+  <!-- B · for -->
+  <section class="scene" id="B">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" id="B-rib"></svg>
+    <div class="center disp word" id="B-w">for</div>
+  </section>
+
+  <!-- C · more -->
+  <section class="scene" id="C">
+    <div class="center disp word" id="C-w">more</div>
+  </section>
+
+  <!-- D · klarity → klarityops -->
+  <section class="scene" id="D">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" id="D-doo"></svg>
+    <svg class="abs" id="D-mark" width="200" height="200" viewBox="-24 -24 48 48"><use href="#d-mark"/></svg>
+    <div class="center disp logo" id="D-logo"><span class="k">klarity</span><span class="ops">ops</span><span class="dot">.</span></div>
+    <div class="ypanel" id="D-yp"></div>
+  </section>
+
+  <!-- E · logo in frame -->
+  <section class="scene" id="E">
+    <div id="E-z" class="abs" style="width:1080px;height:1920px">
+      <div class="tv"></div>
+      <div class="pill" id="E-pill"><span class="disp">klarityops</span></div>
+    </div>
+  </section>
+
+  <!-- F · bouncing logo with sparkles -->
+  <section class="scene" id="F">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" id="F-sp"></svg>
+    <div class="center disp logo" id="F-logo"></div>
+  </section>
+
+  <!-- G · website collage -->
+  <section class="scene" id="G">
+    <div class="plane" id="G-plane"></div>
+    <div class="long" id="G-long"><img src="shots/index-full.jpg" alt=""></div>
+  </section>
+
+  <!-- H · klarityops.com -->
+  <section class="scene" id="H">
+    <div class="mq top disp" id="H-top"></div>
+    <div class="browser" id="H-br">
+      <div class="chrome"><i></i><i></i><i></i>
+        <div class="url"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#0F9F6E" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="H-url"></span><span class="caret" id="H-caret"></span></div>
+      </div>
+      <div class="view"><img id="H-img" src="shots/index-full.jpg" alt=""></div>
+    </div>
+    <div class="mq bot disp" id="H-bot"></div>
+  </section>
+
+  <!-- I · blurry klarity, brushed sharp -->
+  <section class="scene" id="I">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" id="I-svg">
+      <defs>
+        <filter id="I-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+        <mask id="I-mask" maskUnits="userSpaceOnUse" x="-200" y="-400" width="1480" height="2720">
+          <path id="I-m1" d="M250,2150 C230,1400 300,600 280,-250" stroke="#fff" stroke-width="440" fill="none" stroke-linecap="round" pathLength="1"/>
+          <path id="I-m2" d="M545,-250 C560,500 520,1300 545,2150" stroke="#fff" stroke-width="440" fill="none" stroke-linecap="round" pathLength="1"/>
+          <path id="I-m3" d="M830,2150 C850,1400 790,600 820,-250" stroke="#fff" stroke-width="440" fill="none" stroke-linecap="round" pathLength="1"/>
+        </mask>
+        <linearGradient id="I-shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="I-clip"><text id="I-clipText" class="disp" x="0" y="0" text-anchor="middle" font-size="760" transform="translate(560,960) rotate(-90)" textLength="1820" lengthAdjust="spacingAndGlyphs" dy="0.25em" font-family="Cabinet Grotesk" font-weight="800">klarity</text></clipPath>
+      </defs>
+      <g id="I-blurG" filter="url(#I-blur)" opacity=".9">
+        <text x="0" y="0" text-anchor="middle" font-size="760" transform="translate(530,960) rotate(-90)" textLength="1820" lengthAdjust="spacingAndGlyphs" dy="0.25em" font-family="Cabinet Grotesk" font-weight="800" fill="#F5F7FC" opacity=".55">klarity</text>
+        <text x="0" y="0" text-anchor="middle" font-size="760" transform="translate(600,960) rotate(-90)" textLength="1820" lengthAdjust="spacingAndGlyphs" dy="0.25em" font-family="Cabinet Grotesk" font-weight="800" fill="#F5F7FC" opacity=".55">klarity</text>
+      </g>
+      <g mask="url(#I-mask)">
+        <text x="0" y="0" text-anchor="middle" font-size="760" transform="translate(560,960) rotate(-90)" textLength="1820" lengthAdjust="spacingAndGlyphs" dy="0.25em" font-family="Cabinet Grotesk" font-weight="800" fill="#F5F7FC">klarity</text>
+      </g>
+      <g clip-path="url(#I-clip)"><rect id="I-shineR" x="-400" y="-200" width="260" height="2400" fill="url(#I-shine)" transform="rotate(14)"/></g>
+      <g id="I-sp"></g>
+      <use id="I-brush" href="#d-brush"/>
+    </svg>
+  </section>
+
+  <!-- J · values -->
+  <section class="scene" id="J">
+    <div id="J-cells"></div>
+    <div class="big" id="J-big">We take ops<br>off your plate</div>
+    <div class="foot" id="J-foot"><i></i><span>Live in 30 days</span></div>
+  </section>
+
+  <!-- K · type wall -->
+  <section class="scene" id="K">
+    <div class="wall" id="K-wall"></div>
+  </section>
+
+  <!-- L · end card -->
+  <section class="scene" id="L">
+    <div class="kick" id="L-kick"><i></i>For founder led ecommerce brands</div>
+    <div class="h" id="L-h">
+      <span class="ln"><span>What got you</span></span>
+      <span class="ln"><span>to $10M</span></span>
+      <span class="ln"><span>won’t get you<b class="hl"></b></span></span>
+      <span class="ln"><span>to $100M+.<b class="hl"></b></span></span>
+    </div>
+    <svg class="abs" id="L-chute" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cta" id="L-cta"><svg width="64" height="64" viewBox="-24 -24 48 48"><use href="#d-mark"/></svg>klarityops.com</div>
+    <div class="sub" id="L-sub">Done for you ops. Live in 30 days.</div>
+  </section>
+
+</div>
+<button id="play">Click to play with sound</button>
+<audio id="aud" src="klarityops-reel-audio.m4a" preload="auto"></audio>
+
+<script>
+'use strict';
+const DUR = 19.5;
+const $ = (s, r = document) => r.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+/* ---------- maths ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  inCubic: x => x * x * x,
+  inOutCubic: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  inExpo: x => x === 0 ? 0 : Math.pow(2, 10 * x - 10),
+  outExpo: x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x),
+  outBack: (x, s = 1.9) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2),
+  outElastic: x => x === 0 ? 0 : x === 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI) / 3) + 1,
+};
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* directional motion blur: one SVG filter per element */
+const fxDefs = $('#fx'); let fxN = 0;
+function mblur(el, sx, sy = 0) {
+  sx = Math.abs(sx); sy = Math.abs(sy);
+  if (sx < .3 && sy < .3) { el.style.filter = ''; return; }
+  if (!el._fx) {
+    const id = 'mb' + (fxN++);
+    const f = svgEl('filter', { id, x: '-60%', y: '-60%', width: '220%', height: '220%', 'color-interpolation-filters': 'sRGB' }, fxDefs);
+    el._fx = { id, g: svgEl('feGaussianBlur', {}, f) };
+  }
+  el._fx.g.setAttribute('stdDeviation', sx.toFixed(2) + ' ' + sy.toFixed(2));
+  el.style.filter = `url(#${el._fx.id})`;
+}
+const tf = (el, s) => { el.style.transform = s; };
+
+/* ---------- build: doodle paths ---------- */
+(function buildShapes() {
+  let d = '';
+  for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 50 : 72; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1); }
+  $('#burstPath').setAttribute('d', d + 'Z');
+  d = '';
+  for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2, r = 50 + 22 * Math.pow(Math.abs(Math.cos(a * 4)), .8); d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1); }
+  $('#flowerPath').setAttribute('d', d + 'Z');
+  d = '';
+  for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? .42 : 1; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(3) + ',' + (Math.sin(a) * r).toFixed(3); }
+  $('#d-star8').setAttribute('d', d + 'Z');
+})();
+
+/* ---------- A ---------- */
+const A = { w: $('#A-w'), h1: $('#A-h1'), h2: $('#A-h2') };
+function drawA(t) {
+  const pop = P(t, .06, .5), s = lerp(.12, 1, E.outBack(pop, 2.2));
+  const ex = E.inCubic(P(t, 1.22, 1.5));
+  tf(A.w, `translate(-50%,-50%) translateX(${ex * 820}px) scale(${s * (1 + ex * .25)},${s})`);
+  mblur(A.w, (1 - pop) * 10 + ex * 70, (1 - pop) * 4);
+  // hands fly in, wave, fly out
+  const h = (el, fx, fy, tx, ty, r0, r1, d0, ph, outX, outY) => {
+    const p = E.outBack(P(t, d0, d0 + .45), 1.4);
+    const o = E.inCubic(P(t, 1.05, 1.32));
+    const wave = Math.sin((t - d0) * 13 + ph) * 9 * P(t, d0 + .3, d0 + .5);
+    const x = lerp(fx, tx, p) + o * outX, y = lerp(fy, ty, p) + o * outY;
+    const sc = lerp(.25, 1.25, E.outCubic(P(t, d0, d0 + .45))) * (1 - o * .5);
+    tf(el, `translate(${x - 110}px,${y - 130}px) rotate(${lerp(r0, r1, p) + wave}deg) scale(${sc})`);
+    mblur(el, (1 - P(t, d0, d0 + .35)) * 14 + o * 26, (1 - P(t, d0, d0 + .35)) * 10 + o * 20);
+  };
+  h(A.h1, -200, 2100, 250, 1180, -70, -18, .02, 0, -900, 700);
+  h(A.h2, 1300, -260, 850, 760, 230, 200, .12, 1.7, 900, -700);
+}
+
+/* ---------- B ---------- */
+const B = { w: $('#B-w'), rib: $('#B-rib'), strokes: [] };
+(function buildB() {
+  const paths = [
+    ['M -120 760 C 180 700, 400 420, 360 -120', 0],
+    ['M 1200 600 C 860 560, 640 300, 720 -120', .08],
+    ['M -120 1560 C 260 1180, 860 1160, 980 1480 S 760 2060, 600 2080', .16],
+  ];
+  const cols = ['#0A1A3F', '#FFE14D', '#2F5BFF'];
+  for (const [d, delay] of paths) cols.forEach((c, i) => {
+    const p = svgEl('path', { d, fill: 'none', stroke: c, 'stroke-width': 54, 'stroke-linecap': 'round', pathLength: 1 }, B.rib);
+    B.strokes.push({ p, delay: delay + (2 - i) * .07 });
+  });
+})();
+function drawB(t) {
+  const pop = E.outBack(P(t, 1.5, 1.78), 2.4), grow = E.inCubic(P(t, 2.55, 3.0));
+  const s = lerp(.4, 1, pop) * (1 + grow * .45);
+  tf(B.w, `translate(-50%,-50%) scale(${s})`);
+  B.w.style.filter = `blur(${((1 - P(t, 1.5, 1.7)) * 8 + grow * 9).toFixed(2)}px)`;
+  const L = .42;
+  for (const { p, delay } of B.strokes) {
+    const h = E.inOutCubic(P(t, 1.52 + delay, 2.75 + delay)) * (1 + L);
+    p.setAttribute('stroke-dasharray', `${L} 3`);
+    p.setAttribute('stroke-dashoffset', (L - h).toFixed(4));
+  }
+}
+
+/* ---------- C ---------- */
+const C = { el: $('#C'), w: $('#C-w') };
+function drawC(t) {
+  const r = E.outCubic(P(t, 3.0, 3.32)) * 1250;
+  C.el.style.clipPath = `circle(${r}px at 50% 50%)`;
+  const pop = E.outBack(P(t, 3.06, 3.36), 2.2), big = E.inExpo(P(t, 4.05, 4.5));
+  tf(C.w, `translate(-50%,-50%) scale(${lerp(.55, 1, pop) * (1 + big * 2.6)})`);
+  mblur(C.w, (1 - P(t, 3.06, 3.3)) * 12 + big * 46, big * 6);
+}
+
+/* ---------- D ---------- */
+const D = { logo: $('#D-logo'), k: $('#D-logo .k'), ops: $('#D-logo .ops'), dot: $('#D-logo .dot'), yp: $('#D-yp'), mark: $('#D-mark'), doo: $('#D-doo'), items: [] };
+(function buildD() {
+  const spec = [
+    ['#d-cloud', 190, 360, 1.5, '#2F5BFF', 4.66, -12],
+    ['#d-flower', 880, 300, 2.1, '#FFE14D', 4.74, 20],
+    ['#d-burst', 840, 1620, 2.3, '#2F5BFF', 4.82, 30],
+    ['#d-flower', 210, 1300, 0.85, '#2F5BFF', 4.9, -40],
+    ['#d-burst', 180, 1640, 0.9, '#FFE14D', 4.96, 10],
+    ['#d-cloud', 900, 1150, 0.8, '#FFE14D', 5.02, 15],
+  ];
+  for (const [href, x, y, sc, col, t0, spin] of spec) {
+    const u = svgEl('use', { href, stroke: col, 'stroke-width': 5.5 }, D.doo);
+    D.items.push({ u, x, y, sc, t0, spin });
+  }
+})();
+let D_opsW = 0, D_dotW = 0;
+function drawD(t) {
+  const yp = E.inCubic(P(t, 4.5, 4.78));
+  tf(D.yp, `translateY(${-240 - yp * 2500}px) rotate(-9deg)`);
+  D.yp.style.top = '0px';
+  mblur(D.yp, 0, yp * 30);
+  // klarity pops, then ops slides in
+  const pop = E.outBack(P(t, 4.58, 4.86), 2.2);
+  const join = E.outQuint(P(t, 5.05, 5.4));
+  const shift = (1 - join) * (D_opsW + D_dotW) / 2;
+  tf(D.logo, `translate(-50%,-50%) translateX(${shift}px) translateY(${(1 - join) * 0 + join * 70}px) scale(${lerp(.5, 1, pop)})`);
+  mblur(D.logo, (1 - P(t, 4.58, 4.8)) * 14, 0);
+  D.ops.style.opacity = P(t, 5.05, 5.15);
+  tf(D.ops, `translateX(${(1 - join) * 180}px)`);
+  mblur(D.ops, (1 - join) * 30, 0);
+  const dp = E.outBack(P(t, 5.3, 5.5), 3);
+  D.dot.style.opacity = P(t, 5.3, 5.33);
+  tf(D.dot, `translateY(${(1 - dp) * -120}px) scale(${lerp(.2, 1, dp)})`);
+  // mark
+  const mp = E.outBack(P(t, 5.25, 5.55), 2.4);
+  D.mark.style.opacity = P(t, 5.25, 5.3);
+  tf(D.mark, `translate(${540 - 100}px,${790 - 100 - 40}px) scale(${mp}) rotate(${(1 - mp) * -120 + Math.sin(t * 6) * 4}deg)`);
+  for (const it of D.items) {
+    const p = E.outBack(P(t, it.t0, it.t0 + .3), 2.6);
+    it.u.setAttribute('transform', `translate(${it.x + Math.sin(t * 2 + it.x) * 10},${it.y + Math.cos(t * 2.3 + it.y) * 10}) rotate(${it.spin * (t - 4.5)}) scale(${it.sc * p})`);
+  }
+}
+
+/* ---------- E ---------- */
+const Ez = $('#E-z'), Epill = $('#E-pill');
+function drawE(t) {
+  const z = E.outCubic(P(t, 6.0, 6.24));
+  const s = lerp(2.8, 1, z) * (1 + Math.sin(P(t, 6.24, 6.4) * Math.PI) * .03);
+  tf(Ez, `scale(${s}) rotate(${(1 - z) * -6}deg)`);
+  Ez.style.transformOrigin = '540px 960px';
+  Ez.style.filter = `blur(${((1 - z) * 10).toFixed(2)}px)`;
+  const g = E.inExpo(P(t, 6.3, 6.5));
+  tf(Epill, `scale(${1 + g * 5})`);
+}
+
+/* ---------- F ---------- */
+const F = { logo: $('#F-logo'), sp: $('#F-sp'), letters: [], parts: [] };
+(function buildF() {
+  'klarityops.'.split('').forEach((ch, i) => {
+    const s = document.createElement('span'); s.textContent = ch; if (ch === '.') s.className = 'y';
+    F.logo.appendChild(s); F.letters.push(s);
+  });
+  const r = rng(7);
+  for (let i = 0; i < 34; i++) {
+    const href = r() < .55 ? '#d-star8' : '#d-spark';
+    const col = ['#2F5BFF', '#2F5BFF', '#FFC23D', '#0A1A3F'][Math.floor(r() * 4)];
+    let x = r() * 1080, y = r() * 1920;
+    if (Math.abs(y - 960) < 180 && x > 60 && x < 1020) y += (y < 960 ? -220 : 220);
+    const u = svgEl('use', { href, fill: col }, F.sp);
+    F.parts.push({ u, x, y, size: 10 + r() * 26, rot: r() * 360, vr: (r() - .5) * 160, vy: 30 + r() * 60, ph: r() * 6, t0: 6.5 + r() * .5 });
+  }
+})();
+function drawF(t) {
+  const zin = E.outCubic(P(t, 6.5, 6.75));
+  const zout = E.inExpo(P(t, 8.25, 8.5));
+  tf(F.logo, `translate(-50%,-50%) scale(${lerp(1.7, 1, zin) * (1 + zout * 3)})`);
+  F.logo.style.filter = `blur(${((1 - zin) * 8 + zout * 14).toFixed(2)}px)`;
+  const n = F.letters.length;
+  F.letters.forEach((el, i) => {
+    // rolling wave on the beat
+    const w = P(t, 6.85, 7.95);
+    const ph = (t - 6.85) * 2 * Math.PI * 1.0 - i * .55;
+    const bounce = -Math.max(0, Math.sin(ph)) * 46 * Math.sin(w * Math.PI);
+    // scatter-jump like letters breaking apart
+    const j = P(t, 7.95, 8.3), jj = Math.sin(j * Math.PI);
+    const spread = (i - (n - 1) / 2) * 26 * E.outBack(P(t, 7.95, 8.15), 2) * (1 - E.inCubic(P(t, 8.2, 8.35)));
+    const jy = -jj * (40 + (i % 3) * 30), jr = jj * ((i % 2 ? 1 : -1) * (8 + (i % 4) * 5));
+    tf(el, `translate(${spread}px,${bounce + jy}px) rotate(${jr}deg) scaleY(${1 + Math.max(0, -bounce) / 600})`);
+  });
+  for (const p of F.parts) {
+    const a = E.outBack(P(t, p.t0, p.t0 + .3), 3);
+    const beat = 1 + .25 * Math.pow(Math.max(0, Math.cos((t - 6.5) * Math.PI * 2)), 8);
+    const y = p.y + (t - 6.5) * p.vy, x = p.x + Math.sin(t * 1.6 + p.ph) * 12;
+    p.u.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(p.rot + p.vr * (t - 6.5)).toFixed(1)}) scale(${(p.size * a * beat).toFixed(2)})`);
+  }
+}
+
+/* ---------- G ---------- */
+const G = { plane: $('#G-plane'), long: $('#G-long'), longImg: $('#G-long img'), cards: [] };
+(function buildG() {
+  // [image, x, y, w, h, z, delay, bgpos]
+  const spec = [
+    ['index-hero', -330, -720, 620, 388, 60, 0, 'top'],
+    ['case-studies-hero', 250, -560, 560, 350, 140, .06, 'top'],
+    ['tools-hero', -420, -260, 520, 325, 20, .12, 'top'],
+    ['clickup-hero', 210, -170, 600, 375, 200, .18, 'top'],
+    ['case-pridola-hero', -260, 170, 560, 350, 110, .24, 'top'],
+    ['weekly-scorecard-hero', 330, 250, 520, 325, 40, .3, 'top'],
+    ['asana-hero', -380, 590, 580, 362, 170, .36, 'top'],
+    ['book-hero', 260, 690, 560, 350, 80, .42, 'top'],
+    ['index-full', -40, 1040, 600, 380, 130, .48, '0 32%'],
+    ['case-studies-full', 0, -1060, 620, 388, 90, .03, '0 40%'],
+  ];
+  for (const [img, x, y, w, h, z, delay, pos] of spec) {
+    const c = document.createElement('div'); c.className = 'card';
+    Object.assign(c.style, { width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: -h / 2 + 'px', backgroundImage: `url(shots/${img}.jpg)`, backgroundPosition: pos });
+    G.plane.appendChild(c); G.cards.push({ c, x, y, z, delay });
+  }
+})();
+function drawG(t) {
+  const lt = t - 8.5;
+  const drift = lt * 90;
+  const out = E.inCubic(P(t, 10.1, 10.45));
+  tf(G.plane, `translate(0px,${-drift * .6}px) rotateX(${32 - lt * 3}deg) rotateZ(${-16 + lt * 2.5}deg) scale(${1 + lt * .04})`);
+  G.cards.forEach(({ c, x, y, z, delay }, i) => {
+    const p = E.outBack(P(t, 8.5 + delay, 8.5 + delay + .5), 1.3);
+    const fly = (1 - p);
+    const ox = x * (1 + out * 1.6), oy = y * (1 + out * 1.4) + fly * 900;
+    c.style.transform = `translate3d(${ox}px,${oy}px,${z - fly * 700 + out * 600}px) rotateZ(${fly * (i % 2 ? 18 : -18)}deg)`;
+    c.style.opacity = (P(t, 8.5 + delay, 8.5 + delay + .12) * (1 - P(t, 10.25, 10.45))).toFixed(3);
+  });
+  // long page spins in and scrolls
+  const li = E.outCubic(P(t, 10.25, 10.65)), lo = E.inCubic(P(t, 11.22, 11.5));
+  G.long.style.display = t > 10.2 ? 'block' : 'none';
+  tf(G.long, `rotateY(${lerp(80, 0, li) - lo * 85}deg) rotateZ(${lerp(8, 2, li)}deg) scale(${lerp(.7, 1, li)}) translateX(${lo * -200}px)`);
+  mblur(G.long, (1 - li) * 18 + lo * 40, 0);
+  const sc = E.inOutCubic(P(t, 10.55, 11.35));
+  tf(G.longImg, `translateY(${-sc * 2150}px)`);
+}
+
+/* ---------- H ---------- */
+const H = { top: $('#H-top'), bot: $('#H-bot'), br: $('#H-br'), url: $('#H-url'), caret: $('#H-caret'), img: $('#H-img') };
+H.top.innerHTML = 'klarityops.com<span style="color:#fff;margin:0 50px">✦</span>klarityops.com<span style="color:#fff;margin:0 50px">✦</span>klarityops.com';
+H.bot.innerHTML = 'Klarity<b>clear</b>Kontrol<b>owned</b>Kompounding<b>weekly</b>Klarity<b>clear</b>Kontrol';
+function drawH(t) {
+  const lt = t - 11.5;
+  const enter = E.outExpo(P(t, 11.5, 11.8));
+  tf(H.top, `translateX(${lerp(900, 60, enter) - lt * 520}px)`);
+  mblur(H.top, (1 - P(t, 11.5, 11.75)) * 40, 0);
+  tf(H.bot, `translateX(${lerp(-1800, -900, enter) + lt * 380}px)`);
+  const bi = E.outBack(P(t, 11.55, 11.95), 1.4);
+  const bo = E.inCubic(P(t, 12.78, 13.0));
+  tf(H.br, `translateY(${(1 - bi) * 900 - bo * 1400}px) rotateX(${lerp(26, 8, bi) + bo * 20}deg) rotateY(${lerp(-28, -10, P(t, 11.55, 13))}deg) rotateZ(${lerp(-10, -3, bi)}deg)`);
+  mblur(H.br, 0, bo * 30);
+  const url = 'klarityops.com', n = Math.round(P(t, 11.75, 12.2) * url.length);
+  H.url.textContent = url.slice(0, n);
+  H.caret.style.opacity = (Math.floor(t * 4) % 2 || n < url.length) ? 1 : 0;
+  tf(H.img, `translateY(${-E.inOutCubic(P(t, 12.25, 12.9)) * 700}px)`);
+}
+
+/* ---------- I ---------- */
+const I = { m: [$('#I-m1'), $('#I-m2'), $('#I-m3')], brush: $('#I-brush'), shine: $('#I-shineR'), sp: $('#I-sp'), blurG: $('#I-blurG'), parts: [] };
+const I_STROKES = [[13.18, 13.62, 1], [13.72, 14.16, -1], [14.26, 14.7, 1]];
+(function buildI() {
+  const r = rng(21);
+  for (let i = 0; i < 30; i++) {
+    const s = Math.floor(i / 10);
+    const u = svgEl('use', { href: r() < .5 ? '#d-spark' : '#d-star8', fill: r() < .5 ? '#FFE14D' : '#FFFFFF' }, I.sp);
+    I.parts.push({ u, s, f: (i % 10) / 10 + r() * .08, dx: (r() - .5) * 520, dy: (r() - .5) * 120, size: 14 + r() * 22, rot: r() * 360 });
+  }
+})();
+function drawI(t) {
+  const lens = I.m.map(p => p);
+  let head = null;
+  I_STROKES.forEach(([a, b, dir], k) => {
+    const p = E.inOutCubic(P(t, a, b));
+    const path = I.m[k];
+    const L = 1;
+    path.setAttribute('stroke-dasharray', `${(p * L).toFixed(4)} 3`);
+    if (t >= a - .12 && t <= b + .08) {
+      const len = path.getTotalLength();
+      const pt = path.getPointAtLength(len * p), pt2 = path.getPointAtLength(Math.min(len, len * p + 4));
+      const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI + 90;
+      const inP = P(t, a - .12, a), outP = P(t, b, b + .08);
+      head = { x: pt.x, y: pt.y, ang, k, inP, outP, dir };
+    }
+  });
+  // brush
+  if (head) {
+    I.brush.style.display = '';
+    const off = (1 - head.inP) * 500 + head.outP * 600;
+    const rad = (head.ang + 90) * Math.PI / 180;
+    const x = head.x + Math.cos(rad) * off, y = head.y + Math.sin(rad) * off;
+    const wob = Math.sin(t * 40) * 2.5;
+    I.brush.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(head.ang + wob).toFixed(2)}) scale(1.08)`);
+  } else I.brush.style.display = 'none';
+  // the blurry layer breathes, then fades a bit once sharp
+  const done = P(t, 14.7, 14.85);
+  I.blurG.setAttribute('opacity', (.9 - done * .9).toFixed(3));
+  // shine sweep after reveal
+  const sh = E.inOutCubic(P(t, 14.72, 15.0));
+  I.shine.setAttribute('x', (-500 + sh * 1900).toFixed(1));
+  // sparkles trailing each stroke
+  for (const p of I.parts) {
+    const [a, b] = I_STROKES[p.s];
+    const born = a + (b - a) * p.f;
+    const life = P(t, born, born + .5);
+    if (t < born || life >= 1) { p.u.setAttribute('transform', 'scale(0)'); continue; }
+    const path = I.m[p.s], len = path.getTotalLength();
+    const pt = path.getPointAtLength(len * E.inOutCubic(p.f));
+    const s = Math.sin(life * Math.PI) * p.size;
+    p.u.setAttribute('transform', `translate(${(pt.x + p.dx * life).toFixed(1)},${(pt.y + p.dy * life).toFixed(1)}) rotate(${p.rot + life * 180}) scale(${s.toFixed(2)})`);
+  }
+  // whole word punches in on the finish
+  const punch = Math.sin(P(t, 14.7, 14.9) * Math.PI) * .03;
+  $('#I-svg').style.transform = `scale(${1 + punch})`;
+}
+
+/* ---------- J ---------- */
+const J = { cells: [], big: $('#J-big'), foot: $('#J-foot') };
+(function buildJ() {
+  const spec = [
+    ['We see how it really runs', '#d-cloud', 'Klarity', 70, 120],
+    ['One named owner per workstream', '#d-burst', 'Owned', 560, 120],
+    ['Rules move the work for you', '#d-flower', 'Kontrol', 70, 600],
+    ['Better every single week', '#d-cloud', 'Kompounding', 560, 600],
+  ];
+  const host = $('#J-cells');
+  spec.forEach(([lab, icon, val, x, y], i) => {
+    const c = document.createElement('div'); c.className = 'cell';
+    c.style.left = x + 'px'; c.style.top = y + 'px';
+    c.innerHTML = `<div class="lab">${lab}</div><svg class="icon" viewBox="-100 -100 200 200"><use href="${icon}" stroke="#FFE14D" stroke-width="4" transform="scale(1.25)"/></svg><div class="val"><i></i><span>${val}</span></div>`;
+    host.appendChild(c); J.cells.push(c);
+  });
+})();
+function drawJ(t) {
+  J.cells.forEach((c, i) => {
+    const p = E.outBack(P(t, 15.0 + i * .07, 15.32 + i * .07), 1.8);
+    c.style.opacity = P(t, 15.0 + i * .07, 15.1 + i * .07);
+    tf(c, `translateY(${(1 - p) * 120}px) scale(${lerp(.8, 1, p)})`);
+    const ic = c.querySelector('.icon'); tf(ic, `rotate(${Math.sin((t - 15) * 7 + i) * 10}deg) scale(${1 + .08 * Math.pow(Math.max(0, Math.cos((t - 15) * Math.PI * 2)), 6)})`);
+  });
+  const bp = E.outExpo(P(t, 15.3, 15.6));
+  tf(J.big, `translateX(${(1 - bp) * -1000}px)`); mblur(J.big, (1 - bp) * 40, 0);
+  const fp = E.outBack(P(t, 15.45, 15.75), 2);
+  tf(J.foot, `scaleX(${fp})`); J.foot.style.transformOrigin = '0 50%';
+  const out = E.inCubic(P(t, 15.85, 16.0));
+  $('#J').style.transform = `translateY(${-out * 300}px)`; $('#J').style.filter = out ? `blur(${out * 12}px)` : '';
+}
+
+/* ---------- K ---------- */
+const K = { wall: $('#K-wall'), rows: [] };
+(function buildK() {
+  const rows = [
+    ['Klarity', 'clear', 'Klarity', 'clear', 'Klarity', 'clear', 'Klarity'],
+    ['Kontrol', 'owned', 'Kontrol', 'owned', 'Kontrol', 'owned', 'Kontrol'],
+    ['Systems', 'calm', 'Systems', 'calm', 'Systems', 'calm', 'Systems'],
+    ['Kompounding', 'weekly', 'Kompounding', 'weekly', 'Kompounding'],
+    ['Scorecards', 'green', 'Scorecards', 'green', 'Scorecards', 'green'],
+    ['Owners', 'named', 'Owners', 'named', 'Owners', 'named', 'Owners'],
+    ['Klarity', 'clear', 'Klarity', 'clear', 'Klarity', 'clear', 'Klarity'],
+    ['Kontrol', 'owned', 'Kontrol', 'owned', 'Kontrol', 'owned', 'Kontrol'],
+    ['Systems', 'calm', 'Systems', 'calm', 'Systems', 'calm', 'Systems'],
+  ];
+  rows.forEach((r, i) => {
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = r.map((w, j) => j % 2 ? `<em>${w}</em>` : w).join('');
+    K.wall.appendChild(d); K.rows.push(d);
+  });
+})();
+function drawK(t) {
+  const lt = t - 16;
+  const zin = E.outExpo(P(t, 16.0, 16.3));
+  tf(K.wall, `translateY(-50%) rotate(-8deg) scale(${lerp(1.8, 1, zin) - lt * .06})`);
+  K.wall.style.filter = `blur(${((1 - zin) * 10).toFixed(2)}px)`;
+  K.rows.forEach((r, i) => {
+    const dir = i % 2 ? 1 : -1, speed = 520 + (i % 3) * 140;
+    tf(r, `translateX(${(dir * lt * speed) + (i % 2 ? -400 : 200) + (i * 37 % 120)}px)`);
+  });
+  const out = E.inExpo(P(t, 16.78, 17.0));
+  $('#K').style.clipPath = `inset(0 0 ${out * 100}% 0)`;
+}
+
+/* ---------- L ---------- */
+const L = { kick: $('#L-kick'), lns: [...document.querySelectorAll('#L-h .ln > span')], hls: [...document.querySelectorAll('#L-h .hl')], chute: $('#L-chute'), cta: $('#L-cta'), sub: $('#L-sub') };
+(function buildL() {
+  const g = svgEl('g', { id: 'L-ch' }, L.chute);
+  // parachute canopy (blue / yellow panels) with strings, the K mark as the passenger
+  const can = svgEl('g', {}, g);
+  const N = 6, R = 190;
+  for (let i = 0; i < N; i++) {
+    const a0 = Math.PI + i / N * Math.PI, a1 = Math.PI + (i + 1) / N * Math.PI;
+    const x0 = Math.cos(a0) * R, y0 = Math.sin(a0) * R * .62, x1 = Math.cos(a1) * R, y1 = Math.sin(a1) * R * .62;
+    svgEl('path', { d: `M0,0 L${x0},${y0} A${R},${R * .62} 0 0 1 ${x1},${y1} Z`, fill: i % 2 ? '#FFE14D' : '#2F5BFF', stroke: '#0A1A3F', 'stroke-width': 6, 'stroke-linejoin': 'round' }, can);
+  }
+  svgEl('path', { d: `M${-R},0 Q${-R * .75},28 ${-R / 2},0 Q${-R / 4},28 0,0 Q${R / 4},28 ${R / 2},0 Q${R * .75},28 ${R},0`, fill: '#fff', stroke: '#0A1A3F', 'stroke-width': 6 }, can);
+  for (const x of [-R, -R / 2, 0, R / 2, R]) svgEl('line', { x1: x, y1: 6, x2: x * .14, y2: 250, stroke: '#0A1A3F', 'stroke-width': 3.5 }, g);
+  const m = svgEl('use', { href: '#d-mark', transform: 'translate(0,320) scale(3.4)' }, g);
+  L.ch = g;
+})();
+function drawL(t) {
+  const lt = t - 17;
+  L.kick.style.opacity = P(t, 17.05, 17.25); tf(L.kick, `translateY(${(1 - E.outCubic(P(t, 17.05, 17.35))) * 40}px)`);
+  L.lns.forEach((s, i) => { const p = E.outQuint(P(t, 17.1 + i * .09, 17.6 + i * .09)); tf(s, `translateY(${(1 - p) * 135}%)`); });
+  L.hls.forEach((h, i) => { tf(h, `scaleX(${E.inOutCubic(P(t, 17.6 + i * .15, 17.95 + i * .15))})`); });
+  // parachute drifts down and sways
+  const d = E.outCubic(P(t, 17.0, 18.4));
+  const x = 790 + Math.sin(lt * 2.2) * 40, y = lerp(-500, 1180, d) + Math.sin(lt * 3.1) * 10;
+  L.ch.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(Math.sin(lt * 2.2 + .6) * 7).toFixed(2)}) scale(.92)`);
+  const cp = E.outBack(P(t, 17.75, 18.1), 2.2);
+  L.cta.style.opacity = P(t, 17.75, 17.8);
+  tf(L.cta, `translateX(-50%) scale(${lerp(.4, 1, cp) * (1 + .04 * Math.pow(Math.max(0, Math.cos((t - 18) * Math.PI * 2)), 10) * P(t, 18.2, 18.5))})`);
+  L.sub.style.opacity = P(t, 18.0, 18.3);
+}
+
+/* ---------- timeline ---------- */
+const SC = [
+  ['A', 0, 1.5, drawA], ['B', 1.5, 3.33, drawB], ['C', 3.0, 4.5, drawC], ['D', 4.5, 6.0, drawD],
+  ['E', 6.0, 6.5, drawE], ['F', 6.5, 8.5, drawF], ['G', 8.5, 11.5, drawG], ['H', 11.5, 13.0, drawH],
+  ['I', 13.0, 15.0, drawI], ['J', 15.0, 16.0, drawJ], ['K', 16.0, 17.0, drawK], ['L', 16.8, DUR + 1, drawL],
+].map(([id, a, b, fn], i) => ({ el: document.getElementById(id), a, b, fn, z: i }));
+SC.forEach(s => s.el.style.zIndex = s.z);
+$('#L').style.zIndex = 9; // end card sits under the type wall, which wipes away to reveal it
+function renderAt(t) {
+  for (const s of SC) {
+    const on = t >= s.a && t < s.b;
+    s.el.style.display = on ? 'block' : 'none';
+    if (on) s.fn(t);
+  }
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+
+async function ready() {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  const pre = ['index-hero', 'case-studies-hero', 'tools-hero', 'clickup-hero', 'case-pridola-hero', 'weekly-scorecard-hero', 'asana-hero', 'book-hero', 'case-studies-full'];
+  await Promise.all(pre.map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `shots/${n}.jpg`; })));
+  // measure D widths
+  D_opsW = D.ops.getBoundingClientRect().width; D_dotW = D.dot.getBoundingClientRect().width;
+  const sc = parseFloat(getComputedStyle($('#stage')).transform.split(',')[3]) || 1;
+  D_opsW /= sc; D_dotW /= sc;
+  window.__ready = true;
+}
+
+const isRender = new URLSearchParams(location.search).has('render');
+if (isRender) document.body.classList.add('render');
+function fit() {
+  if (isRender) return;
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  const st = $('#stage'); st.style.transform = `scale(${s})`;
+  st.style.position = 'absolute'; st.style.left = (innerWidth - 1080 * s) / 2 + 'px'; st.style.top = (innerHeight - 1920 * s) / 2 + 'px';
+}
+addEventListener('resize', fit); fit();
+ready().then(() => {
+  const qt = parseFloat(new URLSearchParams(location.search).get('t'));
+  renderAt(isNaN(qt) ? 0 : qt);
+  if (isRender) return;
+  const aud = $('#aud'); let t0 = null, playing = false;
+  $('#play').onclick = () => { $('#play').style.display = 'none'; aud.currentTime = 0; aud.play().catch(() => {}); t0 = performance.now(); playing = true; };
+  (function loop(now) {
+    if (playing) {
+      let t = (!aud.paused && aud.currentTime > 0) ? aud.currentTime : (now - t0) / 1000;
+      if (t >= DUR) { t = DUR - .001; playing = false; $('#play').textContent = 'Replay'; $('#play').style.display = 'grid'; }
+      renderAt(t);
+    }
+    requestAnimationFrame(loop);
+  })(performance.now());
+});
+</script>
+</body>
+</html>
