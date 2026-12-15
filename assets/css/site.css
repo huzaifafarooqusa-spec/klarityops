@@ -127,7 +127,7 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); font-weight: 80
 
 .hero-visual { position: relative; }
 .film-hero { border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
-.film-hero video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #fff; }
+.film-hero video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a1a3f; }
 .frame { position: relative; border-radius: 16px; background: #1E1F21; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(10, 26, 63, .15); }
 .frame-bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #2A2B2F; position: relative; }
 .frame-bar i { width: 11px; height: 11px; border-radius: 50%; }
@@ -635,7 +635,7 @@ footer { background: var(--navy); color: #AEBADA; margin-top: 104px; padding: 64
     .ticks { order: 6; justify-content: center; margin-top: 20px; }
     .proof { order: 7; justify-content: center; margin-top: 20px; padding-top: 18px; }
     .film-hero { border-radius: 22px; }
-    .film-hero video { aspect-ratio: 4 / 5; }
+    .film-hero video { aspect-ratio: 16 / 9; }
 
     /* problem: tap tiles */
     .feed-list { height: 262px; }
