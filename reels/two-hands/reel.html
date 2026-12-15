@@ -5,6 +5,8 @@
 <title>KlarityOps reel: two hands</title>
 <style>
   @font-face { font-family: 'Cabinet Grotesk'; src: url('../../assets/fonts/CabinetGrotesk-800.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Satoshi'; src: url('../../assets/fonts/Satoshi-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Satoshi'; src: url('../../assets/fonts/Satoshi-700.woff2') format('woff2'); font-weight: 700; }
   html, body { margin: 0; background: #000; }
   canvas { display: block; width: 1080px; height: 1920px; }
   body.preview canvas { width: auto; height: 96vh; margin: 2vh auto; }
@@ -19,18 +21,23 @@
 
    0.0  "Everything still runs through you?" The founder juggles two workstreams.
    1.6  more balls arrive, the "Waiting on you" meter fills
-   6.0  "QUICK QUESTION?" arrives, the pattern wobbles
+   6.0  "Quick question?" arrives, the pattern wobbles
    7.0  everything drops
-   8.3  four owners walk in and take the balls in pairs
-  11.0  an orange ball falls into his hands: VISION
+   8.3  four owners (Klarity Blue) walk in and take the balls in pairs
+  11.0  a yellow ball falls into his hands: Vision
   12.4  zoom out, owners keep juggling, a growth curve rises
   13.6  "Your brand can't outgrow your two hands."
-  15.6  KlarityOps
+  15.6  KlarityOps logo
+
+  Brand guidelines v1.0 (brand.html): white canvas, Klarity Blue carries the brand,
+  navy grounds it, Highlighter yellow only for what matters (once per screen).
+  Cabinet Grotesk 800 headlines, Satoshi labels, sentence case, no letter-spacing.
 */
 const W = 1080, H = 1920, DUR = 18;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const COL = { bg: '#FAF3EB', bgHi: '#FFFBF5', ink: '#101418', orange: '#BE3D00', grey: '#8D8880', label: '#6E6A64', line: '#DCD3C6', red: '#D93B41', green: '#0F9F6E', ball: '#FFFBF5' };
-const DISPLAY = "'Cabinet Grotesk', system-ui, sans-serif", MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
+const COL = { bg: '#FFFFFF', mist: '#F5F7FC', sky: '#EEF3FF', navy: '#0A1A3F', ink: '#0E1A33', slate: '#2E3B57', muted: '#5E6A85', blue: '#2F5BFF', yellow: '#FFE14D', line: '#CDD6E6', red: '#D93B41', ball: '#FFFFFF' };
+const DISPLAY = "'Cabinet Grotesk', system-ui, sans-serif", SANS = "'Satoshi', system-ui, sans-serif";
+const LOGO = new Image(); LOGO.src = '../../assets/brand/klarityops-logo.png';
 const GROUND = 1330, FX0 = 540, HY = GROUND - 172, BR = 30;
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -45,10 +52,10 @@ function line(c, pts) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let 
 
 /* ---------- the balls ---------- */
 const BALLS = [
-  { l: 'MARKETING', t: -1, own: 1 }, { l: 'CX', t: -1, own: 2 },
-  { l: 'AMAZON', t: 1.5, own: 1 }, { l: '3PL', t: 2.3, own: 0 }, { l: 'RETURNS', t: 3.0, own: 2 },
-  { l: 'INVENTORY', t: 3.7, own: 0 }, { l: 'CASH FLOW', t: 4.4, own: 3 }, { l: 'PAYROLL', t: 5.1, own: 3 },
-  { l: 'QUICK QUESTION?', t: 6.0, own: -1 },
+  { l: 'Marketing', t: -1, own: 1 }, { l: 'CX', t: -1, own: 2 },
+  { l: 'Amazon', t: 1.5, own: 1 }, { l: '3PL', t: 2.3, own: 0 }, { l: 'Returns', t: 3.0, own: 2 },
+  { l: 'Inventory', t: 3.7, own: 0 }, { l: 'Cash flow', t: 4.4, own: 3 }, { l: 'Payroll', t: 5.1, own: 3 },
+  { l: 'Quick question?', t: 6.0, own: -1 },
 ];
 const FLY = .5;                         // seconds to fly in from the edge
 const JOIN = BALLS.map(b => b.t < 0 ? 0 : b.t + FLY);
@@ -93,10 +100,10 @@ function juggled(i, t) {
 
 /* ---------- the owners ---------- */
 const TEAM = [
-  { x: 150, from: -120, arrive: 9.0, role: 'OPS LEAD' },
-  { x: 330, from: -300, arrive: 9.25, role: 'GROWTH LEAD' },
-  { x: 750, from: W + 300, arrive: 9.15, role: 'CX LEAD' },
-  { x: 930, from: W + 120, arrive: 9.4, role: 'FINANCE LEAD' },
+  { x: 150, from: -120, arrive: 9.0, role: 'Ops lead', pair: '3PL + inventory' },
+  { x: 330, from: -300, arrive: 9.25, role: 'Growth lead', pair: 'Marketing + Amazon' },
+  { x: 750, from: W + 300, arrive: 9.15, role: 'CX lead', pair: 'CX + returns' },
+  { x: 930, from: W + 120, arrive: 9.4, role: 'Finance lead', pair: 'Cash flow + payroll' },
 ];
 const WALK0 = 8.2;
 TEAM.forEach((m, k) => { m.balls = BALLS.map((b, i) => i).filter(i => BALLS[i].own === k); m.pick = m.balls.map((_, j) => m.arrive + .1 + j * .3); m.jug = m.pick[1] + .45; });
@@ -163,7 +170,7 @@ function stick(c, o) {
   }
   // torso
   c.lineWidth = 26 * s; line(c, [hip, neck]);
-  if (o.tie) { c.fillStyle = COL.orange; c.beginPath(); c.moveTo(neck[0] - 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 2 * s, neck[1] + 40 * s); c.lineTo(neck[0] - 3 * s, neck[1] + 42 * s); c.closePath(); c.fill(); c.fillStyle = o.color; }
+  if (o.tie) { c.fillStyle = COL.yellow; c.beginPath(); c.moveTo(neck[0] - 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 2 * s, neck[1] + 40 * s); c.lineTo(neck[0] - 3 * s, neck[1] + 42 * s); c.closePath(); c.fill(); c.fillStyle = o.color; }
   // arms
   c.lineWidth = 7 * s;
   const sh = [[neck[0] - 12 * s, neck[1] + 12 * s], [neck[0] + 12 * s, neck[1] + 12 * s]];
@@ -180,15 +187,22 @@ function stick(c, o) {
 function drawBall(c, x, y, o = {}) {
   c.save(); c.translate(x, y); if (o.squash) c.scale(1 + o.squash, 1 - o.squash);
   c.beginPath(); c.arc(0, 0, o.r || BR, 0, Math.PI * 2);
-  c.fillStyle = o.fill || COL.ball; c.fill(); c.lineWidth = 4; c.strokeStyle = o.stroke || COL.ink; c.stroke();
+  c.fillStyle = o.fill || COL.ball; c.fill(); c.lineWidth = 4; c.strokeStyle = o.stroke || COL.navy; c.stroke();
   c.restore();
 }
 function label(c, text, x, y, a, o = {}) {
   if (a <= 0) return;
-  c.save(); c.globalAlpha = a; c.font = `${o.weight || 600} ${o.size || 24}px ${MONO}`; c.fillStyle = o.color || COL.label;
+  c.save(); c.globalAlpha = a; c.font = `${o.weight || 700} ${o.size || 28}px ${SANS}`; c.fillStyle = o.color || COL.slate;
   c.textAlign = o.align || 'left'; c.textBaseline = 'middle';
-  if ('letterSpacing' in c) c.letterSpacing = (o.ls ?? 3) + 'px';
   c.fillText(text, x, y); c.restore();
+}
+/* the highlighter: a yellow marker swipe behind the words that matter, drawn left to right */
+function highlighter(c, x0, x1, y, h, k) {
+  if (k <= 0) return;
+  const x = lerp(x0, x1, easeOut(clamp(k)));
+  c.save(); c.fillStyle = COL.yellow; c.beginPath();
+  c.moveTo(x0 + 4, y - h / 2 + 3); c.lineTo(x, y - h / 2); c.lineTo(x - 3, y + h / 2); c.lineTo(x0, y + h / 2 - 2); c.closePath(); c.fill();
+  c.restore();
 }
 
 /* founder hands: under the ball he is carrying, otherwise reaching for the next catch */
@@ -236,10 +250,11 @@ function meter(c, t) {
   const a = prog(t, 1.4, 1.9) * (1 - prog(t, 8.4, 8.9)); if (a <= 0) return;
   const x = 920, top = 640, bot = GROUND - 150, v = meterValue(t);
   c.save(); c.globalAlpha = a;
-  label(c, 'WAITING ON YOU', x, top - 34, 1, { size: 20, align: 'center', ls: 2 });
-  c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = COL.line; line(c, [[x, top], [x, bot]]);
+  label(c, 'Waiting on you', x, top - 36, 1, { size: 26, align: 'center', color: COL.muted });
+  c.lineCap = 'round'; c.lineWidth = 10; c.strokeStyle = COL.mist; line(c, [[x, top], [x, bot]]);
+  c.lineWidth = 2; c.strokeStyle = COL.line; c.strokeRect(x - 7, top - 7, 14, bot - top + 14);
   const hot = v > .62;
-  c.strokeStyle = hot ? COL.red : COL.ink; c.lineWidth = 10;
+  c.strokeStyle = hot ? COL.red : COL.blue; c.lineWidth = 12;
   if (v > .01) line(c, [[x, bot], [x, lerp(bot, top, v)]]);
   c.restore();
 }
@@ -247,14 +262,14 @@ function meter(c, t) {
 function renderFrame(t) {
   const c = ctx;
   // background
-  const g = c.createRadialGradient(540, 880, 80, 540, 900, 1250); g.addColorStop(0, COL.bgHi); g.addColorStop(1, COL.bg);
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = COL.bg; c.fillRect(0, 0, W, H);
 
   // zoom out around the ground
   const z = lerp(1, .52, easeInOut(prog(t, 12.4, 13.5)));
   const zy = lerp(0, -40, easeInOut(prog(t, 12.4, 13.5)));
   c.save(); c.translate(540, GROUND + zy); c.scale(z, z); c.translate(-540, -GROUND);
 
+  c.fillStyle = COL.mist; c.fillRect(-2000, GROUND, W + 4000, 3000);
   c.strokeStyle = COL.line; c.lineWidth = 2 / z; line(c, [[-2000, GROUND], [W + 2000, GROUND]]);
 
   const fx = founderX(t);
@@ -268,18 +283,18 @@ function renderFrame(t) {
     let hands;
     const mine = m.balls.map(i => pos[i]);
     if (t < m.pick[0] + PICK_FLY) hands = [[mx - 30, GROUND - 120], [mx + 30, GROUND - 120]];
-    else hands = mine.map((p, j) => p && t < m.jug ? [p[0], p[1] + BR * .7] : null);
+    else hands = mine.map((p, j) => p && t < m.jug && t >= m.pick[j] + PICK_FLY ? [p[0], p[1] + BR * .7] : [mx + (j ? 36 : -36), hy + 12]);
     if (t >= m.jug) {
       hands = [-1, 1].map(sd => { const carried = mine.find(p => p && Math.abs(p[1] - hy) < 22 && Math.sign(p[0] - mx) === sd); return carried ? [carried[0], carried[1] + BR * .7] : [mx + sd * 36, hy + 4]; });
     }
     hands = hands.map((h, j) => h || [mx + (j ? 30 : -30), GROUND - 120]);
-    stick(c, { x: mx, color: COL.grey, hands, walk: walking ? t * 9 + k : null, dir: m.from < m.x ? 1 : -1, scale: .94 });
+    stick(c, { x: mx, color: COL.blue, hands, walk: walking ? t * 9 + k : null, dir: m.from < m.x ? 1 : -1, scale: .94 });
   });
 
   // founder
   const crouch = 26 * prog(t, 6.6, 7.2) * (1 - prog(t, 8.6, 9.4));
   const lunge = t > 7.0 && t < 8.6 ? Math.sign(Math.sin(t * 5)) : 0;
-  stick(c, { x: fx, color: COL.ink, hands: founderHands(t, fx, pos), crouch, lunge, tie: true, lean: Math.sin(t * 6) * .25 * prog(t, 6.4, 7.0) * (1 - prog(t, 8.4, 9)) });
+  stick(c, { x: fx, color: COL.navy, hands: founderHands(t, fx, pos), crouch, lunge, tie: true, lean: Math.sin(t * 6) * .25 * prog(t, 6.4, 7.0) * (1 - prog(t, 8.4, 9)) });
 
   // balls
   pos.forEach((p, i) => { if (p) drawBall(c, p[0], p[1], i === 8 ? { stroke: COL.red } : {}); });
@@ -288,16 +303,16 @@ function renderFrame(t) {
   BALLS.forEach((b, i) => {
     const p = pos[i]; if (!p) return;
     const t0 = b.t < 0 ? .25 : b.t + .1, a = prog(t, t0, t0 + .2) * (1 - prog(t, t0 + 1.4, t0 + 1.7));
-    const right = p[0] < 700;
-    label(c, b.l, p[0] + (right ? 46 : -46), p[1], a, { align: right ? 'left' : 'right', color: i === 8 ? COL.red : COL.label });
+    const right = i < 2 ? i === 1 : p[0] < 700;   // the two starting balls: labels on opposite sides
+    label(c, b.l, p[0] + (right ? 46 : -46), p[1], a, { align: right ? 'left' : 'right', color: i === 8 ? COL.red : COL.slate });
   });
 
   // pair labels as each owner takes two
   TEAM.forEach((m, k) => {
     const t0 = 9.5 + k * .55, a = prog(t, t0, t0 + .15) * (1 - prog(t, t0 + 1.1, t0 + 1.3));
     const x = clamp(m.x, 190, W - 190), y = GROUND - (k % 2 ? 560 : 470);
-    label(c, m.balls.map(i => BALLS[i].l).join(' + '), x, y, a, { align: 'center' });
-    label(c, 'OWNER: ' + m.role, x, y + 38, a, { align: 'center', color: COL.orange, size: 22 });
+    label(c, m.pair, x, y, a, { align: 'center', color: COL.slate });
+    label(c, 'Owner: ' + m.role, x, y + 38, a, { align: 'center', color: COL.blue, size: 26 });
   });
 
   // the vision ball
@@ -305,17 +320,20 @@ function renderFrame(t) {
     const k = prog(t, 10.6, 11.35), land = [fx, GROUND - 214];
     let y = lerp(-600, land[1], easeIn(k)), sq = 0;
     if (k >= 1) { const b = prog(t, 11.35, 11.7); sq = Math.sin(b * Math.PI) * .18 * (1 - b); }
-    drawBall(c, land[0], y, { fill: COL.orange, stroke: COL.ink, squash: sq, r: 33 });
+    drawBall(c, land[0], y, { fill: COL.yellow, stroke: COL.navy, squash: sq, r: 33 });
     const a = prog(t, 11.45, 11.7);
-    label(c, 'VISION', land[0], land[1] - 128, a, { align: 'center', color: COL.orange, size: 26, weight: 700 });
+    label(c, 'Vision', land[0], land[1] - 128, a, { align: 'center', color: COL.ink, size: 34 });
   }
   c.restore();
 
-  // the weekly scorecard: a green dot over each owner once things settle
+  // one owner per area: a blue check badge pops over each owner once things settle
   TEAM.forEach((m, k) => {
     const a = prog(t, 13.3 + k * .12, 13.5 + k * .12); if (a <= 0) return;
-    const sx = 540 + (m.x - 540) * z, sy = GROUND + zy + (GROUND - 330 - GROUND) * z;
-    c.save(); c.globalAlpha = a; c.fillStyle = COL.green; c.beginPath(); c.arc(sx, sy, 9 * backOut(a), 0, Math.PI * 2); c.fill(); c.restore();
+    const sx = 540 + (m.x - 540) * z, sy = GROUND + zy + (GROUND - 330 - GROUND) * z, r = 16 * backOut(a);
+    c.save(); c.globalAlpha = a; c.translate(sx, sy); c.scale(r / 16, r / 16);
+    c.fillStyle = COL.blue; c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(-7, 0); c.lineTo(-2, 6); c.lineTo(8, -6); c.stroke(); c.restore();
   });
 
   meter(c, t);
@@ -324,38 +342,37 @@ function renderFrame(t) {
   const ck = easeInOut(prog(t, 13.1, 14.5));
   if (ck > 0) {
     const pt = k => [lerp(80, 980, k), GROUND + zy - 22 - 640 * (Math.exp(4.2 * k) - 1) / (Math.exp(4.2) - 1)];
-    c.save(); c.strokeStyle = COL.ink; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.save(); c.strokeStyle = COL.blue; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round';
     c.beginPath(); for (let i = 0; i <= 120; i++) { const p = pt(ck * i / 120); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke();
     const p1 = pt(ck), p0 = pt(Math.max(0, ck - .01)), ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
-    c.translate(p1[0], p1[1]); c.rotate(ang); c.fillStyle = COL.orange; c.beginPath(); c.moveTo(14, 0); c.lineTo(-16, -13); c.lineTo(-10, 0); c.lineTo(-16, 13); c.closePath(); c.fill();
+    c.translate(p1[0], p1[1]); c.rotate(ang); c.fillStyle = COL.blue; c.beginPath(); c.moveTo(14, 0); c.lineTo(-16, -13); c.lineTo(-10, 0); c.lineTo(-16, 13); c.closePath(); c.fill();
     c.restore();
   }
 
-  // copy
+  // copy: Cabinet 800 in ink, one highlighter swipe per screen
   c.save(); c.fillStyle = COL.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.font = `800 70px ${DISPLAY}`;
   const ha = prog(t, 0, .35); c.globalAlpha = ha;
+  const hw = c.measureText('through you?').width;
+  c.save(); c.globalAlpha = ha * (1 - prog(t, 13.3, 13.7));
+  highlighter(c, 540 - hw / 2 - 12, 540 + hw / 2 + 12, 382, 64, prog(t, .45, .95));
+  c.restore();
   c.fillText('Everything still runs', 540, 300); c.fillText('through you?', 540, 378);
   const aa = prog(t, 13.6, 14.1);
   if (aa > 0) {
-    c.globalAlpha = aa; c.fillStyle = COL.orange; c.font = `800 62px ${DISPLAY}`;
-    const dy = (1 - easeOut(aa)) * 20;
+    c.globalAlpha = aa; c.font = `800 62px ${DISPLAY}`;
+    const dy = (1 - easeOut(aa)) * 20, full = c.measureText('your two hands.').width, pre = c.measureText('your ').width;
+    const x0 = 540 - full / 2 + pre;
+    highlighter(c, x0 - 10, 540 + full / 2 + 10, 562 + dy, 58, prog(t, 14.2, 14.7));
     c.fillText('Your brand can’t outgrow', 540, 486 + dy); c.fillText('your two hands.', 540, 558 + dy);
   }
   c.restore();
 
-  // sign-off
+  // sign-off: the real logo file, 560px wide
   const ea = prog(t, 15.6, 16.2);
-  if (ea > 0) {
-    c.save(); c.globalAlpha = ea;
-    c.font = `800 44px ${DISPLAY}`; const tw = c.measureText('KlarityOps').width, mk = 52, gap = 16, x0 = 540 - (mk + gap + tw) / 2, y = 1520;
-    c.translate(x0, y - mk / 2); c.scale(mk / 48, mk / 48);
-    c.fillStyle = '#2F5BFF'; c.beginPath(); c.roundRect(0, 0, 48, 48, 12); c.fill();
-    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(12.5, 11, 6.5, 26, 3.25); c.fill();
-    c.strokeStyle = '#FFE14D'; c.lineWidth = 6.5; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(23, 27); c.lineTo(29.5, 35); c.lineTo(35.5, 12.5); c.stroke();
-    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = ea;
-    c.fillStyle = COL.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('KlarityOps', x0 + mk + gap, y + 2);
-    c.restore();
+  if (ea > 0 && LOGO.complete && LOGO.naturalWidth) {
+    const lw = 560, lh = lw * LOGO.naturalHeight / LOGO.naturalWidth;
+    c.save(); c.globalAlpha = ea; c.drawImage(LOGO, 540 - lw / 2, 1520 - lh / 2 + (1 - easeOut(ea)) * 16, lw, lh); c.restore();
   }
 }
 
@@ -383,7 +400,7 @@ function events() {
 }
 
 window.renderFrame = renderFrame; window.DUR = DUR; window.events = events;
-window.ready = Promise.all([document.fonts.load(`800 40px 'Cabinet Grotesk'`), document.fonts.load(`600 24px 'JetBrains Mono'`)]);
+window.ready = Promise.all([document.fonts.load(`800 40px 'Cabinet Grotesk'`), document.fonts.load(`700 28px 'Satoshi'`), document.fonts.load(`500 28px 'Satoshi'`), LOGO.decode()]);
 if (location.search.includes('play')) {
   document.body.classList.add('preview');
   window.ready.then(() => { const s = performance.now(); (function loop() { renderFrame(((performance.now() - s) / 1000) % DUR); requestAnimationFrame(loop); })(); });

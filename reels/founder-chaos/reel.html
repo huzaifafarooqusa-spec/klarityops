@@ -781,8 +781,8 @@ function drawMark(c, x, y, s, k) {
   c.fillStyle = '#fff'; rr(c, 12.5, 11, 6.5, 26 * clamp(k * 2), 3.25); c.fill();
   c.strokeStyle = C.yellow; c.lineWidth = 6.5; c.lineCap = 'round'; c.lineJoin = 'round';
   const L1 = Math.hypot(6.5, 8), L2 = Math.hypot(12.5, 14.5), tot = L1 + L2;
-  c.setLineDash([tot * clamp(k * 1.4 - .3), 200]); c.beginPath(); c.moveTo(23, 27); c.lineTo(29.5, 35); c.lineTo(35.5, 12.5);
-  // path drawn from the short stroke up, like a tick
+  c.setLineDash([tot * clamp(k * 1.4 - .3), 200]); c.beginPath(); c.moveTo(29.5, 35); c.lineTo(23, 27); c.lineTo(35.5, 12.5);
+  // the K's arms, as in assets/brand/klarityops-mark.svg: short lower arm, then up to the top right
   c.stroke(); c.setLineDash([]);
   c.restore();
 }
