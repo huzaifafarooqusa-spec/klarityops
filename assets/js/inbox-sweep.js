@@ -15,6 +15,7 @@
     // Values the extension adds to its links. Kept for the browser session
     // so they survive a click from the product page to the report page.
     const PARAM_KEYS = ['utm_source', 'utm_medium', 'v'];
+    const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'referrer', 'first_landing'];
 
     // Column length limits, matching the checks on the Supabase tables.
     const MAX = { email: 320, firstName: 120, company: 200, details: 4000, url: 2000, userAgent: 1000, param: 200 };
@@ -71,6 +72,17 @@
         document.querySelectorAll('[data-store-soon]').forEach((el) => show(el, !CHROME_STORE_LINK));
     }
 
+    // Where the visitor came from, as captured by getAttribution() in the page head.
+    function attribution() {
+        const all = typeof getAttribution === 'function' ? getAttribution() : {};
+        const out = {};
+        for (const key of ATTRIBUTION_KEYS) {
+            const long = key === 'referrer' || key === 'first_landing';
+            out[key] = clip(all[key], long ? MAX.url : MAX.param);
+        }
+        return out;
+    }
+
     // ---- Weekly report sign-up (/inbox-sweep/report) ----
     function initReportForm() {
         const form = $('is-report-form');
@@ -84,19 +96,24 @@
         const titleHighlight = $('is-report-title-highlight');
         const intro = $('is-report-intro');
         const note = $('is-report-note-copy');
-        const privacyLink = $('is-report-privacy-link');
         const doneTitle = $('is-report-done-title');
         const installLink = $('is-access-install-link');
-        const originalButtonLabel = buttonLabel.textContent;
+        let originalButtonLabel = buttonLabel.textContent;
+        let failures = 0;
 
         if (accessMode) {
             document.title = 'Get Inbox Sweep access | KlarityOps';
             titleLead.textContent = 'Get access to';
             titleHighlight.textContent = 'Inbox Sweep';
-            intro.textContent = 'Fill in the short form to get the unlisted Chrome Web Store link.';
-            buttonLabel.textContent = 'Get the install link';
-            note.textContent = 'We use these details only for access and keep them until manually deleted. No email updates. The unlisted link can be shared.';
-            privacyLink.href = '/inbox-sweep/privacy';
+            intro.textContent = 'Tell us who you are to get the install link. Inbox Sweep needs Chrome on a computer.';
+            originalButtonLabel = 'Get the install link';
+            buttonLabel.textContent = originalButtonLabel;
+            note.textContent = 'We use these details to give you access and to understand who uses Inbox Sweep. We email you follow ups only if you tick the box.';
+            form.querySelectorAll('[data-access-only]').forEach((el) => show(el));
+            ['first_name', 'company', 'team_size', 'role'].forEach((name) => {
+                form.elements[name].required = true;
+                form.elements[name].closest('.fg').querySelector('.opt')?.remove();
+            });
         }
 
         const showDone = () => {
@@ -105,7 +122,7 @@
                 installLink.href = CHROME_STORE_LINK;
                 show(installLink, Boolean(CHROME_STORE_LINK));
             } else {
-                doneTitle.textContent = "You're in. First report lands next week.";
+                doneTitle.textContent = "You're in. We'll email you when the first report is ready.";
             }
             show(form, false);
             show(done);
@@ -117,10 +134,7 @@
             event.preventDefault();
             if (button.disabled || !form.reportValidity()) return;
             const fields = form.elements;
-            if (fields.website.value) {
-                if (!accessMode) showDone();
-                return;
-            }
+            if (fields.hp_check.value) { showDone(); return; } // spam trap: nothing is saved
 
             button.disabled = true;
             buttonLabel.textContent = 'Saving…';
@@ -134,7 +148,14 @@
             };
 
             if (accessMode) {
-                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(contact))) { showDone(); return; }
+                const lead = {
+                    ...contact,
+                    role: fields.role.value || null,
+                    marketing_consent: fields.marketing_consent.checked,
+                    ...attribution()
+                };
+                // A blocked or down database must not block the install: after a second failure, show the link.
+                if (await save('Access request', () => sb.from('inbox_sweep_access_requests').insert(lead)) || ++failures >= 2) { showDone(); return; }
             } else {
                 const row = {
                     ...contact,

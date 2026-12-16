@@ -142,6 +142,10 @@
 .is-formcard .fg { margin-bottom: 18px; }
 .is-formcard .opt { font-weight: 500; color: var(--muted); font-size: 13.5px; margin-left: 6px; }
 .is-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.is-consent { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; font-size: 14.5px; color: var(--ink); cursor: pointer; text-align: left; }
+.is-consent[hidden] { display: none; }
+.is-consent input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--blue); }
+.phero .is-device { order: 4; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 .is-note { margin-top: 16px; font-size: 14.5px; color: var(--muted); }
 .is-note a { color: var(--blue-700); font-weight: 700; }
 .is-err { margin-top: 12px; color: var(--red); font-size: 14.5px; font-weight: 700; }
