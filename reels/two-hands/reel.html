@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KlarityOps reel: two hands</title>
+<style>
+  @font-face { font-family: 'Cabinet Grotesk'; src: url('../../assets/fonts/CabinetGrotesk-800.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Satoshi'; src: url('../../assets/fonts/Satoshi-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Satoshi'; src: url('../../assets/fonts/Satoshi-700.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  body.preview canvas { width: auto; height: 96vh; margin: 2vh auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+  KlarityOps reel: "two hands". A minimal stick-figure juggling piece.
+  renderFrame(t) is a pure function of time. Open with ?play to preview.
+
+   0.0  "Everything still runs through you?" The founder juggles two workstreams.
+   1.6  more balls arrive, the "Waiting on you" meter fills
+   6.0  "Quick question?" arrives, the pattern wobbles
+   7.0  everything drops
+   8.3  four owners (Klarity Blue) walk in and take the balls in pairs
+  11.0  a yellow ball falls into his hands: Vision
+  12.4  zoom out, owners keep juggling, a growth curve rises
+  13.6  "Your brand can't outgrow your two hands."
+  15.6  KlarityOps logo
+
+  Brand guidelines v1.0 (brand.html): white canvas, Klarity Blue carries the brand,
+  navy grounds it, Highlighter yellow only for what matters (once per screen).
+  Cabinet Grotesk 800 headlines, Satoshi labels, sentence case, no letter-spacing.
+*/
+const W = 1080, H = 1920, DUR = 18;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const COL = { bg: '#FFFFFF', mist: '#F5F7FC', sky: '#EEF3FF', navy: '#0A1A3F', ink: '#0E1A33', slate: '#2E3B57', muted: '#5E6A85', blue: '#2F5BFF', yellow: '#FFE14D', line: '#CDD6E6', red: '#D93B41', ball: '#FFFFFF' };
+const DISPLAY = "'Cabinet Grotesk', system-ui, sans-serif", SANS = "'Satoshi', system-ui, sans-serif";
+const LOGO = new Image(); LOGO.src = '../../assets/brand/klarityops-logo.png';
+const GROUND = 1330, FX0 = 540, HY = GROUND - 172, BR = 30;
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeIn = k => k * k * k;
+const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const backOut = k => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function line(c, pts) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke(); }
+
+/* ---------- the balls ---------- */
+const BALLS = [
+  { l: 'Marketing', t: -1, own: 1 }, { l: 'CX', t: -1, own: 2 },
+  { l: 'Amazon', t: 1.5, own: 1 }, { l: '3PL', t: 2.3, own: 0 }, { l: 'Returns', t: 3.0, own: 2 },
+  { l: 'Inventory', t: 3.7, own: 0 }, { l: 'Cash flow', t: 4.4, own: 3 }, { l: 'Payroll', t: 5.1, own: 3 },
+  { l: 'Quick question?', t: 6.0, own: -1 },
+];
+const FLY = .5;                         // seconds to fly in from the edge
+const JOIN = BALLS.map(b => b.t < 0 ? 0 : b.t + FLY);
+const OFF = BALLS.map((b, i) => (i * .618034) % 1);
+const DROP0 = 7.0;
+const r0 = rng(12);
+const DROP = BALLS.map((b, i) => DROP0 + (i === 8 ? 0 : .05 + r0() * .55));
+const KICK = BALLS.map((b, i) => i === 8 ? [1500, -900] : [(r0() - .5) * 700, -250 - r0() * 400]);
+const nBalls = t => JOIN.filter(j => t >= j).length;
+const period = n => .5 + .12 * n;
+const height = n => 150 + 60 * Math.max(0, n - 2);
+
+// juggling clock: integrate 1 / period(N(t)) so phases never jump
+const DT = 1 / 1000, THETA = [0];
+for (let i = 1; i <= 9000; i++) { const t = i * DT; THETA.push(THETA[i - 1] + DT / period(nBalls(t))); }
+const theta = t => { const x = clamp(t, 0, 8.999) / DT, i = Math.floor(x); return lerp(THETA[i], THETA[i + 1], x - i); };
+// smoothed pattern height
+function heightAt(t) { let h = 0, w = 0; for (let k = -6; k <= 6; k++) { const tt = t + k * .04; const ww = 1 - Math.abs(k) / 7; h += height(nBalls(tt)) * ww; w += ww; } return h / w; }
+
+/* ---------- the founder ---------- */
+function founderX(t) {
+  let x = FX0 + Math.sin(t * 2.1) * 4 * prog(t, 2, 6);
+  if (t > 6.2 && t < 9) { const k = prog(t, 6.2, 7.0); x += Math.sin(t * 7) * 26 * k * (1 - prog(t, 8.2, 9)); }
+  return x;
+}
+// cascade path, u in [0,1): throw from inside, catch outside
+function pathPos(u, fx, hgt, hy = HY, inner = 22, outer = 70) {
+  u = ((u % 1) + 1) % 1;
+  if (u < .42) { const k = u / .42; return [lerp(fx - inner, fx + outer, k), hy - hgt * 4 * k * (1 - k)]; }
+  if (u < .5) { const k = (u - .42) / .08; return [lerp(fx + outer, fx + inner, k), hy + 18 * Math.sin(Math.PI * k)]; }
+  if (u < .92) { const k = (u - .5) / .42; return [lerp(fx + inner, fx - outer, k), hy - hgt * 4 * k * (1 - k)]; }
+  const k = (u - .92) / .08; return [lerp(fx - outer, fx - inner, k), hy + 18 * Math.sin(Math.PI * k)];
+}
+function wobble(t, i) {
+  const a = 8 * prog(t, 4.2, 6.0) + 26 * prog(t, 6.3, 7.0);
+  return [Math.sin(t * 11 + i * 2.3) * a, Math.cos(t * 9 + i * 1.7) * a * .7];
+}
+function juggled(i, t) {
+  const p = pathPos(OFF[i] + theta(t), founderX(t), heightAt(t));
+  const w = wobble(t, i); return [p[0] + w[0], p[1] + w[1]];
+}
+
+/* ---------- the owners ---------- */
+const TEAM = [
+  { x: 150, from: -120, arrive: 9.0, role: 'Ops lead', pair: '3PL + inventory' },
+  { x: 330, from: -300, arrive: 9.25, role: 'Growth lead', pair: 'Marketing + Amazon' },
+  { x: 750, from: W + 300, arrive: 9.15, role: 'CX lead', pair: 'CX + returns' },
+  { x: 930, from: W + 120, arrive: 9.4, role: 'Finance lead', pair: 'Cash flow + payroll' },
+];
+const WALK0 = 8.2;
+TEAM.forEach((m, k) => { m.balls = BALLS.map((b, i) => i).filter(i => BALLS[i].own === k); m.pick = m.balls.map((_, j) => m.arrive + .1 + j * .3); m.jug = m.pick[1] + .45; });
+const PICK_FLY = .45;
+function teamX(m, t) { return lerp(m.from, m.x, easeOut(prog(t, WALK0, m.arrive))); }
+function teamHY(m) { return GROUND - 158; }
+
+/* ---------- ball physics after the drop ---------- */
+function simBall(i, t) {
+  const t0 = DROP[i];
+  const p = juggled(i, t0), q = juggled(i, t0 + .01), pm = juggled(i, t0 - .01);
+  let x = p[0], y = p[1], vx = (q[0] - pm[0]) / .02 * .5 + KICK[i][0], vy = (q[1] - pm[1]) / .02 * .5 + KICK[i][1];
+  const bounces = [];
+  const g = 3200, dt = 1 / 240; let tt = t0;
+  while (tt < t) {
+    vy += g * dt; x += vx * dt; y += vy * dt;
+    if (y > GROUND - BR) { y = GROUND - BR; if (Math.abs(vy) > 160) bounces.push([tt, Math.abs(vy)]); vy = -vy * .48; vx *= .82; if (Math.abs(vy) < 90) vy = 0; }
+    if (vy === 0 && y >= GROUND - BR) vx *= .985;
+    if (i !== 8) { if (x < BR) { x = BR; vx = -vx * .6; } if (x > W - BR) { x = W - BR; vx = -vx * .6; } }
+    tt += dt;
+  }
+  return { x, y, bounces };
+}
+
+/* Where ball i is at time t, and who holds it. */
+function ballPos(i, t) {
+  const b = BALLS[i];
+  if (t < JOIN[i]) {
+    if (t < b.t) return null;
+    const k = prog(t, b.t, JOIN[i]), from = [i % 2 ? W + 60 : -60, 700], to = juggled(i, JOIN[i]);
+    return [lerp(from[0], to[0], k), lerp(from[1], to[1], k) - 260 * 4 * k * (1 - k)];
+  }
+  if (t < DROP[i]) return juggled(i, t);
+  if (b.own < 0) { const s = simBall(i, t); return s.x > W + 80 ? null : [s.x, s.y]; }
+  const m = TEAM[b.own], j = m.balls.indexOf(i), tp = m.pick[j];
+  if (t < tp) { const s = simBall(i, t); return [s.x, s.y]; }
+  const mx = teamX(m, t), hy = teamHY(m);
+  if (t < tp + PICK_FLY) {
+    const s = simBall(i, tp), k = easeInOut(prog(t, tp, tp + PICK_FLY));
+    const to = [mx + (j ? 34 : -34), hy];
+    return [lerp(s.x, to[0], k), lerp(s.y, to[1], k) - 180 * 4 * k * (1 - k)];
+  }
+  if (t < m.jug) return [mx + (j ? 34 : -34), hy];
+  // calm two-ball juggle
+  const u = (t - m.jug) / 1.05 + j * .5;
+  return pathPos(u, mx, 115, hy, 14, 40);
+}
+
+/* ---------- stick figures ---------- */
+function stick(c, o) {
+  // o: x, color, hands [[x,y],[x,y]], walk (phase or null), crouch, lean, tie, scale
+  const s = o.scale || 1, x = o.x, cr = o.crouch || 0;
+  c.save(); c.strokeStyle = o.color; c.fillStyle = o.color; c.lineCap = 'round'; c.lineJoin = 'round';
+  const hipY = GROUND - 150 * s + cr, neckY = GROUND - 252 * s + cr, lean = o.lean || 0;
+  const hip = [x, hipY], neck = [x + lean * 40 * s, neckY];
+  // legs
+  c.lineWidth = 7 * s;
+  for (const sd of [-1, 1]) {
+    let foot = [x + sd * 26 * s, GROUND], knee;
+    if (o.walk != null) { const ph = Math.sin(o.walk + (sd > 0 ? Math.PI : 0)); foot = [x + ph * 34 * s, GROUND - Math.max(0, -Math.cos(o.walk + (sd > 0 ? Math.PI : 0))) * 14 * s]; }
+    if (o.lunge) foot = [x + sd * (sd === Math.sign(o.lunge) ? 70 : 40) * s, GROUND];
+    knee = [(hip[0] + sd * 4 * s + foot[0]) / 2 + (o.walk != null ? 8 * s * (o.dir || 1) : sd * 6 * s), (hipY + GROUND) / 2 + cr * .3];
+    line(c, [[hip[0] + sd * 6 * s, hipY], knee, foot]);
+  }
+  // torso
+  c.lineWidth = 26 * s; line(c, [hip, neck]);
+  if (o.tie) { c.fillStyle = COL.yellow; c.beginPath(); c.moveTo(neck[0] - 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 6 * s, neck[1] + 2 * s); c.lineTo(neck[0] + 2 * s, neck[1] + 40 * s); c.lineTo(neck[0] - 3 * s, neck[1] + 42 * s); c.closePath(); c.fill(); c.fillStyle = o.color; }
+  // arms
+  c.lineWidth = 7 * s;
+  const sh = [[neck[0] - 12 * s, neck[1] + 12 * s], [neck[0] + 12 * s, neck[1] + 12 * s]];
+  o.hands.forEach((h, k) => {
+    const sd = k ? 1 : -1, a = sh[k];
+    const el = [(a[0] + h[0]) / 2 + sd * 22 * s, Math.max(a[1], h[1]) + 14 * s - Math.abs(a[0] - h[0]) * .05];
+    line(c, [a, el, h]);
+  });
+  // head
+  c.beginPath(); c.arc(neck[0] + lean * 8 * s, neck[1] - 34 * s, 23 * s, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function drawBall(c, x, y, o = {}) {
+  c.save(); c.translate(x, y); if (o.squash) c.scale(1 + o.squash, 1 - o.squash);
+  c.beginPath(); c.arc(0, 0, o.r || BR, 0, Math.PI * 2);
+  c.fillStyle = o.fill || COL.ball; c.fill(); c.lineWidth = 4; c.strokeStyle = o.stroke || COL.navy; c.stroke();
+  c.restore();
+}
+function label(c, text, x, y, a, o = {}) {
+  if (a <= 0) return;
+  c.save(); c.globalAlpha = a; c.font = `${o.weight || 700} ${o.size || 28}px ${SANS}`; c.fillStyle = o.color || COL.slate;
+  c.textAlign = o.align || 'left'; c.textBaseline = 'middle';
+  c.fillText(text, x, y); c.restore();
+}
+/* the highlighter: a yellow marker swipe behind the words that matter, drawn left to right */
+function highlighter(c, x0, x1, y, h, k) {
+  if (k <= 0) return;
+  const x = lerp(x0, x1, easeOut(clamp(k)));
+  c.save(); c.fillStyle = COL.yellow; c.beginPath();
+  c.moveTo(x0 + 4, y - h / 2 + 3); c.lineTo(x, y - h / 2); c.lineTo(x - 3, y + h / 2); c.lineTo(x0, y + h / 2 - 2); c.closePath(); c.fill();
+  c.restore();
+}
+
+/* founder hands: under the ball he is carrying, otherwise reaching for the next catch */
+function founderHands(t, fx, list) {
+  const hands = [];
+  for (const side of [-1, 1]) {
+    let h = null;
+    if (t < DROP0 + .1) {
+      const n = nBalls(t), th = theta(t);
+      let best = null;
+      for (let i = 0; i < BALLS.length; i++) {
+        if (t < JOIN[i] || t >= DROP[i]) continue;
+        const u = (((OFF[i] + th) % 1) + 1) % 1;
+        const carry = side > 0 ? (u >= .42 && u < .5) : (u >= .92);
+        if (carry) { const p = list[i]; if (p) h = [p[0], p[1] + BR * .7]; break; }
+        const arriving = side > 0 ? (u < .42 ? u / .42 : -1) : (u >= .5 && u < .92 ? (u - .5) / .42 : -1);
+        if (arriving > (best ? best : -1)) best = arriving;
+      }
+      if (!h) { const k = clamp(((best ?? 0) - .5) / .5); h = [fx + side * lerp(22, 70, k), HY + 6]; }
+    }
+    if (!h || t >= DROP0 + .1) {
+      // the drop: grab at air, then arms come down
+      const k = prog(t, DROP0, 8.3), back = prog(t, 8.6, 9.4);
+      const flail = [fx + side * (70 + Math.sin(t * 15 + side) * 30), HY - 60 - Math.cos(t * 12 + side) * 50];
+      const rest = [fx + side * 34, GROUND - 120];
+      h = [lerp(flail[0], rest[0], easeInOut(back)), lerp(flail[1], rest[1], easeInOut(back))];
+      if (k < 1 && t < DROP0 + .1) h = [fx + side * 60, HY];
+    }
+    // holding the vision ball
+    const v = prog(t, 10.9, 11.4);
+    if (v > 0) { const hold = [fx + side * 24, GROUND - 196]; h = [lerp(h[0], hold[0], easeInOut(v)), lerp(h[1], hold[1], easeInOut(v))]; }
+    hands.push(h);
+  }
+  return hands;
+}
+
+/* ---------- scene ---------- */
+function meterValue(t) {
+  if (t < DROP0) return clamp((nBalls(t) - 1) / 8.3);
+  if (t < 8.4) return lerp(clamp(8 / 8.3), 1, prog(t, DROP0, 7.4));
+  let held = 0; BALLS.forEach((b, i) => { if (b.own >= 0) { const m = TEAM[b.own]; if (t >= m.pick[m.balls.indexOf(i)] + PICK_FLY) held++; } });
+  return clamp(1 - held / 8);
+}
+function meter(c, t) {
+  const a = prog(t, 1.4, 1.9) * (1 - prog(t, 8.4, 8.9)); if (a <= 0) return;
+  const x = 920, top = 640, bot = GROUND - 150, v = meterValue(t);
+  c.save(); c.globalAlpha = a;
+  label(c, 'Waiting on you', x, top - 36, 1, { size: 26, align: 'center', color: COL.muted });
+  c.lineCap = 'round'; c.lineWidth = 10; c.strokeStyle = COL.mist; line(c, [[x, top], [x, bot]]);
+  c.lineWidth = 2; c.strokeStyle = COL.line; c.strokeRect(x - 7, top - 7, 14, bot - top + 14);
+  const hot = v > .62;
+  c.strokeStyle = hot ? COL.red : COL.blue; c.lineWidth = 12;
+  if (v > .01) line(c, [[x, bot], [x, lerp(bot, top, v)]]);
+  c.restore();
+}
+
+function renderFrame(t) {
+  const c = ctx;
+  // background
+  c.fillStyle = COL.bg; c.fillRect(0, 0, W, H);
+
+  // zoom out around the ground
+  const z = lerp(1, .52, easeInOut(prog(t, 12.4, 13.5)));
+  const zy = lerp(0, -40, easeInOut(prog(t, 12.4, 13.5)));
+  c.save(); c.translate(540, GROUND + zy); c.scale(z, z); c.translate(-540, -GROUND);
+
+  c.fillStyle = COL.mist; c.fillRect(-2000, GROUND, W + 4000, 3000);
+  c.strokeStyle = COL.line; c.lineWidth = 2 / z; line(c, [[-2000, GROUND], [W + 2000, GROUND]]);
+
+  const fx = founderX(t);
+  const pos = BALLS.map((b, i) => ballPos(i, t));
+
+  // owners
+  TEAM.forEach((m, k) => {
+    if (t < WALK0) return;
+    const mx = teamX(m, t), walking = t < m.arrive;
+    const hy = teamHY(m);
+    let hands;
+    const mine = m.balls.map(i => pos[i]);
+    if (t < m.pick[0] + PICK_FLY) hands = [[mx - 30, GROUND - 120], [mx + 30, GROUND - 120]];
+    else hands = mine.map((p, j) => p && t < m.jug && t >= m.pick[j] + PICK_FLY ? [p[0], p[1] + BR * .7] : [mx + (j ? 36 : -36), hy + 12]);
+    if (t >= m.jug) {
+      hands = [-1, 1].map(sd => { const carried = mine.find(p => p && Math.abs(p[1] - hy) < 22 && Math.sign(p[0] - mx) === sd); return carried ? [carried[0], carried[1] + BR * .7] : [mx + sd * 36, hy + 4]; });
+    }
+    hands = hands.map((h, j) => h || [mx + (j ? 30 : -30), GROUND - 120]);
+    stick(c, { x: mx, color: COL.blue, hands, walk: walking ? t * 9 + k : null, dir: m.from < m.x ? 1 : -1, scale: .94 });
+  });
+
+  // founder
+  const crouch = 26 * prog(t, 6.6, 7.2) * (1 - prog(t, 8.6, 9.4));
+  const lunge = t > 7.0 && t < 8.6 ? Math.sign(Math.sin(t * 5)) : 0;
+  stick(c, { x: fx, color: COL.navy, hands: founderHands(t, fx, pos), crouch, lunge, tie: true, lean: Math.sin(t * 6) * .25 * prog(t, 6.4, 7.0) * (1 - prog(t, 8.4, 9)) });
+
+  // balls
+  pos.forEach((p, i) => { if (p) drawBall(c, p[0], p[1], i === 8 ? { stroke: COL.red } : {}); });
+
+  // labels as each ball arrives
+  BALLS.forEach((b, i) => {
+    const p = pos[i]; if (!p) return;
+    const t0 = b.t < 0 ? .25 : b.t + .1, a = prog(t, t0, t0 + .2) * (1 - prog(t, t0 + 1.4, t0 + 1.7));
+    const right = i < 2 ? i === 1 : p[0] < 700;   // the two starting balls: labels on opposite sides
+    label(c, b.l, p[0] + (right ? 46 : -46), p[1], a, { align: right ? 'left' : 'right', color: i === 8 ? COL.red : COL.slate });
+  });
+
+  // pair labels as each owner takes two
+  TEAM.forEach((m, k) => {
+    const t0 = 9.5 + k * .55, a = prog(t, t0, t0 + .15) * (1 - prog(t, t0 + 1.1, t0 + 1.3));
+    const x = clamp(m.x, 190, W - 190), y = GROUND - (k % 2 ? 560 : 470);
+    label(c, m.pair, x, y, a, { align: 'center', color: COL.slate });
+    label(c, 'Owner: ' + m.role, x, y + 38, a, { align: 'center', color: COL.blue, size: 26 });
+  });
+
+  // the vision ball
+  if (t > 10.6) {
+    const k = prog(t, 10.6, 11.35), land = [fx, GROUND - 214];
+    let y = lerp(-600, land[1], easeIn(k)), sq = 0;
+    if (k >= 1) { const b = prog(t, 11.35, 11.7); sq = Math.sin(b * Math.PI) * .18 * (1 - b); }
+    drawBall(c, land[0], y, { fill: COL.yellow, stroke: COL.navy, squash: sq, r: 33 });
+    const a = prog(t, 11.45, 11.7);
+    label(c, 'Vision', land[0], land[1] - 128, a, { align: 'center', color: COL.ink, size: 34 });
+  }
+  c.restore();
+
+  // one owner per area: a blue check badge pops over each owner once things settle
+  TEAM.forEach((m, k) => {
+    const a = prog(t, 13.3 + k * .12, 13.5 + k * .12); if (a <= 0) return;
+    const sx = 540 + (m.x - 540) * z, sy = GROUND + zy + (GROUND - 330 - GROUND) * z, r = 16 * backOut(a);
+    c.save(); c.globalAlpha = a; c.translate(sx, sy); c.scale(r / 16, r / 16);
+    c.fillStyle = COL.blue; c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(-7, 0); c.lineTo(-2, 6); c.lineTo(8, -6); c.stroke(); c.restore();
+  });
+
+  meter(c, t);
+
+  // growth curve
+  const ck = easeInOut(prog(t, 13.1, 14.5));
+  if (ck > 0) {
+    const pt = k => [lerp(80, 980, k), GROUND + zy - 22 - 640 * (Math.exp(4.2 * k) - 1) / (Math.exp(4.2) - 1)];
+    c.save(); c.strokeStyle = COL.blue; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); for (let i = 0; i <= 120; i++) { const p = pt(ck * i / 120); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke();
+    const p1 = pt(ck), p0 = pt(Math.max(0, ck - .01)), ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+    c.translate(p1[0], p1[1]); c.rotate(ang); c.fillStyle = COL.blue; c.beginPath(); c.moveTo(14, 0); c.lineTo(-16, -13); c.lineTo(-10, 0); c.lineTo(-16, 13); c.closePath(); c.fill();
+    c.restore();
+  }
+
+  // copy: Cabinet 800 in ink, one highlighter swipe per screen
+  c.save(); c.fillStyle = COL.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `800 70px ${DISPLAY}`;
+  const ha = prog(t, 0, .35); c.globalAlpha = ha;
+  const hw = c.measureText('through you?').width;
+  c.save(); c.globalAlpha = ha * (1 - prog(t, 13.3, 13.7));
+  highlighter(c, 540 - hw / 2 - 12, 540 + hw / 2 + 12, 382, 64, prog(t, .45, .95));
+  c.restore();
+  c.fillText('Everything still runs', 540, 300); c.fillText('through you?', 540, 378);
+  const aa = prog(t, 13.6, 14.1);
+  if (aa > 0) {
+    c.globalAlpha = aa; c.font = `800 62px ${DISPLAY}`;
+    const dy = (1 - easeOut(aa)) * 20, full = c.measureText('your two hands.').width, pre = c.measureText('your ').width;
+    const x0 = 540 - full / 2 + pre;
+    highlighter(c, x0 - 10, 540 + full / 2 + 10, 562 + dy, 58, prog(t, 14.2, 14.7));
+    c.fillText('Your brand can’t outgrow', 540, 486 + dy); c.fillText('your two hands.', 540, 558 + dy);
+  }
+  c.restore();
+
+  // sign-off: the real logo file, 560px wide
+  const ea = prog(t, 15.6, 16.2);
+  if (ea > 0 && LOGO.complete && LOGO.naturalWidth) {
+    const lw = 560, lh = lw * LOGO.naturalHeight / LOGO.naturalWidth;
+    c.save(); c.globalAlpha = ea; c.drawImage(LOGO, 540 - lw / 2, 1520 - lh / 2 + (1 - easeOut(ea)) * 16, lw, lh); c.restore();
+  }
+}
+
+/* sound cues for audio.py: throws, bounces, catches */
+function events() {
+  const ev = [];
+  let prev = BALLS.map(() => null);
+  for (let t = 0; t < DROP0; t += 1 / 500) {
+    const th = theta(t);
+    BALLS.forEach((b, i) => {
+      if (t < JOIN[i] || t >= DROP[i]) { prev[i] = null; return; }
+      const half = Math.floor(((((OFF[i] + th) % 1) + 1) % 1) * 2);
+      if (prev[i] !== null && half !== prev[i]) ev.push({ t, type: 'throw', pan: half ? .4 : -.4, n: nBalls(t) });
+      prev[i] = half;
+    });
+  }
+  BALLS.forEach((b, i) => { if (b.t >= 0) ev.push({ t: b.t, type: 'enter', pan: i % 2 ? .7 : -.7 }); });
+  BALLS.forEach((b, i) => {
+    const end = b.own < 0 ? 9.5 : TEAM[b.own].pick[TEAM[b.own].balls.indexOf(i)];
+    simBall(i, end).bounces.forEach(([t, v]) => ev.push({ t, type: 'bounce', v, pan: 0 }));
+  });
+  TEAM.forEach(m => { m.pick.forEach(tp => ev.push({ t: tp + PICK_FLY, type: 'catch', pan: (m.x - 540) / 540 })); });
+  ev.push({ t: 11.35, type: 'vision' });
+  return ev.sort((a, b) => a.t - b.t);
+}
+
+window.renderFrame = renderFrame; window.DUR = DUR; window.events = events;
+window.ready = Promise.all([document.fonts.load(`800 40px 'Cabinet Grotesk'`), document.fonts.load(`700 28px 'Satoshi'`), document.fonts.load(`500 28px 'Satoshi'`), LOGO.decode()]);
+if (location.search.includes('play')) {
+  document.body.classList.add('preview');
+  window.ready.then(() => { const s = performance.now(); (function loop() { renderFrame(((performance.now() - s) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
